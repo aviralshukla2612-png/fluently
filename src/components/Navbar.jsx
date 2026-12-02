@@ -9,7 +9,7 @@ const PRIMARY_NAV = [
   { label: "Overview", href: "/" },
   { label: "Practice", href: "/say-it", matchPrefixes: ["/say-it", "/dictation", "/grammar", "/vocabulary", "/practice"] },
   { label: "AI Tutor", href: "/conversation", matchPrefixes: ["/conversation", "/coach"] },
-  { label: "IELTS", href: "/mock-tests" },
+  { label: "IELTS", href: "/mock-tests", badge: "Soon" },
   { label: "Analytics", href: "/progress", matchPrefixes: ["/progress", "/goals", "/achievements", "/weekly-review"] },
 ];
 
@@ -63,13 +63,18 @@ export default function Navbar({ className = "" }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`py-1.5 text-sm transition-colors whitespace-nowrap focus-accessible border-b-2 ${
+                className={`inline-flex items-center gap-1.5 py-1.5 text-sm transition-colors whitespace-nowrap focus-accessible border-b-2 ${
                   active
                     ? "text-[#173B67] font-semibold border-[#4A75C5]"
                     : "text-[#4F6482] font-medium border-transparent hover:text-[#173B67]"
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.badge && (
+                  <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#F4F8FE] text-[#4A75C5] border border-[#B7D5F3]/70 leading-none">
+                    {item.badge}
+                  </span>
+                )}
               </Link>
             </li>
           );

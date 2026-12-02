@@ -103,9 +103,9 @@ export default function AppShell({ children }) {
             <div className="max-w-3xl mx-auto divide-y divide-[#173B67]/10">
               {[
                 { label: "Overview", href: "/", icon: House, desc: "Daily practice & open overview" },
-                { label: "Say It Shadowing", href: "/say-it", icon: Languages, desc: "Sentence shadowing & scoring" },
-                { label: "AI Conversation", href: "/conversation", icon: MessageSquare, desc: "Interactive AI dialogue" },
-                { label: "IELTS Mock Tests", href: "/mock-tests", icon: GraduationCap, desc: "Timed academic exams" },
+                { label: "Say It Shadowing", href: "/say-it", icon: Languages, desc: "English cadence & scoring" },
+                { label: "AI Conversation", href: "/conversation", icon: MessageSquare, desc: "Interactive English dialogue" },
+                { label: "IELTS Mock Tests", href: "/mock-tests", icon: GraduationCap, desc: "Coming Soon" },
                 { label: "Active Dictation", href: "/dictation", icon: AudioLines, desc: "Listening transcription" },
                 { label: "Grammar Studio", href: "/grammar", icon: BookOpen, desc: "Syntax lessons & quizzes" },
                 { label: "Vocabulary SRS", href: "/vocabulary", icon: BookMarked, desc: "Spaced repetition flashcards" },
@@ -166,7 +166,7 @@ export default function AppShell({ children }) {
               <span>•</span>
               <Link href="/conversation" className="hover:text-[#173B67] transition-colors">AI Tutor</Link>
               <span>•</span>
-              <Link href="/mock-tests" className="hover:text-[#173B67] transition-colors">IELTS Mock</Link>
+              <Link href="/mock-tests" className="hover:text-[#173B67] transition-colors">IELTS (Coming Soon)</Link>
               <span>•</span>
               <Link href="/progress" className="hover:text-[#173B67] transition-colors">Analytics</Link>
             </div>

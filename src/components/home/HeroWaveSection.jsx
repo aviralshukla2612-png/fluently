@@ -85,10 +85,10 @@ export default function HeroWaveSection() {
             Start Learning
           </Link>
           <Link
-            href="/mock-tests"
+            href="/conversation"
             className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full border border-[#173B67]/15 text-[#173B67] hover:bg-[#F4F8FE] text-sm font-semibold transition-colors focus-accessible"
           >
-            <span>Try IELTS Diagnostic</span>
+            <span>Try AI Conversation</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>

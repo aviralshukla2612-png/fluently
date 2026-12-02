@@ -16,7 +16,7 @@ import {
   Info,
   HelpCircle,
 } from "lucide-react";
-import { SUPPORTED_LANGUAGES, getLanguageConfig } from "@/lib/languages.js";
+import { getLanguageConfig } from "@/lib/languages.js";
 
 export default function ConversationHeader({
   scenario = {},
@@ -82,19 +82,11 @@ export default function ConversationHeader({
             </span>
           </button>
 
-          {/* Quick Language Badge */}
-          <button
-            type="button"
-            onClick={() => setIsSettingsOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F8FE]/70 text-[#173B67] hover:border-[#B7D5F3] text-xs font-medium transition-colors focus-accessible shadow-xs"
-            title="Change conversation language in options"
-          >
-            <span className="text-sm leading-none" role="img" aria-label={currentLang.name}>
-              {currentLang.flag}
-            </span>
-            <span className="font-semibold">{currentLang.name}</span>
-            <span className="text-[10px] text-[#4F6482]">({currentLang.nativeName})</span>
-          </button>
+          {/* English Focus Badge */}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F8FE] border border-[#B7D5F3]/70 text-[#173B67] text-xs font-semibold">
+            <Globe className="w-3.5 h-3.5 text-[#4A75C5]" aria-hidden="true" />
+            <span>English</span>
+          </span>
 
           <span className="text-xs font-medium text-[#4F6482] capitalize hidden md:inline">
             • {level} Level
@@ -147,33 +139,15 @@ export default function ConversationHeader({
       {/* Expandable Options Tray (Language, Voice, Level & Feedback) */}
       {isSettingsOpen && (
         <div className="p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-2xl flex flex-col gap-4 text-xs animate-in fade-in duration-200">
-          {/* Row 1: Target Conversation Language */}
+          {/* Row 1: English Immersion Focus */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[#DCE7F5]">
             <div className="flex items-center gap-2">
               <Globe className="w-4 h-4 text-[#173B67]" aria-hidden="true" />
-              <span className="font-semibold text-[#173B67]">Conversation Language:</span>
+              <span className="font-semibold text-[#173B67]">Practice Language:</span>
             </div>
-            <div className="flex items-center flex-wrap gap-1.5 bg-[#F4F8FE]/70 p-1 rounded-xl">
-              {SUPPORTED_LANGUAGES.map((lang) => {
-                const isSelected = currentLang.id === lang.id;
-                return (
-                  <button
-                    key={lang.id}
-                    type="button"
-                    onClick={() => onChangeLanguage(lang.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-colors focus-accessible ${
-                      isSelected
-                        ? "bg-[#173B67] text-white font-semibold shadow-xs"
-                        : "text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
-                    }`}
-                    title={`Practice in ${lang.name} (${lang.nativeName})`}
-                  >
-                    <span>{lang.flag}</span>
-                    <span>{lang.name}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#173B67] text-white text-xs font-semibold self-start sm:self-auto">
+              English Only (Focused Immersion)
+            </span>
           </div>
 
           {/* Row 2: Voice & TTS Synthesis Diagnostic */}
