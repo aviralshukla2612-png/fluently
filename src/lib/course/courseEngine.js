@@ -319,3 +319,59 @@ export function saveLocalCourseLevelUpdate(levelUpdate) {
   setItem(STORAGE_KEYS.COURSE_PROGRESS, updatedLevels);
   return { profile: current.profile, levels: updatedLevels };
 }
+
+// ---- Pending Roadmap Travel Celebration Handoff ----
+
+const PENDING_TRAVEL_KEY = "fluently_course_pending_travel_v1";
+
+export function queuePendingCourseTravel({ fromLevel, toLevel }) {
+  if (typeof window === "undefined" || !window.sessionStorage) return;
+  try {
+    window.sessionStorage.setItem(
+      PENDING_TRAVEL_KEY,
+      JSON.stringify({
+        fromLevel: Number(fromLevel),
+        toLevel: Number(toLevel),
+        createdAt: Date.now(),
+      })
+    );
+  } catch {
+    // Ignore storage restriction
+  }
+}
+
+export function clearPendingCourseTravel() {
+  if (typeof window === "undefined" || !window.sessionStorage) return;
+  try {
+    window.sessionStorage.removeItem(PENDING_TRAVEL_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+export function consumePendingCourseTravel() {
+  if (typeof window === "undefined" || !window.sessionStorage) return null;
+  try {
+    const raw = window.sessionStorage.getItem(PENDING_TRAVEL_KEY);
+    if (!raw) return null;
+    window.sessionStorage.removeItem(PENDING_TRAVEL_KEY);
+    const parsed = JSON.parse(raw);
+    if (
+      !parsed ||
+      typeof parsed.fromLevel !== "number" ||
+      typeof parsed.toLevel !== "number"
+    ) {
+      return null;
+    }
+    // Expire stale celebrations older than 60 seconds
+    if (typeof parsed.createdAt === "number" && Date.now() - parsed.createdAt > 60000) {
+      return null;
+    }
+    return {
+      fromLevel: parsed.fromLevel,
+      toLevel: parsed.toLevel,
+    };
+  } catch {
+    return null;
+  }
+}

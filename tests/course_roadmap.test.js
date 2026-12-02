@@ -24,6 +24,9 @@ import {
   saveLocalCourseLevelUpdate,
   loadLocalCourseState,
   computeCourseSummary,
+  queuePendingCourseTravel,
+  consumePendingCourseTravel,
+  clearPendingCourseTravel,
 } from "../src/lib/course/courseEngine.js";
 import { userRepository } from "../src/lib/db/userRepository.js";
 
@@ -265,5 +268,50 @@ test("Unified 55-Level Personalized Course & Game Roadmap", async (t) => {
     assert.equal(updated.levels[19].mastered, true);
     assert.equal(updated.levels[20].unlocked, true, "Repository must unlock Level 20 on 5/5");
     assert.deepEqual(updated.levels[19].seenQuestionIds, ["l19-q1", "l19-q2"]);
+  });
+
+  await t.test("Test 7: Pending roadmap travel handoff works safely in Node and consumes one-shot in sessionStorage", () => {
+    // Safe no-op in Node/SSR environment
+    assert.doesNotThrow(() => queuePendingCourseTravel({ fromLevel: 25, toLevel: 26 }));
+    assert.equal(consumePendingCourseTravel(), null);
+    assert.doesNotThrow(() => clearPendingCourseTravel());
+
+    const store = new Map();
+    const mockSessionStorage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+    const prevWindow = globalThis.window;
+    const prevSessionStorage = globalThis.sessionStorage;
+
+    try {
+      globalThis.window = { sessionStorage: mockSessionStorage };
+      globalThis.sessionStorage = mockSessionStorage;
+
+      queuePendingCourseTravel({ fromLevel: 25, toLevel: 26 });
+      const consumed = consumePendingCourseTravel();
+      assert.ok(consumed, "Expected queued travel event to be consumed");
+      assert.equal(consumed.fromLevel, 25);
+      assert.equal(consumed.toLevel, 26);
+
+      // Second read must be one-shot null
+      assert.equal(consumePendingCourseTravel(), null);
+
+      queuePendingCourseTravel({ fromLevel: 26, toLevel: 27 });
+      clearPendingCourseTravel();
+      assert.equal(consumePendingCourseTravel(), null);
+    } finally {
+      if (prevWindow === undefined) {
+        delete globalThis.window;
+      } else {
+        globalThis.window = prevWindow;
+      }
+      if (prevSessionStorage === undefined) {
+        delete globalThis.sessionStorage;
+      } else {
+        globalThis.sessionStorage = prevSessionStorage;
+      }
+    }
   });
 });

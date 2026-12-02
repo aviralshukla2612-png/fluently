@@ -92,6 +92,7 @@ export default function CourseLevelPlayerPage({ levelNumber }) {
           onRecordQuizDraw={recordQuizDraw}
           onCompleteQuiz={completeQuiz}
           onGoToNextLevel={(nextLvl) => router.push(`/course/level/${nextLvl}`)}
+          onReturnToMap={() => router.push("/course")}
         />
       )}
     </div>

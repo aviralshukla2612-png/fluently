@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SlidersHorizontal, Sparkles, Play } from "lucide-react";
 import { getPersonaMeta } from "@/data/course/personas.js";
-import { DEFAULT_COURSE_PROFILE } from "@/lib/course/courseEngine.js";
+import {
+  DEFAULT_COURSE_PROFILE,
+  consumePendingCourseTravel,
+} from "@/lib/course/courseEngine.js";
 import { useCourseState } from "@/lib/course/useCourseState.js";
 import CourseOnboarding from "./CourseOnboarding";
 import CourseWindingMap from "./CourseWindingMap";
@@ -20,6 +23,22 @@ export default function CourseWorkspace() {
   const router = useRouter();
   const { courseState, summary, completeOnboarding } = useCourseState();
   const [isAdjustingPath, setIsAdjustingPath] = useState(false);
+  const [activeTravel, setActiveTravel] = useState(null);
+
+  const handleTravelComplete = useCallback(() => {
+    setActiveTravel(null);
+  }, []);
+
+  useEffect(() => {
+    if (!courseState.profile?.onboardingDone) return undefined;
+    const rafId = requestAnimationFrame(() => {
+      const pending = consumePendingCourseTravel();
+      if (pending) {
+        setActiveTravel(pending);
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [courseState.profile?.onboardingDone]);
 
   const personaMeta = getPersonaMeta(courseState.profile?.persona);
 
@@ -101,6 +120,8 @@ export default function CourseWorkspace() {
         levelsProgress={courseState.levels}
         selectedLevelNumber={summary.currentLevel}
         currentTargetLevel={summary.currentLevel}
+        travelAnimation={activeTravel}
+        onTravelComplete={handleTravelComplete}
         onSelectLevel={(lvl) => router.push(`/course/level/${lvl}`)}
       />
     </div>

@@ -22,6 +22,7 @@ import {
   checkSingleQuizAnswer,
   scoreCompletedQuiz,
   evaluateSpeakWriteInput,
+  queuePendingCourseTravel,
 } from "@/lib/course/courseEngine.js";
 import { speakText, cancelSpeech, isSpeechSynthesisSupported } from "@/lib/voice/tts.js";
 import {
@@ -40,6 +41,7 @@ export default function CourseLevelWorkspace({
   onRecordQuizDraw,
   onCompleteQuiz,
   onGoToNextLevel,
+  onReturnToMap,
 }) {
   const level = getPersonalizedLevelContent(levelNumber, profile);
 
@@ -70,6 +72,24 @@ export default function CourseLevelWorkspace({
   const [answersLog, setAnswersLog] = useState([]);
   const [quizSummary, setQuizSummary] = useState(null);
   const [quizValidation, setQuizValidation] = useState("");
+  const [autoRedirectPaused, setAutoRedirectPaused] = useState(false);
+
+  const pendingTravelNextLevel =
+    quizSummary?.passed && quizSummary?.unlockedNextLevel
+      ? quizSummary.unlockedNextLevel
+      : null;
+
+  useEffect(() => {
+    if (!pendingTravelNextLevel || autoRedirectPaused) return undefined;
+    const timer = setTimeout(() => {
+      if (typeof onReturnToMap === "function") {
+        onReturnToMap();
+      } else if (typeof onGoToNextLevel === "function") {
+        onGoToNextLevel(pendingTravelNextLevel);
+      }
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [pendingTravelNextLevel, autoRedirectPaused, onReturnToMap, onGoToNextLevel]);
 
   useEffect(() => {
     return () => {
@@ -241,22 +261,27 @@ export default function CourseLevelWorkspace({
 
   const currentQuestion = quizQuestions[quizIndex];
 
-  const handleCheckQuizQuestion = () => {
+  const handleCheckQuizQuestion = (pickedOptionOverride = null) => {
     if (!currentQuestion || isSubmitted) return;
+
+    const effectiveSelectedOption =
+      typeof pickedOptionOverride === "string"
+        ? pickedOptionOverride
+        : selectedOption;
 
     if (currentQuestion.type === "fill_blank") {
       if (!typedAnswer.trim()) {
         setQuizValidation("Please type your answer before checking.");
         return;
       }
-    } else if (!selectedOption) {
+    } else if (!effectiveSelectedOption) {
       setQuizValidation("Please choose one option.");
       return;
     }
 
     setQuizValidation("");
     const check = checkSingleQuizAnswer(currentQuestion, {
-      selectedOption,
+      selectedOption: effectiveSelectedOption,
       typedAnswer,
     });
 
@@ -290,6 +315,13 @@ export default function CourseLevelWorkspace({
         totalCount: quizQuestions.length || 5,
       });
       setQuizSummary(summary);
+      if (summary.passed && summary.unlockedNextLevel) {
+        queuePendingCourseTravel({
+          fromLevel: levelNumber,
+          toLevel: summary.unlockedNextLevel,
+        });
+        setAutoRedirectPaused(false);
+      }
       onCompleteQuiz({
         ...summary,
         practiceModeUsed: practiceMode,
@@ -849,6 +881,28 @@ export default function CourseLevelWorkspace({
                 ))}
               </div>
 
+              {quizSummary.passed && quizSummary.unlockedNextLevel && (
+                <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#173B67]">
+                  <div className="flex items-center gap-2 font-semibold">
+                    <Sparkles className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                    <span>
+                      {autoRedirectPaused
+                        ? `Level ${quizSummary.unlockedNextLevel} unlocked on your Roadmap.`
+                        : `Returning to Roadmap in 2s to travel from Level ${levelNumber} to Level ${quizSummary.unlockedNextLevel}…`}
+                    </span>
+                  </div>
+                  {!autoRedirectPaused && (
+                    <button
+                      type="button"
+                      onClick={() => setAutoRedirectPaused(true)}
+                      className="text-[11px] font-bold text-[#2563EB] hover:text-[#173B67] underline cursor-pointer"
+                    >
+                      Stay on Summary
+                    </button>
+                  )}
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <button
                   type="button"
@@ -861,7 +915,10 @@ export default function CourseLevelWorkspace({
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={launchFreshQuiz}
+                    onClick={() => {
+                      setAutoRedirectPaused(true);
+                      launchFreshQuiz();
+                    }}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#DCE7F5] bg-white hover:border-[#4A75C5] text-sm font-semibold text-[#173B67] cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" aria-hidden="true" />
@@ -875,10 +932,21 @@ export default function CourseLevelWorkspace({
                   {quizSummary.passed && quizSummary.unlockedNextLevel && (
                     <button
                       type="button"
-                      onClick={() => onGoToNextLevel(quizSummary.unlockedNextLevel)}
+                      onClick={() => {
+                        setAutoRedirectPaused(true);
+                        if (typeof onReturnToMap === "function") {
+                          onReturnToMap();
+                        } else if (typeof onGoToNextLevel === "function") {
+                          onGoToNextLevel(quizSummary.unlockedNextLevel);
+                        }
+                      }}
                       className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#173B67] hover:bg-[#1E4A7D] text-white text-sm font-semibold cursor-pointer shadow-sm"
                     >
-                      <span>Continue to Level {quizSummary.unlockedNextLevel}</span>
+                      <span>
+                        {typeof onReturnToMap === "function"
+                          ? `Travel to Level ${quizSummary.unlockedNextLevel} on Map`
+                          : `Continue to Level ${quizSummary.unlockedNextLevel}`}
+                      </span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   )}
@@ -909,7 +977,13 @@ export default function CourseLevelWorkspace({
                     setTypedAnswer(e.target.value);
                     setQuizValidation("");
                   }}
-                  placeholder="Type your exact answer..."
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleCheckQuizQuestion();
+                    }
+                  }}
+                  placeholder="Type your exact answer and press Enter..."
                   className="w-full px-4 py-3 rounded-xl border border-[#DCE7F5] text-sm text-[#173B67] focus:outline-none focus:border-[#4A75C5]"
                 />
               ) : (
@@ -926,9 +1000,11 @@ export default function CourseLevelWorkspace({
                         disabled={isSubmitted}
                         onClick={() => {
                           setSelectedOption(opt);
-                          setQuizValidation("");
+                          handleCheckQuizQuestion(opt);
                         }}
-                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-left text-sm transition-all cursor-pointer focus-accessible ${
+                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-left text-sm transition-all ${
+                          isSubmitted ? "cursor-default" : "cursor-pointer"
+                        } focus-accessible ${
                           isRightOpt
                             ? "bg-[#ECFDF5] border-[#15803D] text-[#14532D] font-semibold"
                             : isWrongPick
@@ -938,8 +1014,22 @@ export default function CourseLevelWorkspace({
                             : "bg-white border-[#DCE7F5] text-[#173B67] hover:border-[#4A75C5] hover:bg-[#F4F8FE]/50"
                         }`}
                       >
-                        <span className="font-mono-num text-xs font-bold w-6 h-6 rounded-full bg-[#F4F8FE] border border-[#DCE7F5] flex items-center justify-center shrink-0">
-                          {String.fromCharCode(65 + idx)}
+                        <span
+                          className={`font-mono-num text-xs font-bold w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${
+                            isRightOpt
+                              ? "bg-[#15803D] border-[#15803D] text-white"
+                              : isWrongPick
+                              ? "bg-[#BE123C] border-[#BE123C] text-white"
+                              : "bg-[#F4F8FE] border-[#DCE7F5]"
+                          }`}
+                        >
+                          {isRightOpt ? (
+                            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          ) : isWrongPick ? (
+                            <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                          ) : (
+                            String.fromCharCode(65 + idx)
+                          )}
                         </span>
                         <span>{opt}</span>
                       </button>
@@ -971,14 +1061,16 @@ export default function CourseLevelWorkspace({
 
               <div className="flex justify-end pt-2">
                 {!isSubmitted ? (
-                  <button
-                    type="button"
-                    onClick={handleCheckQuizQuestion}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#173B67] hover:bg-[#1E4A7D] text-white text-sm font-semibold cursor-pointer shadow-sm"
-                  >
-                    <span>Check Answer</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  currentQuestion.type === "fill_blank" ? (
+                    <button
+                      type="button"
+                      onClick={() => handleCheckQuizQuestion()}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#173B67] hover:bg-[#1E4A7D] text-white text-sm font-semibold cursor-pointer shadow-sm"
+                    >
+                      <span>Check Answer</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  ) : null
                 ) : (
                   <button
                     type="button"
