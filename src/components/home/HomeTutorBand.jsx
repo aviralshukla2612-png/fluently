@@ -8,16 +8,16 @@ import { speakText, isSpeechSynthesisSupported } from "@/lib/voice/tts";
 
 const TUTOR_EXAMPLES = [
   {
-    prompt: "Tell me about using English in your career.",
-    spoken: "I very like speaking English in my job.",
-    upgrade: "I really enjoy speaking English at work.",
-    note: "Natural collocation: use 'really enjoy' instead of 'very like', and 'at work' for natural register.",
+    context: "Workplace Conversation",
+    spoken: "I am looking forward to meet your team.",
+    upgrade: "I’m looking forward to meeting your team.",
+    note: "Pair 'look forward to' with the gerund ('meeting') for natural professional fluency.",
   },
   {
-    prompt: "What habit helped your speaking fluency most?",
-    spoken: "I started learning public speaking last year, and I tried to practice every morning.",
-    upgrade: "I picked up public speaking last year and made it a habit to practice every morning.",
-    note: "Lexical fluency: 'picked up' and 'made it a habit' raise conversational polish.",
+    context: "Daily Reflection",
+    spoken: "I try to practice speaking every morning to be better.",
+    upgrade: "I make time to practice every morning so speaking feels effortless.",
+    note: "Idiomatic phrasing like 'make time' and 'feels effortless' elevates conversational flow.",
   },
 ];
 
@@ -61,34 +61,42 @@ export default function HomeTutorBand() {
             </button>
           </div>
 
-          <p className="text-sm text-[#4F6482]">
-            {example.prompt}
-          </p>
-
-          <p className="font-heading font-semibold text-2xl sm:text-3xl text-[#173B67] leading-snug">
-            “{example.spoken}”
-          </p>
+          <div className="space-y-2.5">
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#173B67] leading-[1.12] tracking-tight">
+              Speak with natural{" "}
+              <span className="font-serif-editorial italic font-normal text-[#4A75C5]">
+                precision
+              </span>{" "}
+              in every conversation.
+            </h2>
+            <p className="text-sm sm:text-base text-[#4F6482] leading-relaxed">
+              Get gentle, real-time phrasing upgrades while you talk—helping your spoken English sound confident and idiomatic.
+            </p>
+          </div>
 
           {/* Thin Vertical Cobalt Accent Rule (Zero Box Frame) */}
           <div className="border-l-[3px] border-[#4A75C5] pl-5 py-1 space-y-2">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
-                Natural Upgrade
+                {example.context} • Natural Phrasing
               </span>
               <button
                 type="button"
                 onClick={handleListenUpgrade}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#173B67] hover:text-[#4A75C5] cursor-pointer"
-                aria-label="Listen to upgraded phrasing"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#173B67] hover:text-[#4A75C5] cursor-pointer shrink-0"
+                aria-label="Listen to natural phrasing"
               >
                 <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Listen</span>
               </button>
             </div>
-            <p className="text-lg font-medium text-[#173B67] leading-relaxed">
+            <p className="font-heading font-semibold text-lg sm:text-xl text-[#173B67] leading-snug">
               “{example.upgrade}”
             </p>
-            <p className="text-xs text-[#4F6482]">
+            <p className="text-xs sm:text-sm text-[#4F6482] leading-relaxed">
+              <span className="font-medium text-[#173B67]/75">Refined from:</span>{" "}
+              <span className="line-through decoration-[#4A75C5]/40">“{example.spoken}”</span>
+              {" — "}
               {example.note}
             </p>
           </div>

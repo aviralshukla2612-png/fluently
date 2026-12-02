@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Mic, MessageSquare, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mic, MessageSquare } from "lucide-react";
 
 export const metadata = {
   title: "IELTS — Coming Soon",
@@ -10,10 +10,6 @@ export const metadata = {
 export default function MockTestsComingSoonPage() {
   return (
     <section className="py-16 sm:py-24 max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
-      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F4F8FE] border border-[#B7D5F3]/70 text-[#4A75C5] text-xs font-semibold uppercase tracking-[0.18em]">
-        <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-        <span>Coming Soon</span>
-      </div>
 
       <h1 className="font-heading font-bold text-4xl sm:text-6xl text-[#173B67] leading-[1.06] tracking-tight">
         IELTS Mock Tests are{" "}
