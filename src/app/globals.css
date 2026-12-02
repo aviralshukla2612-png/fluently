@@ -118,6 +118,60 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+@keyframes waterFlowForward {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes waterFlowReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.water-flow-slow {
+  animation: waterFlowForward 18s linear infinite;
+  will-change: transform;
+}
+
+.water-flow-mid {
+  animation: waterFlowReverse 13s linear infinite;
+  will-change: transform;
+}
+
+.water-flow-line-a {
+  animation: waterFlowForward 11s linear infinite;
+  will-change: transform;
+}
+
+.water-flow-line-b {
+  animation: waterFlowReverse 15s linear infinite;
+  will-change: transform;
+}
+
+.water-playing .water-flow-slow {
+  animation-duration: 7.5s;
+}
+
+.water-playing .water-flow-mid {
+  animation-duration: 5.5s;
+}
+
+.water-playing .water-flow-line-a {
+  animation-duration: 4.5s;
+}
+
+.water-playing .water-flow-line-b {
+  animation-duration: 6.5s;
+}
+
 .wave-active .wave-bar {
   animation: fluentlyWave 0.85s ease-in-out infinite;
 }
