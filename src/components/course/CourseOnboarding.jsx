@@ -7,8 +7,6 @@ import {
   Laptop,
   Handshake,
   Globe,
-  Mic,
-  PenLine,
   Sparkles,
   ArrowLeft,
   ArrowRight,
@@ -33,10 +31,93 @@ const PERSONA_ICONS = {
   everyday: Globe,
 };
 
+function SpeakWaveIcon({ className = "w-7 h-7" }) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3" y="11" width="2.4" height="6" rx="1.2" fill="currentColor" opacity="0.65" />
+      <rect x="7.5" y="7" width="2.4" height="14" rx="1.2" fill="currentColor" opacity="0.85" />
+      <rect x="12" y="4" width="2.4" height="20" rx="1.2" fill="currentColor" />
+      <rect x="16.5" y="8" width="2.4" height="12" rx="1.2" fill="currentColor" opacity="0.85" />
+      <rect x="21" y="10.5" width="2.4" height="7" rx="1.2" fill="currentColor" opacity="0.65" />
+    </svg>
+  );
+}
+
+function WriteNibIcon({ className = "w-7 h-7" }) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M15.8 5.2L22.8 12.2L12.6 22.4L5.2 22.8L5.6 15.4L15.8 5.2Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13.5 7.5L20.5 14.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12.5 23.5H23"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+    </svg>
+  );
+}
+
+function SpeakAndWriteIcon({ className = "w-7 h-7" }) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Left voice wave */}
+      <rect x="2.5" y="11" width="2.2" height="6" rx="1.1" fill="currentColor" opacity="0.7" />
+      <rect x="6.5" y="7.5" width="2.2" height="13" rx="1.1" fill="currentColor" />
+      <rect x="10.5" y="10" width="2.2" height="8" rx="1.1" fill="currentColor" opacity="0.8" />
+      {/* Right pen stroke */}
+      <path
+        d="M21.2 6.2L24.2 9.2L16.4 17L13 17.4L13.4 14L21.2 6.2Z"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13 21.5H24"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+    </svg>
+  );
+}
+
 const FOCUS_ICONS = {
-  speaking: Mic,
-  writing: PenLine,
-  both: Sparkles,
+  speaking: SpeakWaveIcon,
+  writing: WriteNibIcon,
+  both: SpeakAndWriteIcon,
 };
 
 export default function CourseOnboarding({
@@ -335,11 +416,13 @@ export default function CourseOnboarding({
                     {opt.badge}
                   </span>
                   <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 ${
-                      selected ? "bg-[#173B67] text-white" : "bg-[#F4F8FE] text-[#4A75C5]"
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-3.5 border transition-colors ${
+                      selected
+                        ? "bg-[#173B67] text-white border-[#173B67] shadow-[0_8px_20px_-6px_rgba(23,59,103,0.45)]"
+                        : "bg-[#EAF2FD] text-[#173B67] border-[#B7D5F3]/80"
                     }`}
                   >
-                    <Icon className="w-6 h-6" aria-hidden="true" />
+                    <Icon className="w-7 h-7" aria-hidden="true" />
                   </div>
                   <div className="font-heading font-bold text-lg text-[#173B67]">
                     {opt.label}

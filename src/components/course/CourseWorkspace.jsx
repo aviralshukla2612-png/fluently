@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { SlidersHorizontal, Sparkles } from "lucide-react";
+import { SlidersHorizontal, Sparkles, Compass, Play } from "lucide-react";
 import { useAuth } from "@/lib/auth/useAuth";
 import { getPersonaMeta } from "@/data/course/personas.js";
 import {
@@ -33,6 +33,7 @@ export default function CourseWorkspace() {
     return computeCourseSummary(initial.levels).currentLevel;
   });
   const [isAdjustingPath, setIsAdjustingPath] = useState(false);
+  const [mobileView, setMobileView] = useState("map"); // 'map' | 'lesson' on < lg screens
 
   // Sync authenticated cloud state gracefully when user signs in
   useEffect(() => {
@@ -237,19 +238,50 @@ export default function CourseWorkspace() {
         </div>
       </div>
 
+      {/* Mobile / Narrow-Screen Quick View Toggle */}
+      <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#F4F8FE] border border-[#DCE7F5] lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileView("map")}
+          className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            mobileView === "map"
+              ? "bg-[#173B67] text-white shadow-xs"
+              : "text-[#4F6482] hover:text-[#173B67]"
+          }`}
+        >
+          <Compass className="w-4 h-4" aria-hidden="true" />
+          <span>Roadmap Map</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView("lesson")}
+          className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            mobileView === "lesson"
+              ? "bg-[#2563EB] text-white shadow-xs"
+              : "text-[#4F6482] hover:text-[#173B67]"
+          }`}
+        >
+          <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+          <span>Play Level {selectedLevelNumber}</span>
+        </button>
+      </div>
+
       {/* Main 2-Column Interactive Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <div className="lg:col-span-5">
+        <div className={`lg:col-span-5 ${mobileView === "map" ? "block" : "hidden lg:block"}`}>
           <CourseWindingMap
             profile={courseState.profile}
             levelsProgress={courseState.levels}
             selectedLevelNumber={selectedLevelNumber}
             currentTargetLevel={summary.currentLevel}
-            onSelectLevel={(lvl) => setSelectedLevelNumber(lvl)}
+            onSelectLevel={(lvl) => {
+              setSelectedLevelNumber(lvl);
+              setMobileView("lesson");
+            }}
           />
         </div>
 
-        <div className="lg:col-span-7 lg:sticky lg:top-24">
+        <div className={`lg:col-span-7 lg:sticky lg:top-24 ${mobileView === "lesson" ? "block" : "hidden lg:block"}`}>
           <CourseLevelWorkspace
             key={`${selectedLevelNumber}-${courseState.profile.persona}-${courseState.profile.focus}`}
             levelNumber={selectedLevelNumber}
