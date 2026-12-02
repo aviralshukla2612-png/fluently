@@ -11,6 +11,9 @@ const AuthContext = createContext({
   syncStatus: "idle", // 'idle' | 'syncing' | 'synced' | 'error'
   syncError: null,
   hasUnsyncedLocalData: false,
+  progressModalOpen: false,
+  openProgressModal: () => {},
+  closeProgressModal: () => {},
   login: async () => {},
   loginWithGoogle: async () => {},
   register: async () => {},
@@ -27,6 +30,10 @@ export function AuthProvider({ children }) {
   const [syncStatus, setSyncStatus] = useState("idle");
   const [syncError, setSyncError] = useState(null);
   const [hasUnsyncedLocalData, setHasUnsyncedLocalData] = useState(false);
+  const [progressModalOpen, setProgressModalOpen] = useState(false);
+
+  const openProgressModal = useCallback(() => setProgressModalOpen(true), []);
+  const closeProgressModal = useCallback(() => setProgressModalOpen(false), []);
 
   // Check if device has local learning data that can be synced
   const checkLocalData = useCallback(() => {
@@ -118,19 +125,21 @@ export function AuthProvider({ children }) {
     return data;
   };
 
-  const loginWithGoogle = async (googleData = {}) => {
-    const res = await fetch("/api/auth/google", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(googleData),
-    });
+  const loginWithGoogle = async (redirectTo = "/progress") => {
+    const safeTarget = typeof redirectTo === "string" ? redirectTo : "/progress";
+    const res = await fetch(
+      `/api/auth/google?format=json&redirect=${encodeURIComponent(safeTarget)}`,
+      { cache: "no-store" }
+    );
 
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data?.error?.message || "Failed to continue with Google.");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.authUrl) {
+      throw new Error(
+        data?.error?.message || "Failed to initiate Google Sign-In."
+      );
     }
 
-    await refreshUser();
+    window.location.assign(data.authUrl);
     return data;
   };
 
@@ -233,6 +242,9 @@ export function AuthProvider({ children }) {
         syncStatus,
         syncError,
         hasUnsyncedLocalData,
+        progressModalOpen,
+        openProgressModal,
+        closeProgressModal,
         login,
         loginWithGoogle,
         register,

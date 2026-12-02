@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import ProgressLink from "@/components/auth/ProgressLink";
 import {
   generateAdaptiveDailyPlan,
   evaluateAdaptivePlan,
@@ -204,13 +205,13 @@ export default function DailyPlanCard() {
             ? "All daily drills complete—steady consistency builds lasting confidence."
             : "Drills adapt automatically from your recent accuracy and daily time budget."}
         </span>
-        <Link
+        <ProgressLink
           href="/progress"
           className="text-[#4A75C5] hover:text-[#173B67] font-semibold inline-flex items-center gap-1 group shrink-0"
         >
           <span>View Detailed Analytics</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-        </Link>
+        </ProgressLink>
       </div>
     </div>
   );

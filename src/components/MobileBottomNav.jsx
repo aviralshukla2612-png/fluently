@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ProgressLink from "@/components/auth/ProgressLink";
 import {
   House,
   Mic,
@@ -36,22 +37,22 @@ export default function MobileBottomNav() {
           const Icon = item.icon;
           const active = isItemActive(item.href);
 
+          const ItemLink = item.href === "/progress" ? ProgressLink : Link;
           return (
             <li key={item.href} className="flex-1">
-              <Link
+              <ItemLink
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-colors text-center touch-manipulation min-h-[46px] ${
-                  active
+                className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-colors text-center touch-manipulation min-h-[46px] ${active
                     ? "text-[#4A75C5] font-semibold"
                     : "text-[#4F6482] hover:text-[#173B67] font-medium"
-                }`}
+                  }`}
               >
                 <Icon className="w-4 h-4 shrink-0 mb-0.5" aria-hidden="true" />
                 <span className="text-[11px] tracking-tight leading-tight truncate w-full">
                   {item.label}
                 </span>
-              </Link>
+              </ItemLink>
             </li>
           );
         })}

@@ -4,6 +4,7 @@ import HeroWaveSection from "@/components/home/HeroWaveSection";
 import HomeTutorBand from "@/components/home/HomeTutorBand";
 import FluencyTrajectoryChart from "@/components/home/FluencyTrajectoryChart";
 import DailyPlanCard from "@/components/learning/DailyPlanCard";
+import ProgressLink from "@/components/auth/ProgressLink";
 
 export const metadata = {
   title: "Home",
@@ -165,13 +166,13 @@ export default function HomePage() {
                   Review your streak, spoken accuracy, and English fluency trajectory over time.
                 </p>
               </div>
-              <Link
+              <ProgressLink
                 href="/progress"
                 className="text-xs sm:text-sm font-semibold text-[#4A75C5] hover:text-[#173B67] inline-flex items-center gap-1 focus-accessible"
               >
                 <span>View Analytics</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </ProgressLink>
             </div>
 
             <FluencyTrajectoryChart />

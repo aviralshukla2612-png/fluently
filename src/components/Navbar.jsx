@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
+import ProgressLink from "@/components/auth/ProgressLink";
 
 const PRIMARY_NAV = [
   { label: "Overview", href: "/" },
@@ -58,16 +59,16 @@ export default function Navbar({ className = "" }) {
       <ul className="flex items-center gap-7">
         {PRIMARY_NAV.map((item) => {
           const active = isItemActive(item);
+          const NavComponent = item.href === "/progress" ? ProgressLink : Link;
           return (
             <li key={item.href}>
-              <Link
+              <NavComponent
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex items-center gap-1.5 py-1.5 text-sm transition-colors whitespace-nowrap focus-accessible border-b-2 ${
-                  active
+                className={`inline-flex items-center gap-1.5 py-1.5 text-sm transition-colors whitespace-nowrap focus-accessible border-b-2 ${active
                     ? "text-[#173B67] font-semibold border-[#4A75C5]"
                     : "text-[#4F6482] font-medium border-transparent hover:text-[#173B67]"
-                }`}
+                  }`}
               >
                 <span>{item.label}</span>
                 {item.badge && (
@@ -75,7 +76,7 @@ export default function Navbar({ className = "" }) {
                     {item.badge}
                   </span>
                 )}
-              </Link>
+              </NavComponent>
             </li>
           );
         })}
@@ -91,9 +92,8 @@ export default function Navbar({ className = "" }) {
         >
           <span>Modules</span>
           <ChevronDown
-            className={`w-3.5 h-3.5 transition-transform duration-200 ${
-              menuOpen ? "rotate-180" : ""
-            }`}
+            className={`w-3.5 h-3.5 transition-transform duration-200 ${menuOpen ? "rotate-180" : ""
+              }`}
             aria-hidden="true"
           />
         </button>
@@ -111,11 +111,10 @@ export default function Navbar({ className = "" }) {
                     key={tool.href}
                     href={tool.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`flex items-center justify-between px-3 py-2 text-xs transition-colors rounded-lg ${
-                      active
+                    className={`flex items-center justify-between px-3 py-2 text-xs transition-colors rounded-lg ${active
                         ? "bg-[#F4F8FE] text-[#173B67] font-semibold"
                         : "text-[#173B67] hover:bg-[#F4F8FE]/70"
-                    }`}
+                      }`}
                   >
                     <span className="font-medium">{tool.label}</span>
                     <span className="text-[11px] text-[#7B8EA8]">{tool.desc}</span>

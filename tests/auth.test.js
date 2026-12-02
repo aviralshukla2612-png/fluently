@@ -11,6 +11,14 @@ import {
 } from "../src/lib/auth/session.js";
 import { checkRateLimit, resetRateLimit } from "../src/lib/auth/rateLimiter.js";
 import { userRepository } from "../src/lib/db/userRepository.js";
+import {
+  createOAuthStateToken,
+  verifyOAuthStateCookie,
+  sanitizeRedirectPath,
+  getPublicOrigin,
+  getGoogleOAuthConfig,
+  buildGoogleAuthorizationUrl,
+} from "../src/lib/auth/googleOAuth.js";
 
 describe("Phase 6 Authentication & Cryptography", () => {
   beforeEach(() => {
@@ -418,5 +426,66 @@ describe("Phase 6 Data Migration & Conflict Handling", () => {
 
     const savedWords = await userRepository.getSavedVocabulary(user.id);
     assert.equal(savedWords.length, 0, "Saved words must be cleared");
+  });
+});
+
+describe("Google OAuth 2.0 Security & Helper Verification", () => {
+  test("OAuth state tokens verify cleanly and reject tampered or mismatched states", () => {
+    const { state, cookieValue } = createOAuthStateToken({ redirectTo: "/progress" });
+
+    const valid = verifyOAuthStateCookie(cookieValue, state);
+    assert.equal(valid.valid, true);
+    assert.equal(valid.redirectTo, "/progress");
+
+    const mismatch = verifyOAuthStateCookie(cookieValue, `${state}_wrong`);
+    assert.equal(mismatch.valid, false);
+
+    const [payloadPart] = cookieValue.split(".");
+    const tamperedCookie = `${payloadPart}.invalid_signature`;
+    const tampered = verifyOAuthStateCookie(tamperedCookie, state);
+    assert.equal(tampered.valid, false);
+  });
+
+  test("sanitizeRedirectPath blocks external and protocol-relative open redirects", () => {
+    assert.equal(sanitizeRedirectPath("/say-it"), "/say-it");
+    assert.equal(sanitizeRedirectPath("https://evil.example/steal"), "/progress");
+    assert.equal(sanitizeRedirectPath("//evil.example/steal"), "/progress");
+    assert.equal(sanitizeRedirectPath("/\\evil.example"), "/progress");
+  });
+
+  test("getPublicOrigin respects forwarded proxy headers and rejects placeholders in config", () => {
+    const mockReq = {
+      url: "http://0.0.0.0:3000/api/auth/google",
+      headers: new Headers({
+        "x-forwarded-proto": "https",
+        "x-forwarded-host": "fluently.emperorsmartsolutions.com",
+      }),
+    };
+    const prevAppUrl = process.env.NEXT_PUBLIC_APP_URL;
+    delete process.env.NEXT_PUBLIC_APP_URL;
+    assert.equal(getPublicOrigin(mockReq), "https://fluently.emperorsmartsolutions.com");
+    if (prevAppUrl !== undefined) process.env.NEXT_PUBLIC_APP_URL = prevAppUrl;
+
+    const prevId = process.env.GOOGLE_CLIENT_ID;
+    const prevSecret = process.env.GOOGLE_CLIENT_SECRET;
+    process.env.GOOGLE_CLIENT_ID = "your_google_oauth_client_id.apps.googleusercontent.com";
+    process.env.GOOGLE_CLIENT_SECRET = "your_google_oauth_client_secret";
+    assert.equal(getGoogleOAuthConfig().configured, false);
+
+    if (prevId === undefined) delete process.env.GOOGLE_CLIENT_ID;
+    else process.env.GOOGLE_CLIENT_ID = prevId;
+    if (prevSecret === undefined) delete process.env.GOOGLE_CLIENT_SECRET;
+    else process.env.GOOGLE_CLIENT_SECRET = prevSecret;
+
+    const authUrl = buildGoogleAuthorizationUrl({
+      clientId: "real-client-id",
+      redirectUri: "https://fluently.emperorsmartsolutions.com/api/auth/google/callback",
+      state: "nonce123",
+    });
+    const parsed = new URL(authUrl);
+    assert.equal(parsed.origin, "https://accounts.google.com");
+    assert.equal(parsed.searchParams.get("client_id"), "real-client-id");
+    assert.equal(parsed.searchParams.get("scope"), "openid email profile");
+    assert.equal(parsed.searchParams.get("state"), "nonce123");
   });
 });

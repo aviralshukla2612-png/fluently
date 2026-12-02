@@ -1,92 +1,95 @@
 import { NextResponse } from "next/server";
-import { createSessionToken, buildSessionCookie } from "@/lib/auth/session.js";
 import { checkRateLimit, getClientIp } from "@/lib/auth/rateLimiter.js";
-import { userRepository } from "@/lib/db/userRepository.js";
+import {
+  getGoogleOAuthConfig,
+  getPublicOrigin,
+  sanitizeRedirectPath,
+  createOAuthStateToken,
+  buildOAuthStateCookieHeader,
+  buildGoogleAuthorizationUrl,
+} from "@/lib/auth/googleOAuth.js";
 
 /**
- * API route to authenticate users with Google
- * Handles both Google OAuth tokens and fast 1-click Google authentication
+ * Initiates real Google OAuth 2.0 Authorization Code flow.
+ * Supports both direct browser 302 redirect (`GET /api/auth/google`)
+ * and JSON URL lookup (`GET /api/auth/google?format=json`) with signed CSRF cookie.
  */
-export async function POST(request) {
-  try {
-    const ip = getClientIp(request);
-    const rateKey = `google_auth:${ip}`;
-    const rateCheck = checkRateLimit(rateKey, 10, 60 * 1000);
+export async function GET(request) {
+  const origin = getPublicOrigin(request);
+  const url = new URL(request.url);
+  const wantsJson = url.searchParams.get("format") === "json";
+  const redirectTo = sanitizeRedirectPath(url.searchParams.get("redirect"), "/progress");
 
-    if (!rateCheck.allowed) {
+  const ip = getClientIp(request);
+  const rateCheck = checkRateLimit(`google_oauth_init:${ip}`, 20, 60 * 1000);
+  if (!rateCheck.allowed) {
+    if (wantsJson) {
       return NextResponse.json(
         {
           success: false,
           error: {
             code: "RATE_LIMITED",
-            message: `Too many attempts. Please wait ${rateCheck.retryAfterSeconds} seconds.`,
+            message: `Too many sign-in attempts. Please wait ${rateCheck.retryAfterSeconds} seconds.`,
           },
         },
         { status: 429 }
       );
     }
+    return NextResponse.redirect(`${origin}/login?error=rate_limited`);
+  }
 
-    const body = await request.json().catch(() => ({}));
-    let email = body.email ? String(body.email).trim().toLowerCase() : "";
-    let displayName = body.displayName ? String(body.displayName).trim() : "";
-
-    // Default fast Google candidate identity if no specific Google profile payload provided
-    if (!email) {
-      email = "google.candidate@fluently.com";
-      displayName = displayName || "Google Student";
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+  const config = getGoogleOAuthConfig();
+  if (!config.configured) {
+    if (wantsJson) {
       return NextResponse.json(
         {
           success: false,
-          error: { code: "INVALID_EMAIL", message: "Invalid Google email address." },
+          error: {
+            code: "GOOGLE_NOT_CONFIGURED",
+            message:
+              "Google Sign-In is not configured on this server yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your environment file.",
+          },
         },
-        { status: 400 }
+        { status: 503 }
       );
     }
+    return NextResponse.redirect(`${origin}/login?error=google_not_configured`);
+  }
 
-    // Find or create user
-    let user = await userRepository.findUserByEmail(email);
+  const { state, cookieValue } = createOAuthStateToken({ redirectTo });
+  const redirectUri = `${origin}/api/auth/google/callback`;
+  const authUrl = buildGoogleAuthorizationUrl({
+    clientId: config.clientId,
+    redirectUri,
+    state,
+  });
 
-    if (!user) {
-      user = await userRepository.createUser({
-        email,
-        displayName: displayName || email.split("@")[0],
-        passwordHash: null, // Google-authenticated users do not have a plain password hash
-      });
-    }
-
-    // Build session token and cookie
-    const sessionToken = await createSessionToken({
-      userId: user.id,
-      email: user.email,
-    });
-
-    const cookie = buildSessionCookie(sessionToken);
-
+  if (wantsJson) {
     const response = NextResponse.json({
       success: true,
-      user: {
-        id: user.id,
-        email: user.email,
-        displayName: user.displayName,
-      },
+      authUrl,
     });
-
-    response.cookies.set(cookie.name, cookie.value, cookie.options);
-
+    response.headers.append("Set-Cookie", buildOAuthStateCookieHeader(cookieValue));
     return response;
-  } catch (err) {
-    console.error("[api/auth/google] Authentication error:", err);
-    return NextResponse.json(
-      {
-        success: false,
-        error: { code: "SERVER_ERROR", message: "Google authentication failed. Please try again." },
-      },
-      { status: 500 }
-    );
   }
+
+  const response = NextResponse.redirect(authUrl);
+  response.headers.append("Set-Cookie", buildOAuthStateCookieHeader(cookieValue));
+  return response;
+}
+
+/**
+ * Rejects unverified client-supplied POST profiles—always require real Google OAuth code exchange.
+ */
+export async function POST() {
+  return NextResponse.json(
+    {
+      success: false,
+      error: {
+        code: "USE_GOOGLE_OAUTH_REDIRECT",
+        message: "Continue with Google requires real Google OAuth authentication via GET /api/auth/google.",
+      },
+    },
+    { status: 405 }
+  );
 }

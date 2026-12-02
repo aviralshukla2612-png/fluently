@@ -22,6 +22,8 @@ import BrandMark from "./BrandMark";
 import Navbar from "./Navbar";
 import MobileBottomNav from "./MobileBottomNav";
 import LanguageSelector from "./LanguageSelector";
+import ProgressLink from "@/components/auth/ProgressLink";
+import ProgressAuthModal from "@/components/auth/ProgressAuthModal";
 import { useAuth } from "@/lib/auth/useAuth";
 
 const FOOTER_COLUMNS = [
@@ -147,8 +149,9 @@ export default function AppShell({ children }) {
                     ? pathname === "/"
                     : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
+                const DrawerLink = item.href === "/progress" ? ProgressLink : Link;
                 return (
-                  <Link
+                  <DrawerLink
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
@@ -163,7 +166,7 @@ export default function AppShell({ children }) {
                       <span className="text-sm truncate">{item.label}</span>
                     </div>
                     <span className="text-xs text-[#7B8EA8] hidden sm:inline">{item.desc}</span>
-                  </Link>
+                  </DrawerLink>
                 );
               })}
             </div>
@@ -213,21 +216,24 @@ export default function AppShell({ children }) {
                       {col.heading}
                     </span>
                     <ul className="flex flex-col gap-2 text-xs">
-                      {col.links.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            className="inline-flex items-center gap-1.5 text-[#4F6482] hover:text-[#173B67] font-medium transition-colors focus-accessible"
-                          >
-                            <span>{item.label}</span>
-                            {item.badge && (
-                              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#F4F8FE] text-[#4A75C5] leading-none">
-                                {item.badge}
-                              </span>
-                            )}
-                          </Link>
-                        </li>
-                      ))}
+                      {col.links.map((item) => {
+                        const FooterLink = item.href === "/progress" ? ProgressLink : Link;
+                        return (
+                          <li key={item.href}>
+                            <FooterLink
+                              href={item.href}
+                              className="inline-flex items-center gap-1.5 text-[#4F6482] hover:text-[#173B67] font-medium transition-colors focus-accessible"
+                            >
+                              <span>{item.label}</span>
+                              {item.badge && (
+                                <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#F4F8FE] text-[#4A75C5] leading-none">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </FooterLink>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 ))}
@@ -241,6 +247,9 @@ export default function AppShell({ children }) {
           </div>
         </footer>
       )}
+
+      {/* Sign-In Gate Popup Modal for Analytics */}
+      <ProgressAuthModal />
 
       {/* Ergonomic 5-Item Mobile Bottom Nav */}
       <MobileBottomNav />
