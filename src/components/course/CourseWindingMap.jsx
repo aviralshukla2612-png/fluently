@@ -20,7 +20,7 @@ import {
 /**
  * S-curve horizontal positions (%) matched cleanly to circle centers
  */
-const WINDING_X_PATTERN = [26, 74, 26, 74, 28, 72, 28, 72];
+const WINDING_X_PATTERN = [30, 70, 30, 70, 30, 70, 30, 70];
 
 /**
  * Produces crisp, untruncated stepping-stone labels without trailing "..."
@@ -168,7 +168,7 @@ function renderChapterPath({
             </button>
 
             {/* Stars + Full Wrapping Caption Pill anchored BELOW the stone circle */}
-            <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 flex flex-col items-center w-36 sm:w-44 pointer-events-none">
+            <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 flex flex-col items-center w-40 sm:w-52 pointer-events-none">
               {isUnlocked && (stars > 0 || progress.bestScore > 0) && (
                 <div className="flex items-center gap-0.5 mb-1" aria-hidden="true">
                   {[1, 2, 3].map((s) => (
