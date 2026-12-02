@@ -181,11 +181,6 @@ export default function HeroWaveSection() {
         <p className="font-heading font-semibold text-lg sm:text-2xl text-[#173B67]">
           “{sentence.text}”
         </p>
-        {sentence.phonetic && (
-          <p className="font-mono-num text-xs text-[#4F6482]">
-            {sentence.phonetic}
-          </p>
-        )}
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <button

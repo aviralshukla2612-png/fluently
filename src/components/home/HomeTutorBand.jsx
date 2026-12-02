@@ -35,10 +35,10 @@ export default function HomeTutorBand() {
     <section className="w-full bg-[#F4F8FE] py-16 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Borderless Lifestyle Photo */}
-        <div className="lg:col-span-6 relative h-[320px] sm:h-[420px] overflow-hidden">
+        <div className="lg:col-span-6 relative h-[320px] sm:h-[420px] overflow-hidden rounded-2xl">
           <Image
-            src="/images/hero.png"
-            alt="Learner practicing English speaking with headphones"
+            src="/images/studio-speaker.jpg"
+            alt="Learner wearing wireless headphones practicing English conversation in a bright studio"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             priority

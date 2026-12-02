@@ -85,7 +85,7 @@ export default function MockTestsLandingPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 shrink-0 text-xs">
+          <div className="w-full lg:w-72 divide-y divide-white/15 border-t border-b border-white/15 shrink-0 text-xs">
             {[
               { label: "Baseline Diagnostic", status: "Coming Soon" },
               { label: "Full Academic Mock", status: "Coming Soon" },
@@ -94,12 +94,12 @@ export default function MockTestsLandingPage() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl bg-white/[0.07] border border-white/10 p-4 space-y-1"
+                className="py-3.5 flex items-center justify-between gap-4"
               >
-                <p className="text-white/70">{item.label}</p>
-                <p className="font-heading font-semibold text-sm text-[#B7D5F3]">
+                <span className="text-white/75">{item.label}</span>
+                <span className="font-heading font-semibold text-sm text-[#B7D5F3]">
                   {item.status}
-                </p>
+                </span>
               </div>
             ))}
           </div>

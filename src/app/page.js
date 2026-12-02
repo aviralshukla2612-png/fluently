@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HeroWaveSection from "@/components/home/HeroWaveSection";
 import HomeTutorBand from "@/components/home/HomeTutorBand";
+import FluencyTrajectoryChart from "@/components/home/FluencyTrajectoryChart";
 import DailyPlanCard from "@/components/learning/DailyPlanCard";
 
 export const metadata = {
@@ -176,50 +177,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <svg
-              viewBox="0 0 800 120"
-              className="w-full h-28 overflow-visible"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="homeCurveLine" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#173B67" />
-                  <stop offset="60%" stopColor="#4A75C5" />
-                  <stop offset="100%" stopColor="#B7D5F3" />
-                </linearGradient>
-                <linearGradient id="homeCurveFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#B7D5F3" stopOpacity="0.45" />
-                  <stop offset="100%" stopColor="#B7D5F3" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 10 98 C 160 92, 260 76, 390 68 C 520 62, 630 36, 790 18 L 790 112 L 10 112 Z"
-                fill="url(#homeCurveFill)"
-              />
-              <path
-                d="M 10 98 C 160 92, 260 76, 390 68 C 520 62, 630 36, 790 18"
-                fill="none"
-                stroke="url(#homeCurveLine)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <circle cx="10" cy="98" r="4" fill="#173B67" />
-              <circle cx="390" cy="68" r="4" fill="#4A75C5" />
-              <circle cx="790" cy="18" r="5" fill="#173B67" />
-              <text x="10" y="84" fill="#4F6482" fontSize="12">
-                65% Accuracy
-              </text>
-              <text
-                x="790"
-                y="10"
-                textAnchor="end"
-                fill="#173B67"
-                fontSize="12"
-                fontWeight="600"
-              >
-                95% Fluency
-              </text>
-            </svg>
+            <FluencyTrajectoryChart />
           </div>
         </div>
       </section>
