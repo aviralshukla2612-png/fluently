@@ -47,15 +47,15 @@ export default function HomePage() {
       {/* 2. Edge-to-Edge Ice Mist (#F4F8FE) Conversational Feedback Band */}
       <HomeTutorBand />
 
-      {/* 3. Full-Bleed Deep Navy (#173B67) English Fluency & IELTS Coming Soon Band */}
+      {/* 3. Full-Bleed Deep Navy (#173B67) English Fluency Band */}
       <section className="w-full bg-[#173B67] py-16 sm:py-24 text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-xl space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B7D5F3]">
                 English Fluency &amp; Real-Time Coaching
               </p>
-              <h2 className="font-heading font-semibold text-3xl sm:text-5xl leading-tight text-white">
+              <h2 className="font-heading font-semibold text-3xl sm:text-5xl leading-[1.1] text-white">
                 Spoken English mastery without the{" "}
                 <span className="font-serif-editorial italic font-normal text-[#B7D5F3]">
                   clutter.
@@ -63,37 +63,34 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center lg:justify-end gap-3 shrink-0">
               <Link
                 href="/conversation"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4A75C5] hover:bg-[#3D65B3] text-white text-xs sm:text-sm font-semibold transition-colors focus-accessible"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#4A75C5] hover:bg-[#3D65B3] text-white text-sm font-semibold whitespace-nowrap transition-colors focus-accessible"
               >
                 <span>Start AI Conversation</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/mock-tests"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold transition-colors focus-accessible"
+                href="/say-it"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white text-sm font-semibold whitespace-nowrap transition-colors focus-accessible"
               >
-                <span>IELTS Mock Tests</span>
-                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-[#B7D5F3]">
-                  Coming Soon
-                </span>
+                <span>Practice Shadowing</span>
               </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15 border-t border-white/15 pt-10">
             <div className="py-5 sm:py-0 sm:pr-8 space-y-1.5">
-              <p className="font-mono-num text-4xl sm:text-5xl font-semibold text-white">
-                96% Match
+              <p className="font-mono-num text-3xl sm:text-4xl font-semibold text-white">
+                96% Accuracy
               </p>
               <p className="text-xs sm:text-sm text-[#B7D5F3]">
                 Deterministic English Speech Scoring
               </p>
             </div>
             <div className="py-5 sm:py-0 sm:px-8 space-y-1.5">
-              <p className="font-mono-num text-4xl sm:text-5xl font-semibold text-white">
+              <p className="font-mono-num text-3xl sm:text-4xl font-semibold text-white">
                 10+ Scenes
               </p>
               <p className="text-xs sm:text-sm text-[#B7D5F3]">
@@ -101,7 +98,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="py-5 sm:py-0 sm:pl-8 space-y-1.5">
-              <p className="font-mono-num text-4xl sm:text-5xl font-semibold text-white">
+              <p className="font-mono-num text-3xl sm:text-4xl font-semibold text-white">
                 15 min
               </p>
               <p className="text-xs sm:text-sm text-[#B7D5F3]">
