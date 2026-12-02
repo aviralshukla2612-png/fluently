@@ -291,11 +291,6 @@ export default function WordExplorer({ words = [] }) {
                           {item.partOfSpeech}
                         </span>
                       </div>
-                      {item.phoneticSpelling && (
-                        <span className="text-xs font-mono text-[#4A75C5] mt-0.5 inline-block">
-                          {item.phoneticSpelling}
-                        </span>
-                      )}
                     </div>
 
                     <div className="flex items-center gap-1.5">

@@ -10,11 +10,9 @@ import {
   Award,
   SlidersHorizontal,
   Volume2,
-  AlertTriangle,
   CheckCircle2,
   Globe,
   Info,
-  HelpCircle,
 } from "lucide-react";
 import { getLanguageConfig } from "@/lib/languages.js";
 
@@ -45,7 +43,6 @@ export default function ConversationHeader({
 }) {
   const [isScenarioModalOpen, setIsScenarioModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [showVoiceHelp, setShowVoiceHelp] = useState(false);
 
   const effectiveCount = messageCount || messagesCount;
   const canRequestSummary = effectiveCount >= 3;
@@ -55,7 +52,7 @@ export default function ConversationHeader({
 
   return (
     <div className="flex flex-col gap-3 border-b border-[#DCE7F5] pb-4">
-      {/* Top Row: Title, Scenario, Language, Actions */}
+      {/* Top Row: Title, Scenario, Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center flex-wrap gap-2 sm:gap-3">
           {/* Go Back to Home */}
@@ -104,7 +101,7 @@ export default function ConversationHeader({
                 ? "bg-[#173B67] text-white border-[#173B67]"
                 : "bg-white border-[#DCE7F5] text-[#4F6482] hover:text-[#173B67]"
             }`}
-            title="Language, level, and voice options"
+            title="Level, voice, and feedback options"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Options</span>
@@ -136,98 +133,47 @@ export default function ConversationHeader({
         </div>
       </div>
 
-      {/* Expandable Options Tray (Language, Voice, Level & Feedback) */}
+      {/* Expandable Options Tray (Voice, Level & Feedback) */}
       {isSettingsOpen && (
         <div className="p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-2xl flex flex-col gap-4 text-xs animate-in fade-in duration-200">
-          {/* Row 1: English Immersion Focus */}
+          {/* Row 1: English Spoken Voice Check */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[#DCE7F5]">
-            <div className="flex items-center gap-2">
-              <Globe className="w-4 h-4 text-[#173B67]" aria-hidden="true" />
-              <span className="font-semibold text-[#173B67]">Practice Language:</span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#173B67] text-white text-xs font-semibold self-start sm:self-auto">
-              English Only (Focused Immersion)
-            </span>
-          </div>
-
-          {/* Row 2: Voice & TTS Synthesis Diagnostic */}
-          <div className="flex flex-col gap-2 pb-3 border-b border-[#DCE7F5]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <Volume2 className="w-4 h-4 text-[#173B67]" aria-hidden="true" />
-                  <span className="font-semibold text-[#173B67]">Spoken Voice for {currentLang.name}:</span>
-                </div>
-                <div className="text-[11px] text-[#4F6482]">
-                  {voiceFallbackStatus === "exact" || voiceFallbackStatus === "subtag" ? (
-                    <span className="inline-flex items-center gap-1.5 text-[#15803D]">
-                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                      <span>
-                        Native Voice: <strong>{selectedVoice?.name || "Installed"}</strong> ({selectedVoice?.lang || currentLang.locale})
-                      </span>
-                    </span>
-                  ) : voiceFallbackStatus === "regional-fallback" ? (
-                    <span className="inline-flex items-center gap-1.5 text-[#15803D]">
-                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[#173B67]" />
-                      <span>
-                        Indic Voice Active: <strong>{selectedVoice?.name}</strong> &bull; Clear phonetic speech for {currentLang.name}
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex flex-wrap items-center gap-1 text-[#555A52]">
-                      <Info className="w-3.5 h-3.5 shrink-0 text-[#173B67]" />
-                      <span>System default speech active.</span>
-                      <button
-                        type="button"
-                        onClick={() => setShowVoiceHelp((prev) => !prev)}
-                        className="text-[#173B67] font-semibold underline hover:text-[#15803D] ml-1 inline-flex items-center gap-0.5 cursor-pointer"
-                      >
-                        <HelpCircle className="w-3 h-3" />
-                        <span>{showVoiceHelp ? "Hide guide" : `Add native ${currentLang.name} voice in Windows`}</span>
-                      </button>
-                    </span>
-                  )}
-                </div>
+            <div className="flex flex-col gap-1">
+              <div className="flex items-center gap-2">
+                <Volume2 className="w-4 h-4 text-[#173B67]" aria-hidden="true" />
+                <span className="font-semibold text-[#173B67]">Spoken English Voice:</span>
               </div>
-
-              <button
-                type="button"
-                onClick={() => onPreviewVoice?.(currentLang.sampleText)}
-                disabled={isPreviewPlaying}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors shrink-0 self-start sm:self-auto focus-accessible ${
-                  isPreviewPlaying
-                    ? "bg-[#173B67] text-white border-[#173B67]"
-                    : "bg-white border-[#B7D5F3] text-[#173B67] hover:bg-[#F4F8FE]"
-                }`}
-                title="Hear how the AI tutor will speak in this language"
-              >
-                <Volume2 className={`w-3.5 h-3.5 ${isPreviewPlaying ? "text-white animate-pulse" : "text-[#15803D]"}`} />
-                <span>{isPreviewPlaying ? "Speaking..." : "Test Voice"}</span>
-              </button>
+              <div className="text-[11px] text-[#4F6482]">
+                {voiceFallbackStatus === "exact" || voiceFallbackStatus === "subtag" || voiceFallbackStatus === "regional-fallback" ? (
+                  <span className="inline-flex items-center gap-1.5 text-[#15803D]">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      Active Voice: <strong>{selectedVoice?.name || "System English"}</strong>
+                    </span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-[#4F6482]">
+                    <Info className="w-3.5 h-3.5 shrink-0 text-[#4A75C5]" />
+                    <span>Browser default English voice active.</span>
+                  </span>
+                )}
+              </div>
             </div>
 
-            {/* Windows Language Pack Installation Guide */}
-            {showVoiceHelp && (
-              <div className="p-3 bg-[#F4F6F0] border border-[#B7D5F3] rounded-xl text-xs text-[#173B67] space-y-1.5 animate-in fade-in duration-150">
-                <div className="flex items-center justify-between font-semibold text-[#173B67]">
-                  <span>Quick Setup: Add native {currentLang.name} speech in Windows</span>
-                  <button
-                    type="button"
-                    onClick={() => setShowVoiceHelp(false)}
-                    className="text-[#4F6482] hover:text-[#173B67] p-0.5"
-                    aria-label="Close guide"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <ol className="list-decimal list-inside space-y-1 text-[#555A52] leading-relaxed">
-                  <li>Press <kbd className="px-1.5 py-0.5 bg-white border border-[#B7D5F3] rounded text-[10px] font-mono text-[#173B67]">Win + I</kbd> on your keyboard to open Windows <strong>Settings</strong>.</li>
-                  <li>Click <strong>Time &amp; Language</strong> &rarr; <strong>Language &amp; Region</strong> (or <strong>Speech</strong>).</li>
-                  <li>Click <strong>Add a language</strong>, search for <strong>{currentLang.name} ({currentLang.nativeName})</strong>, make sure <strong>Text-to-speech</strong> is checked, and click <strong>Install</strong>.</li>
-                  <li>Once downloaded, refresh this page in your browser — your tutor will speak with 100% native {currentLang.name} accent!</li>
-                </ol>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={() => onPreviewVoice?.(currentLang.sampleText)}
+              disabled={isPreviewPlaying}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors shrink-0 self-start sm:self-auto focus-accessible ${
+                isPreviewPlaying
+                  ? "bg-[#173B67] text-white border-[#173B67]"
+                  : "bg-white border-[#B7D5F3] text-[#173B67] hover:bg-[#F4F8FE]"
+              }`}
+              title="Hear how the AI tutor speaks English"
+            >
+              <Volume2 className={`w-3.5 h-3.5 ${isPreviewPlaying ? "text-white animate-pulse" : "text-[#4A75C5]"}`} />
+              <span>{isPreviewPlaying ? "Speaking..." : "Test Voice"}</span>
+            </button>
           </div>
 
           {/* Row 3: Level & Feedback Mode */}

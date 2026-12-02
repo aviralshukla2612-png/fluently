@@ -100,7 +100,7 @@ export default function ProgressDashboard() {
     {
       id: "speaking",
       name: "Speaking (Text-Match)",
-      disclaimer: "Speech recognition text-matching, not acoustic phonetics.",
+      disclaimer: "Spoken word alignment and pronunciation clarity.",
       score: analytics.skills.speaking.averageScore,
       attempts: analytics.skills.speaking.attempts,
       trend: analytics.skills.speaking.trend,

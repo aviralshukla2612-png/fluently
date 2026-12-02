@@ -9,7 +9,7 @@ import { evaluateAchievements } from "@/lib/achievements/achievementEngine.js";
 
 export function useAchievements() {
   const { isAuthenticated } = useAuth();
-  const { activities, streak } = useProgress();
+  const { isLoaded: progressLoaded, activities, streak } = useProgress();
   const [data, setData] = useState({
     achievements: [],
     totalPoints: 0,
@@ -22,64 +22,73 @@ export function useAchievements() {
 
   const analytics = useMemo(() => computeLearningAnalytics(activities), [activities]);
 
-  const loadAchievements = useCallback(async () => {
-    if (isAuthenticated) {
-      try {
-        const res = await fetch("/api/learning/achievements", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          setData(json);
-          if (Array.isArray(json.newlyUnlocked) && json.newlyUnlocked.length > 0) {
-            setActiveToast(json.newlyUnlocked[0]);
+  const loadAchievements = useCallback(
+    async (isCancelled = () => false) => {
+      if (!isAuthenticated && !progressLoaded) {
+        return;
+      }
+
+      if (isAuthenticated) {
+        try {
+          const res = await fetch("/api/learning/achievements", { cache: "no-store" });
+          if (isCancelled()) return;
+          if (res.ok) {
+            const json = await res.json();
+            if (isCancelled()) return;
+            setData(json);
+            if (Array.isArray(json.newlyUnlocked) && json.newlyUnlocked.length > 0) {
+              setActiveToast(json.newlyUnlocked[0]);
+            }
+          }
+        } catch (err) {
+          console.warn("[useAchievements] Cloud fetch error:", err);
+        } finally {
+          if (!isCancelled()) {
+            setIsLoading(false);
           }
         }
-      } catch (err) {
-        console.warn("[useAchievements] Cloud fetch error:", err);
-      } finally {
+      } else {
+        // Guest local evaluation
+        await Promise.resolve();
+        if (isCancelled()) return;
+        const localUnlocked = getItem(STORAGE_KEYS.ACHIEVEMENTS, []);
+        const evalResult = evaluateAchievements(activities, analytics, streak, localUnlocked);
+
+        setData({
+          achievements: evalResult.achievements,
+          totalPoints: evalResult.totalPoints,
+          unlockedCount: evalResult.unlockedCount,
+          totalCount: evalResult.totalCount,
+          newlyUnlocked: evalResult.newlyUnlocked,
+        });
+
+        if (evalResult.newlyUnlocked.length > 0) {
+          const updatedUnlocked = [
+            ...localUnlocked,
+            ...evalResult.newlyUnlocked.map((a) => ({
+              achievementId: a.id,
+              unlockedAt: a.unlockedAt,
+              points: a.points,
+            })),
+          ];
+          setItem(STORAGE_KEYS.ACHIEVEMENTS, updatedUnlocked);
+          setActiveToast(evalResult.newlyUnlocked[0]);
+        }
+
         setIsLoading(false);
       }
-    } else {
-      // Guest local evaluation
-      await Promise.resolve();
-      const localUnlocked = getItem(STORAGE_KEYS.ACHIEVEMENTS, []);
-      const evalResult = evaluateAchievements(activities, analytics, streak, localUnlocked);
-
-      setData({
-        achievements: evalResult.achievements,
-        totalPoints: evalResult.totalPoints,
-        unlockedCount: evalResult.unlockedCount,
-        totalCount: evalResult.totalCount,
-        newlyUnlocked: evalResult.newlyUnlocked,
-      });
-
-      if (evalResult.newlyUnlocked.length > 0) {
-        // Save new unlocks locally for guest
-        const updatedUnlocked = [
-          ...localUnlocked,
-          ...evalResult.newlyUnlocked.map((a) => ({
-            achievementId: a.id,
-            unlockedAt: a.unlockedAt,
-            points: a.points,
-          })),
-        ];
-        setItem(STORAGE_KEYS.ACHIEVEMENTS, updatedUnlocked);
-        setActiveToast(evalResult.newlyUnlocked[0]);
-      }
-
-      setIsLoading(false);
-    }
-  }, [isAuthenticated, activities, analytics, streak]);
+    },
+    [isAuthenticated, progressLoaded, activities, analytics, streak]
+  );
 
   useEffect(() => {
-    let active = true;
+    let cancelled = false;
     const run = async () => {
-      await loadAchievements();
+      await loadAchievements(() => cancelled);
     };
-    if (active) {
-      run();
-    }
+    run();
     return () => {
-      active = false;
+      cancelled = true;
     };
   }, [loadAchievements]);
 
@@ -87,11 +96,13 @@ export function useAchievements() {
     setActiveToast(null);
   }, []);
 
+  const refreshAchievements = useCallback(() => loadAchievements(), [loadAchievements]);
+
   return {
     ...data,
     isLoading,
     activeToast,
     dismissToast,
-    refreshAchievements: loadAchievements,
+    refreshAchievements,
   };
 }

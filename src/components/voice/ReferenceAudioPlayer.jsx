@@ -1,4 +1,4 @@
-import { Volume2, Square, Globe, ChevronDown } from "lucide-react";
+import { Volume2, Square, ChevronDown } from "lucide-react";
 import { VOICE_STATES } from "@/lib/voice/useVoiceEngine";
 import { DEFAULT_SPEED_OPTIONS } from "@/data/sentences";
 
@@ -19,18 +19,11 @@ export default function ReferenceAudioPlayer({
 
   return (
     <div className="flex flex-col gap-5 pb-2">
-      {/* Subtle Metadata Row */}
+      {/* Subtle Category & Level Row */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2.5 text-[#4F6482]">
-          <span className="font-semibold uppercase tracking-[0.16em] text-[#4A75C5]">
-            {sentence?.category || "Target Sentence"}
-          </span>
-          <span className="text-[#B7D5F3]" aria-hidden="true">•</span>
-          <span className="inline-flex items-center gap-1 text-[#7B8EA8] font-medium">
-            <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{sentence?.language || "en-US"}</span>
-          </span>
-        </div>
+        <span className="font-semibold uppercase tracking-[0.16em] text-[#4A75C5]">
+          {sentence?.category || "Everyday English"}
+        </span>
 
         {sentence?.difficulty && (
           <span className="text-[11px] font-semibold text-[#173B67] bg-[#F4F8FE] px-3 py-1 rounded-full">
@@ -44,12 +37,6 @@ export default function ReferenceAudioPlayer({
         <p className="font-heading font-semibold text-2xl sm:text-[34px] text-[#173B67] leading-[1.18] tracking-tight">
           “{sentence?.text || "…"}”
         </p>
-
-        {sentence?.phonetic && (
-          <p className="text-xs sm:text-sm font-mono-num text-[#4A75C5] tracking-wide">
-            {sentence.phonetic}
-          </p>
-        )}
 
         {sentence?.contextNote && (
           <p className="text-xs sm:text-sm text-[#4F6482] border-l-[3px] border-[#4A75C5]/35 pl-3.5 py-0.5 leading-relaxed">
@@ -160,7 +147,7 @@ export default function ReferenceAudioPlayer({
             >
               {voices.map((v) => (
                 <option key={v.name} value={v.name}>
-                  {v.name} ({v.lang})
+                  {v.name}
                 </option>
               ))}
             </select>

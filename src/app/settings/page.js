@@ -2,7 +2,7 @@ import AccountSettings from "@/components/auth/AccountSettings";
 
 export const metadata = {
   title: "Account Settings",
-  description: "Manage your Shadowly learning profile, cloud synchronization preferences, and account privacy.",
+  description: "Manage your Fluently English learning profile, cloud synchronization preferences, and account privacy.",
 };
 
 export default function SettingsPage() {

@@ -51,11 +51,14 @@ export default function DictationWorkspace() {
   useEffect(() => {
     if (typeof window !== "undefined" && isSpeechSynthesisSupported()) {
       getAvailableVoices().then((loadedVoices) => {
-        setVoices(loadedVoices);
+        const englishVoices = loadedVoices.filter((v) =>
+          v.lang?.toLowerCase().startsWith("en")
+        );
+        const filtered = englishVoices.length > 0 ? englishVoices : loadedVoices;
+        setVoices(filtered);
         const naturalEn =
-          loadedVoices.find((v) => v.lang === "en-US" && !v.name.includes("Google")) ||
-          loadedVoices.find((v) => v.lang?.startsWith("en")) ||
-          loadedVoices[0] ||
+          filtered.find((v) => v.lang === "en-US" && !v.name.includes("Google")) ||
+          filtered[0] ||
           null;
         setSelectedVoice(naturalEn);
       });

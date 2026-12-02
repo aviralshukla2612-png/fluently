@@ -83,12 +83,16 @@ export function useVoiceEngine({ initialSentence = null, initialSpeed = 1.0 } = 
 
     getAvailableVoices().then((availableVoices) => {
       if (!isMountedRef.current) return;
-      setVoices(availableVoices);
+      const englishVoices = availableVoices.filter((v) =>
+        v.lang?.toLowerCase().startsWith("en")
+      );
+      const filteredVoices =
+        englishVoices.length > 0 ? englishVoices : availableVoices;
+      setVoices(filteredVoices);
       // Prioritize natural US/UK English voices
       const defaultVoice =
-        availableVoices.find((v) => v.lang === "en-US" && !v.name.includes("Google")) ||
-        availableVoices.find((v) => v.lang?.startsWith("en")) ||
-        availableVoices[0] ||
+        filteredVoices.find((v) => v.lang === "en-US" && !v.name.includes("Google")) ||
+        filteredVoices[0] ||
         null;
       setSelectedVoice(defaultVoice);
     });

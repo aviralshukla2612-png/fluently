@@ -8,48 +8,58 @@ import { evaluateAllGoals, validateGoalInput } from "@/lib/goals/goalManager.js"
 
 export function useGoals() {
   const { isAuthenticated } = useAuth();
-  const { activities } = useProgress();
+  const { isLoaded: progressLoaded, activities } = useProgress();
   const [goals, setGoals] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchGoals = useCallback(async () => {
-    try {
-      if (isAuthenticated) {
-        const res = await fetch("/api/learning/goals", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          setGoals(json.goals || []);
+  const fetchGoals = useCallback(
+    async (isCancelled = () => false) => {
+      if (!isAuthenticated && !progressLoaded) {
+        return;
+      }
+
+      try {
+        if (isAuthenticated) {
+          const res = await fetch("/api/learning/goals", { cache: "no-store" });
+          if (isCancelled()) return;
+          if (res.ok) {
+            const json = await res.json();
+            if (isCancelled()) return;
+            setGoals(json.goals || []);
+          } else {
+            const localStored = getItem(STORAGE_KEYS.GOALS, []);
+            setGoals(evaluateAllGoals(localStored, activities));
+          }
         } else {
-          // If server fails or unauthorized, fallback to empty or local
+          // Guest mode: local evaluation from storage & activities
+          await Promise.resolve();
+          if (isCancelled()) return;
           const localStored = getItem(STORAGE_KEYS.GOALS, []);
           setGoals(evaluateAllGoals(localStored, activities));
         }
-      } else {
-        // Guest mode: local evaluation from storage & activities
-        await Promise.resolve();
+      } catch (err) {
+        if (isCancelled()) return;
+        setError(err.message);
         const localStored = getItem(STORAGE_KEYS.GOALS, []);
         setGoals(evaluateAllGoals(localStored, activities));
+      } finally {
+        if (!isCancelled()) {
+          setIsLoading(false);
+        }
       }
-    } catch (err) {
-      setError(err.message);
-      const localStored = getItem(STORAGE_KEYS.GOALS, []);
-      setGoals(evaluateAllGoals(localStored, activities));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [isAuthenticated, activities]);
+    },
+    [isAuthenticated, progressLoaded, activities]
+  );
 
   useEffect(() => {
-    let active = true;
+    let cancelled = false;
     const run = async () => {
-      await fetchGoals();
+      await fetchGoals(() => cancelled);
     };
-    if (active) {
-      run();
-    }
+    run();
     return () => {
-      active = false;
+      cancelled = true;
     };
   }, [fetchGoals]);
 
@@ -167,6 +177,8 @@ export function useGoals() {
     [isAuthenticated, activities, fetchGoals]
   );
 
+  const refreshGoals = useCallback(() => fetchGoals(), [fetchGoals]);
+
   return {
     goals,
     isLoading,
@@ -174,6 +186,6 @@ export function useGoals() {
     createGoal,
     updateGoal,
     deleteGoal,
-    refreshGoals: fetchGoals,
+    refreshGoals,
   };
 }

@@ -37,8 +37,8 @@ export default function TranscriptPanel({
             {!recognitionSupported
               ? "Audio Only"
               : isRecording
-              ? "en-US Live"
-              : "en-US Ready"}
+              ? "Live"
+              : "Ready"}
           </span>
         </span>
       </div>

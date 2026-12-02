@@ -12,7 +12,7 @@ export default function VocabularyPage() {
     <ModulePage
       eyebrow="Explore • Learn • Remember"
       title="Vocabulary Bank"
-      description="Build a high-retention lexical repertoire with phonetic guides, usage collocations, interactive flashcards, and spaced repetition."
+      description="Build a high-retention English vocabulary with spoken pronunciation, usage collocations, interactive flashcards, and spaced repetition."
       badge="Lexical Module"
     >
       <VocabularyWorkspace />

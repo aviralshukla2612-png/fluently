@@ -43,7 +43,7 @@ export const metadata = {
     default: "Fluently — Your English. Your Confidence.",
   },
   description:
-    "Practice every day. Speak fluently. Grow confidently through voice shadowing, AI conversation coaching, and IELTS academic mock simulations.",
+    "Practice every day. Speak fluently. Grow confidently through spoken English shadowing, AI conversation coaching, and adaptive daily plans.",
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },

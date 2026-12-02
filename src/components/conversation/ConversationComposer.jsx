@@ -267,9 +267,7 @@ export default function ConversationComposer({
             placeholder={
               isRecording
                 ? "Listening... words will appear here"
-                : languageConfig && languageConfig.id !== "en"
-                  ? `Type or speak in ${languageConfig.name} (${languageConfig.nativeName})...`
-                  : "Type or speak your message in English (Enter to send)..."
+                : "Type or speak your message in English (Enter to send)..."
             }
             className="w-full px-4 py-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-2xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus-accessible resize-none max-h-[140px] leading-relaxed"
           />

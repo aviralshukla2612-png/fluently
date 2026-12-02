@@ -163,12 +163,6 @@ export default function FlashcardDeck({ words = [] }) {
               </h3>
               <div className="flex items-center gap-2 text-sm text-[#4F6482]">
                 <span className="italic">{activeWord.partOfSpeech}</span>
-                {activeWord.phoneticSpelling && (
-                  <>
-                    <span>•</span>
-                    <span className="font-mono text-[#4A75C5]">{activeWord.phoneticSpelling}</span>
-                  </>
-                )}
               </div>
               <p className="text-xs text-[#7B8EA8] mt-4 flex items-center gap-1.5">
                 <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
