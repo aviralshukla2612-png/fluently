@@ -21,9 +21,9 @@ export default function AIFeedbackPanel({
   // 1. Idle state before learner requests feedback
   if (status === AI_STATUS.IDLE && !feedback) {
     return (
-      <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#F4F8FE] rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F4F8FE] text-[#4A75C5] flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-10 h-10 rounded-2xl bg-white text-[#4A75C5] flex items-center justify-center shrink-0 mt-0.5">
             <Bot className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
@@ -31,7 +31,7 @@ export default function AIFeedbackPanel({
               AI Learning Coach
             </h4>
             <p className="text-xs text-[#4F6482] mt-0.5">
-              Get personalized tips, grammar context, and practice suggestions based on your attempt.
+              Get personalized tips, phrasing context, and practice suggestions based on your take.
             </p>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default function AIFeedbackPanel({
         <button
           type="button"
           onClick={onRequest}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4A75C5] text-white text-xs font-semibold hover:bg-[#4338CA] transition-colors shrink-0 shadow-xs focus-accessible"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4A75C5] text-white text-xs font-semibold hover:bg-[#3D65B3] transition-colors shrink-0 focus-accessible cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Get AI Feedback</span>
@@ -52,11 +52,11 @@ export default function AIFeedbackPanel({
   if (status === AI_STATUS.LOADING) {
     return (
       <div
-        className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-7  flex flex-col items-center justify-center gap-3 text-center"
+        className="bg-[#F4F8FE] rounded-3xl p-6 sm:p-7 flex flex-col items-center justify-center gap-3 text-center"
         role="status"
         aria-live="polite"
       >
-        <div className="w-12 h-12 rounded-full bg-[#F4F8FE] text-[#4A75C5] flex items-center justify-center animate-pulse">
+        <div className="w-12 h-12 rounded-full bg-white text-[#4A75C5] flex items-center justify-center animate-pulse">
           <Loader2 className="w-6 h-6 animate-spin text-[#4A75C5]" aria-hidden="true" />
         </div>
         <div>
@@ -75,12 +75,12 @@ export default function AIFeedbackPanel({
   if (status === AI_STATUS.ERROR || error) {
     return (
       <div
-        className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-4"
+        className="bg-[#F4F8FE] rounded-3xl p-6 flex flex-col gap-4"
         role="alert"
         aria-live="assertive"
       >
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F8EFD9] text-[#93621B] flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-10 h-10 rounded-2xl bg-[#F8EFD9] text-[#93621B] flex items-center justify-center shrink-0 mt-0.5">
             <AlertCircle className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="flex-1">
@@ -88,7 +88,7 @@ export default function AIFeedbackPanel({
               <h4 className="font-heading font-semibold text-base text-[#173B67]">
                 AI Coach Offline
               </h4>
-              <span className="text-[11px] font-mono text-[#93621B] bg-[#F8EFD9] px-2 py-0.5 rounded">
+              <span className="text-[11px] font-mono-num text-[#93621B] bg-[#F8EFD9] px-2.5 py-0.5 rounded-full">
                 {error?.code || "UNAVAILABLE"}
               </span>
             </div>
@@ -98,14 +98,14 @@ export default function AIFeedbackPanel({
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-[#E6EFFA] text-xs">
+        <div className="flex items-center justify-between pt-3 border-t border-[#173B67]/10 text-xs">
           <span className="text-[#7B8EA8]">
             Make sure your Ollama instance is active with model `llama3.2:1b`.
           </span>
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#F4F8FE] border border-[#173B67]/12 text-xs font-semibold text-[#173B67] hover:bg-[#F4F8FE] hover:border-[#B7D5F3] transition-colors focus-accessible shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-xs font-semibold text-[#173B67] hover:bg-[#EAF2FC] transition-colors focus-accessible cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Retry Analysis</span>
@@ -131,14 +131,14 @@ export default function AIFeedbackPanel({
 
   return (
     <div
-      className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-7  flex flex-col gap-6"
+      className="bg-[#F4F8FE] rounded-3xl p-6 sm:p-7 flex flex-col gap-6"
       role="region"
       aria-label="AI Learning Feedback"
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-4">
+      <div className="flex items-center justify-between border-b border-[#173B67]/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F4F8FE] text-[#4A75C5] flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-2xl bg-white text-[#4A75C5] flex items-center justify-center shrink-0">
             <Sparkles className="w-5 h-5 stroke-[2]" aria-hidden="true" />
           </div>
           <div>
@@ -146,7 +146,7 @@ export default function AIFeedbackPanel({
               <h4 className="font-heading font-bold text-lg text-[#173B67]">
                 Your AI Coach
               </h4>
-              <span className="text-[11px] font-semibold text-[#4A75C5] bg-[#F4F8FE] px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-semibold text-[#4A75C5] bg-white px-2.5 py-0.5 rounded-full">
                 Personalized
               </span>
             </div>
@@ -159,7 +159,7 @@ export default function AIFeedbackPanel({
         <button
           type="button"
           onClick={onRetry}
-          className="text-xs font-medium text-[#4F6482] hover:text-[#173B67] flex items-center gap-1 focus-accessible"
+          className="text-xs font-medium text-[#4F6482] hover:text-[#173B67] flex items-center gap-1 focus-accessible cursor-pointer"
           title="Refresh AI advice"
         >
           <RotateCcw className="w-3 h-3" aria-hidden="true" />
@@ -168,7 +168,7 @@ export default function AIFeedbackPanel({
       </div>
 
       {/* Overall Coach Message */}
-      <div className="p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-start gap-3">
+      <div className="p-4 bg-white/85 rounded-2xl flex items-start gap-3">
         <Bot className="w-5 h-5 text-[#4A75C5] shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs sm:text-sm text-[#173B67] leading-relaxed font-medium">
           {overallFeedback}

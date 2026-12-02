@@ -5,7 +5,6 @@ export default function AttemptHistory({
   currentSentenceId,
   onClearHistory,
 }) {
-  // Filter attempts for the active target sentence
   const sentenceAttempts = attempts.filter(
     (att) => att.sentenceId === currentSentenceId
   );
@@ -15,19 +14,19 @@ export default function AttemptHistory({
   }
 
   return (
-    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-4">
-      <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-3">
+    <div className="bg-[#F4F8FE]/80 rounded-3xl p-6 sm:p-7 flex flex-col gap-4">
+      <div className="flex items-center justify-between border-b border-[#173B67]/10 pb-3.5">
         <div className="flex items-center gap-2">
           <History className="w-4 h-4 text-[#4A75C5]" aria-hidden="true" />
           <h3 className="font-heading font-semibold text-base text-[#173B67]">
-            Session Attempt History
+            Session Takes
           </h3>
         </div>
 
         <button
           type="button"
           onClick={onClearHistory}
-          className="inline-flex items-center gap-1 text-[11px] text-[#7B8EA8] hover:text-[#A5413B] transition-colors focus-accessible px-2 py-0.5 rounded"
+          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#7B8EA8] hover:text-[#A5413B] transition-colors focus-accessible px-2 py-0.5 rounded cursor-pointer"
           title="Clear in-memory attempts"
         >
           <Trash2 className="w-3 h-3" aria-hidden="true" />
@@ -35,7 +34,7 @@ export default function AttemptHistory({
         </button>
       </div>
 
-      <div className="flex flex-col gap-2.5">
+      <div className="divide-y divide-[#173B67]/10">
         {sentenceAttempts.map((attempt, index) => {
           const prevAttempt = sentenceAttempts[index - 1];
           let scoreDiff = null;
@@ -58,15 +57,15 @@ export default function AttemptHistory({
           return (
             <div
               key={attempt.id}
-              className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs"
+              className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3 text-xs"
             >
-              <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#F4F8FE]/70 font-mono text-[11px] font-semibold text-[#173B67] flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="font-mono-num text-[11px] font-semibold text-[#4A75C5] shrink-0">
                   #{attempt.sequence}
                 </span>
 
-                <div className="flex flex-col">
-                  <span className="font-medium text-[#173B67] truncate max-w-[200px] sm:max-w-xs">
+                <div className="flex flex-col min-w-0">
+                  <span className="font-medium text-[#173B67] truncate">
                     “{attempt.transcriptText || "(no words recognized)"}”
                   </span>
                   <span className="text-[10px] text-[#7B8EA8]">
@@ -78,13 +77,12 @@ export default function AttemptHistory({
               <div className="flex items-center gap-2 shrink-0">
                 {scoreDiff !== null && (
                   <span
-                    className={`inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded ${
-                      scoreDiff > 0
+                    className={`inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full ${scoreDiff > 0
                         ? "bg-[#ECFDF5] text-[#15803D]"
                         : scoreDiff < 0
-                        ? "bg-[#F8E8E5] text-[#A5413B]"
-                        : "bg-[#F4F8FE] text-[#7B8EA8]"
-                    }`}
+                          ? "bg-[#F8E8E5] text-[#A5413B]"
+                          : "bg-white text-[#7B8EA8]"
+                      }`}
                   >
                     {scoreDiff > 0 ? (
                       <TrendingUp className="w-2.5 h-2.5 mr-0.5" aria-hidden="true" />
@@ -97,7 +95,7 @@ export default function AttemptHistory({
                   </span>
                 )}
 
-                <span className="font-heading font-bold text-sm text-[#173B67] bg-[#F4F8FE]/70 px-2 py-0.5 rounded-lg">
+                <span className="font-mono-num font-bold text-sm text-[#173B67]">
                   {scoreVal}%
                 </span>
               </div>

@@ -2,9 +2,9 @@ import { Check, X, ArrowRight, Plus } from "lucide-react";
 
 export default function ScoringLegend() {
   return (
-    <div className="bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+    <div className="border-t border-[#173B67]/10 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
       <span className="font-semibold text-[#173B67] text-[11px] uppercase tracking-wider">
-        Scoring Key:
+        Scoring Key
       </span>
       <div className="flex flex-wrap items-center gap-3">
         {/* Match */}

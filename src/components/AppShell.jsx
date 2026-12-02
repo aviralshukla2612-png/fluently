@@ -31,6 +31,7 @@ export default function AppShell({ children }) {
 
   const isHome = pathname === "/";
   const isConversation = pathname === "/conversation";
+  const isSayIt = pathname === "/say-it";
   const isAuthActive = pathname === "/settings" || pathname === "/login";
 
   return (
@@ -150,6 +151,8 @@ export default function AppShell({ children }) {
             ? "pb-20 md:pb-0"
             : isConversation
             ? "max-w-6xl mx-auto px-3 sm:px-6 md:px-8 flex flex-col min-h-0 overflow-hidden pb-20 md:pb-4 pt-4"
+            : isSayIt
+            ? "max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 pb-24 md:pb-16"
             : "max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 pb-24 md:pb-16"
         }`}
       >

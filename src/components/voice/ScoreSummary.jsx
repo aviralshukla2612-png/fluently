@@ -49,7 +49,7 @@ export default function ScoreSummary({ result }) {
             Transcript Match Score
           </h3>
           <p className="text-xs text-[#4F6482] mt-1">
-            Calculated via minimum edit distance (Levenshtein alignment).
+            Word-by-word pronunciation and phrasing alignment.
           </p>
         </div>
 

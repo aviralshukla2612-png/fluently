@@ -7,24 +7,24 @@ export default function WordComparison({ alignment = [] }) {
   }
 
   return (
-    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-7  flex flex-col gap-6">
-      <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-3">
+    <div className="bg-[#F4F8FE]/80 rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
+      <div className="flex items-center justify-between border-b border-[#173B67]/10 pb-3.5">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4A75C5]">
             Word-by-Word Alignment
           </span>
           <h3 className="font-heading font-semibold text-base sm:text-lg text-[#173B67] mt-0.5">
             Detailed Comparison
           </h3>
         </div>
-        <span className="text-xs text-[#4F6482] bg-[#F4F8FE] border border-[#173B67]/12 px-2.5 py-1 rounded-md">
-          {alignment.length} tokens evaluated
+        <span className="font-mono-num text-xs font-medium text-[#4F6482] bg-white px-3 py-1 rounded-full">
+          {alignment.length} words
         </span>
       </div>
 
-      {/* Aligned Tokens Flow Container */}
+      {/* Aligned Tokens Open Flow */}
       <div
-        className="flex flex-wrap items-center gap-2.5 p-4 sm:p-5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl leading-relaxed"
+        className="flex flex-wrap items-center gap-2.5 leading-relaxed"
         role="list"
         aria-label="Word-level alignment details"
       >

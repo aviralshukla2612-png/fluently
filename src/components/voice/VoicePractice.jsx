@@ -13,7 +13,25 @@ import ScoreSummary from "./ScoreSummary";
 import WordComparison from "./WordComparison";
 import AttemptHistory from "./AttemptHistory";
 import AIFeedbackPanel from "./AIFeedbackPanel";
-import { Sparkles, ChevronRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ChevronRight, RotateCcw } from "lucide-react";
+
+const SHADOWING_STEPS = [
+  {
+    num: "01",
+    title: "Absorb the melody",
+    desc: "Play once at 1x speed and notice where native speakers link words.",
+  },
+  {
+    num: "02",
+    title: "Shadow aloud smoothly",
+    desc: "Press Record and match natural rhythm instead of isolated sounds.",
+  },
+  {
+    num: "03",
+    title: "Compare & refine",
+    desc: "Replay your take alongside word alignment and AI coaching cues.",
+  },
+];
 
 export default function VoicePractice() {
   const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
@@ -82,29 +100,45 @@ export default function VoicePractice() {
   };
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-5 max-w-[1020px] mx-auto pb-16">
-      {/* Session Header & Sentence Selector Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#DCE7F5] pb-2.5">
-        <div className="flex items-center gap-2.5">
-          <h2 className="font-heading font-bold text-lg sm:text-xl text-[#173B67]">
-            Sentence {activeSentenceIndex + 1} of {REFERENCE_SENTENCES.length}
-          </h2>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A75C5] bg-[#EAF2FC] px-2 py-0.5 rounded-full border border-[#B7D5F3]">
-            Unit 1
+    <div className="flex flex-col gap-7 pb-12">
+      {/* Clean Studio Drill Bar & Integrated Live Status */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#173B67]/10 pb-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono-num text-sm font-semibold text-[#4A75C5]">
+              {String(activeSentenceIndex + 1).padStart(2, "0")}/
+              {String(REFERENCE_SENTENCES.length).padStart(2, "0")}
+            </span>
+            <h2 className="font-heading font-semibold text-lg text-[#173B67]">
+              Sentence {activeSentenceIndex + 1} of {REFERENCE_SENTENCES.length}
+            </h2>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A75C5] bg-[#F4F8FE] px-2.5 py-0.5 rounded-full">
+              Unit 1
+            </span>
+          </div>
+
+          <span className="hidden sm:inline text-[#B7D5F3]" aria-hidden="true">
+            |
           </span>
+
+          <VoiceStatus
+            state={state}
+            errorMessage={errorMessage}
+            recognitionError={recognitionError}
+          />
         </div>
 
-        {/* Quick sentence switcher tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        {/* Drill Tabs */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 shrink-0">
           {REFERENCE_SENTENCES.map((s, idx) => (
             <button
               key={s.id}
               type="button"
               onClick={() => handleSelectSentence(idx)}
-              className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors focus-accessible ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors focus-accessible cursor-pointer ${
                 activeSentenceIndex === idx
-                  ? "bg-[#173B67] text-white shadow-xs"
-                  : "bg-[#F4F8FE]/70 text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
+                  ? "bg-[#173B67] text-white"
+                  : "bg-[#F4F8FE] text-[#4F6482] hover:text-[#173B67] hover:bg-[#EAF2FC]"
               }`}
             >
               Drill {idx + 1}
@@ -113,7 +147,7 @@ export default function VoicePractice() {
           <button
             type="button"
             onClick={handleNextSentence}
-            className="p-1 rounded-full bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:text-[#173B67] hover:bg-white transition-colors focus-accessible ml-0.5"
+            className="p-1.5 rounded-full bg-[#F4F8FE] text-[#4F6482] hover:text-[#173B67] hover:bg-[#EAF2FC] transition-colors focus-accessible ml-1 cursor-pointer"
             title="Next sentence"
             aria-label="Next sentence"
           >
@@ -122,20 +156,10 @@ export default function VoicePractice() {
         </div>
       </div>
 
-      {/* Real-time Status Alert / Feedback */}
-      <div>
-        <VoiceStatus
-          state={state}
-          errorMessage={errorMessage}
-          recognitionError={recognitionError}
-        />
-      </div>
-
-      {/* Main Two-Column Practice Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-        {/* Left Column: Reference Player, Controls, and Assessment */}
-        <div className="lg:col-span-7 flex flex-col gap-5">
-          {/* 1. Reference Audio Player */}
+      {/* Asymmetric Open Two-Column Acoustic Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Left Primary Practice Stage */}
+        <div className="lg:col-span-7 flex flex-col gap-6">
           <ReferenceAudioPlayer
             sentence={sentence}
             state={state}
@@ -149,7 +173,6 @@ export default function VoicePractice() {
             disabled={!capabilities.ttsSupported}
           />
 
-          {/* 2. Recording Controls */}
           <RecordingControls
             state={state}
             duration={recordingDuration}
@@ -161,14 +184,12 @@ export default function VoicePractice() {
             disabled={!capabilities.recordingSupported}
           />
 
-          {/* 3. Recorded Audio Playback */}
           <RecordedAudioPlayer
             key={recordedAudio?.audioUrl || "empty"}
             recordedAudio={recordedAudio}
             onRetry={handleResetSession}
           />
 
-          {/* 4. Deterministic Speech Assessment & AI Coach */}
           {currentScore && (
             <div className="flex flex-col gap-6 pt-2">
               <ScoreSummary result={currentScore} />
@@ -184,9 +205,8 @@ export default function VoicePractice() {
           )}
         </div>
 
-        {/* Right Column: Real-time Transcript, History & Pedagogical Guidance */}
+        {/* Right Companion Stream & Editorial Guide */}
         <div className="lg:col-span-5 flex flex-col gap-6">
-          {/* Transcript Panel */}
           <TranscriptPanel
             interimTranscript={interimTranscript}
             finalTranscript={finalTranscript}
@@ -195,54 +215,50 @@ export default function VoicePractice() {
             state={state}
           />
 
-          {/* In-Memory Attempt History */}
           <AttemptHistory
             attempts={attempts}
             currentSentenceId={sentence.id}
             onClearHistory={clearAttemptHistory}
           />
 
-          {/* Technique Guidelines Card */}
-          <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-3">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#4A75C5]" aria-hidden="true" />
-              <h3 className="font-heading font-semibold text-base text-[#173B67]">
+          {/* Clean Numbered Shadowing Guide + Integrated Reset */}
+          <div className="bg-[#F4F8FE]/70 rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4A75C5]">
+                Technique
+              </p>
+              <h3 className="font-heading font-semibold text-lg text-[#173B67] mt-1">
                 The Shadowing Method
               </h3>
             </div>
-            <p className="text-xs text-[#4F6482] leading-relaxed">
-              Listen once at normal speed. Then replay and speak the words
-              simultaneously, matching the rhythm and intonation curve of the
-              speaker rather than isolating individual sounds.
-            </p>
 
-            <ul className="flex flex-col gap-2 pt-2 border-t border-[#E6EFFA] text-xs text-[#4F6482]">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Deterministic word alignment uses standard Levenshtein distance.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>AI Coach analyzes lexical alignment to provide context-aware tips.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Microphone audio remains local in browser memory.</span>
-              </li>
-            </ul>
-          </div>
+            <div className="divide-y divide-[#173B67]/10">
+              {SHADOWING_STEPS.map((step) => (
+                <div key={step.num} className="py-3.5 first:pt-0 last:pb-0 flex items-baseline gap-4">
+                  <span className="font-mono-num text-xs font-semibold text-[#4A75C5] shrink-0">
+                    {step.num}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-[#173B67]">{step.title}</p>
+                    <p className="text-xs text-[#4F6482] mt-0.5 leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
 
-          {/* Reset / Clean State Button */}
-          <div className="flex items-center justify-between p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#4F6482]">
-            <span>Need a fresh attempt?</span>
-            <button
-              type="button"
-              onClick={handleResetSession}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F8FE]/70 text-xs font-medium text-[#173B67] hover:bg-[#F4F8FE] transition-colors focus-accessible shadow-xs"
-            >
-              <RotateCcw className="w-3 h-3" aria-hidden="true" />
-              <span>Reset Exercise</span>
-            </button>
+            <div className="pt-4 border-t border-[#173B67]/10 flex items-center justify-between text-xs text-[#4F6482]">
+              <span>Ready for a clean slate?</span>
+              <button
+                type="button"
+                onClick={handleResetSession}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-[#173B67] hover:bg-[#EAF2FC] transition-colors focus-accessible cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                <span>Reset Exercise</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
