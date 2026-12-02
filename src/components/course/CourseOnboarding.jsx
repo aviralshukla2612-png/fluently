@@ -263,14 +263,26 @@ export default function CourseOnboarding({
           </span>
         </div>
 
-        <div className="w-24 text-right">
-          {!initialProfile?.onboardingDone && (
+        <div className="min-w-24 text-right shrink-0">
+          {!initialProfile?.onboardingDone ? (
             <button
               type="button"
               onClick={() => finalizeOnboarding(1, "both")}
               className="text-xs font-medium text-[#7B8EA8] hover:text-[#173B67] transition-colors focus-accessible cursor-pointer"
             >
               Skip setup
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() =>
+                finalizeOnboarding(1, initialProfile?.focus || focus || "both", {
+                  resetProgress: true,
+                })
+              }
+              className="text-xs font-semibold text-[#BE123C] hover:text-[#9F1239] transition-colors focus-accessible cursor-pointer whitespace-nowrap"
+            >
+              Restart from Level 1
             </button>
           )}
         </div>
