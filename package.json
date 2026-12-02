@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/scoring.test.js tests/ai_feedback.test.js tests/progress.test.js tests/dictation.test.js tests/vocabulary.test.js tests/grammar.test.js tests/daily_plan.test.js tests/conversation.test.js tests/auth.test.js tests/conversation_api.test.js tests/conversation_voice.test.js tests/conversation_multilingual.test.js tests/learning_intelligence.test.js tests/goals_achievements.test.js tests/coach_practice.test.js tests/production_hardening.test.js tests/ielts_scoring.test.js tests/ielts_exam_engine.test.js tests/ielts_ai_evaluation.test.js tests/ielts_payments.test.js tests/ielts_flow_integration.test.js",
+    "test": "node --test tests/scoring.test.js tests/ai_feedback.test.js tests/progress.test.js tests/dictation.test.js tests/vocabulary.test.js tests/grammar.test.js tests/daily_plan.test.js tests/conversation.test.js tests/auth.test.js tests/conversation_api.test.js tests/conversation_voice.test.js tests/conversation_multilingual.test.js tests/learning_intelligence.test.js tests/goals_achievements.test.js tests/coach_practice.test.js tests/production_hardening.test.js tests/ielts_scoring.test.js tests/ielts_exam_engine.test.js tests/ielts_ai_evaluation.test.js tests/ielts_payments.test.js tests/ielts_flow_integration.test.js tests/course_roadmap.test.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
     "db:status": "prisma migrate status"

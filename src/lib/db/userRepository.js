@@ -13,6 +13,7 @@ const memoryStore = globalThis.__shadowly_memoryStore || {
   dailyPlans: new Map(), // userId -> Map<planDate, plan>
   learningGoals: new Map(), // userId -> Array<goal>
   userAchievements: new Map(), // userId -> Map<achievementId, record>
+  courseProgress: new Map(), // userId -> Map<levelNumber, record>
 };
 
 if (!globalThis.__shadowly_memoryStore) {
@@ -35,6 +36,7 @@ export const userRepository = {
     memoryStore.dailyPlans.clear();
     memoryStore.learningGoals.clear();
     memoryStore.userAchievements.clear();
+    memoryStore.courseProgress.clear();
   },
 
   async findUserByEmail(email) {
@@ -157,6 +159,11 @@ export const userRepository = {
         correctionMode: "gentle",
         autoSpeakReplies: true,
         dailyTargetMinutes: 15,
+        coursePersona: "job_seeker",
+        courseGoal: "fluency",
+        courseFocus: "both",
+        courseStartLevel: 1,
+        courseOnboardingDone: false,
       }
     );
   },
@@ -171,6 +178,15 @@ export const userRepository = {
       }),
       ...(typeof updateData.dailyTargetMinutes === "number" && {
         dailyTargetMinutes: updateData.dailyTargetMinutes,
+      }),
+      ...(updateData.coursePersona && { coursePersona: updateData.coursePersona }),
+      ...(updateData.courseGoal && { courseGoal: updateData.courseGoal }),
+      ...(updateData.courseFocus && { courseFocus: updateData.courseFocus }),
+      ...(typeof updateData.courseStartLevel === "number" && {
+        courseStartLevel: updateData.courseStartLevel,
+      }),
+      ...(typeof updateData.courseOnboardingDone === "boolean" && {
+        courseOnboardingDone: updateData.courseOnboardingDone,
       }),
     };
 
@@ -466,6 +482,266 @@ export const userRepository = {
 
     const userMap = memoryStore.grammarProgress.get(userId) || new Map();
     return Array.from(userMap.values());
+  },
+
+  async getCourseState(userId) {
+    const prefs = await this.getUserPreferences(userId);
+    const profile = {
+      persona: prefs.coursePersona || "job_seeker",
+      goal: prefs.courseGoal || "fluency",
+      focus: prefs.courseFocus || "both",
+      startLevel: Number(prefs.courseStartLevel) || 1,
+      onboardingDone: Boolean(prefs.courseOnboardingDone),
+    };
+
+    let records = [];
+    if (isDatabaseConfigured()) {
+      try {
+        records = await prisma.courseProgress.findMany({
+          where: { userId },
+          orderBy: { levelNumber: "asc" },
+        });
+      } catch (err) {
+        console.warn("[userRepository] DB getCourseState failed:", err.message);
+        const userMap = memoryStore.courseProgress.get(userId) || new Map();
+        records = Array.from(userMap.values());
+      }
+    } else {
+      const userMap = memoryStore.courseProgress.get(userId) || new Map();
+      records = Array.from(userMap.values());
+    }
+
+    const levels = {};
+    for (const r of records) {
+      levels[r.levelNumber] = {
+        levelNumber: r.levelNumber,
+        tier: r.tier,
+        unlocked: Boolean(r.unlocked),
+        mastered: Boolean(r.mastered),
+        testedOut: Boolean(r.testedOut),
+        bestScore: r.bestScore || 0,
+        stars: r.stars || 0,
+        attemptsCount: r.attemptsCount || 0,
+        xpEarned: r.xpEarned || 0,
+        stepCompleted: r.stepCompleted || 1,
+        practiceModeUsed: r.practiceModeUsed || null,
+        seenQuestionIds: Array.isArray(r.seenQuestionIds) ? r.seenQuestionIds : [],
+        lastAttemptIds: Array.isArray(r.lastAttemptIds) ? r.lastAttemptIds : [],
+        masteredAt: r.masteredAt || null,
+      };
+    }
+
+    if (!levels[1]) {
+      levels[1] = {
+        levelNumber: 1,
+        tier: "easy",
+        unlocked: true,
+        mastered: false,
+        testedOut: false,
+        bestScore: 0,
+        stars: 0,
+        attemptsCount: 0,
+        xpEarned: 0,
+        stepCompleted: 1,
+        practiceModeUsed: null,
+        seenQuestionIds: [],
+        lastAttemptIds: [],
+        masteredAt: null,
+      };
+    }
+
+    return { profile, levels };
+  },
+
+  async saveCourseProfile(userId, { persona, goal, focus, startLevel = 1, onboardingDone = true }) {
+    const safeStart = Math.max(1, Math.min(55, Number(startLevel) || 1));
+    await this.updateUserPreferences(userId, {
+      coursePersona: persona || "job_seeker",
+      courseGoal: goal || "fluency",
+      courseFocus: focus || "both",
+      courseStartLevel: safeStart,
+      courseOnboardingDone: Boolean(onboardingDone),
+    });
+
+    const seedRecords = [];
+    for (let lvl = 1; lvl <= safeStart; lvl++) {
+      const isTestedOut = lvl < safeStart;
+      const tier = lvl <= 18 ? "easy" : lvl <= 37 ? "medium" : "difficult";
+      seedRecords.push({
+        levelNumber: lvl,
+        tier,
+        unlocked: true,
+        mastered: isTestedOut,
+        testedOut: isTestedOut,
+        bestScore: isTestedOut ? 5 : 0,
+        stars: isTestedOut ? 3 : 0,
+        xpEarned: isTestedOut ? 25 : 0,
+      });
+    }
+
+    if (isDatabaseConfigured()) {
+      try {
+        for (const item of seedRecords) {
+          const existing = await prisma.courseProgress.findUnique({
+            where: { userId_levelNumber: { userId, levelNumber: item.levelNumber } },
+          });
+          if (!existing) {
+            await prisma.courseProgress.create({
+              data: { userId, ...item },
+            });
+          } else {
+            await prisma.courseProgress.update({
+              where: { userId_levelNumber: { userId, levelNumber: item.levelNumber } },
+              data: {
+                unlocked: true,
+                mastered: existing.mastered || item.mastered,
+                testedOut: existing.testedOut || (item.testedOut && !existing.mastered),
+                bestScore: Math.max(existing.bestScore || 0, item.bestScore),
+                stars: Math.max(existing.stars || 0, item.stars),
+              },
+            });
+          }
+        }
+        return this.getCourseState(userId);
+      } catch (err) {
+        console.warn("[userRepository] DB saveCourseProfile failed:", err.message);
+      }
+    }
+
+    const userMap = memoryStore.courseProgress.get(userId) || new Map();
+    for (const item of seedRecords) {
+      const existing = userMap.get(item.levelNumber);
+      userMap.set(item.levelNumber, {
+        ...item,
+        ...(existing || {}),
+        unlocked: true,
+        mastered: Boolean(existing?.mastered || item.mastered),
+        testedOut: Boolean(existing?.testedOut || (item.testedOut && !existing?.mastered)),
+        bestScore: Math.max(existing?.bestScore || 0, item.bestScore),
+        stars: Math.max(existing?.stars || 0, item.stars),
+        attemptsCount: existing?.attemptsCount || 0,
+        stepCompleted: existing?.stepCompleted || 1,
+        seenQuestionIds: existing?.seenQuestionIds || [],
+        lastAttemptIds: existing?.lastAttemptIds || [],
+      });
+    }
+    memoryStore.courseProgress.set(userId, userMap);
+    return this.getCourseState(userId);
+  },
+
+  async saveCourseLevelProgress(userId, input) {
+    const levelNumber = Math.max(1, Math.min(55, Number(input.levelNumber) || 1));
+    const tier = input.tier || (levelNumber <= 18 ? "easy" : levelNumber <= 37 ? "medium" : "difficult");
+
+    if (isDatabaseConfigured()) {
+      try {
+        const existing = await prisma.courseProgress.findUnique({
+          where: { userId_levelNumber: { userId, levelNumber } },
+        });
+        const nextBest = Math.max(existing?.bestScore || 0, Number(input.bestScore) || 0);
+        const nextMastered = Boolean(existing?.mastered || input.mastered || nextBest >= 5);
+        const nextStars = Math.max(existing?.stars || 0, Number(input.stars) || 0);
+        const nextXp = Math.max(existing?.xpEarned || 0, Number(input.xpEarned) || 0);
+
+        await prisma.courseProgress.upsert({
+          where: { userId_levelNumber: { userId, levelNumber } },
+          create: {
+            userId,
+            levelNumber,
+            tier,
+            unlocked: true,
+            mastered: nextMastered,
+            testedOut: Boolean(input.testedOut),
+            bestScore: nextBest,
+            stars: nextStars,
+            attemptsCount: Number(input.attemptsCount) || 0,
+            xpEarned: nextXp,
+            stepCompleted: Number(input.stepCompleted) || 1,
+            practiceModeUsed: input.practiceModeUsed || null,
+            seenQuestionIds: Array.isArray(input.seenQuestionIds) ? input.seenQuestionIds : [],
+            lastAttemptIds: Array.isArray(input.lastAttemptIds) ? input.lastAttemptIds : [],
+            masteredAt: nextMastered ? new Date() : null,
+          },
+          update: {
+            unlocked: true,
+            mastered: nextMastered,
+            bestScore: nextBest,
+            stars: nextStars,
+            attemptsCount: Math.max(existing?.attemptsCount || 0, Number(input.attemptsCount) || 0),
+            xpEarned: nextXp,
+            stepCompleted: Math.max(existing?.stepCompleted || 1, Number(input.stepCompleted) || 1),
+            ...(input.practiceModeUsed ? { practiceModeUsed: input.practiceModeUsed } : {}),
+            ...(Array.isArray(input.seenQuestionIds) ? { seenQuestionIds: input.seenQuestionIds } : {}),
+            ...(Array.isArray(input.lastAttemptIds) ? { lastAttemptIds: input.lastAttemptIds } : {}),
+            ...(nextMastered && !existing?.masteredAt ? { masteredAt: new Date() } : {}),
+          },
+        });
+
+        if (nextMastered && levelNumber < 55) {
+          const nextLvl = levelNumber + 1;
+          const nextTier = nextLvl <= 18 ? "easy" : nextLvl <= 37 ? "medium" : "difficult";
+          await prisma.courseProgress.upsert({
+            where: { userId_levelNumber: { userId, levelNumber: nextLvl } },
+            create: { userId, levelNumber: nextLvl, tier: nextTier, unlocked: true },
+            update: { unlocked: true },
+          });
+        }
+
+        return this.getCourseState(userId);
+      } catch (err) {
+        console.warn("[userRepository] DB saveCourseLevelProgress failed:", err.message);
+      }
+    }
+
+    const userMap = memoryStore.courseProgress.get(userId) || new Map();
+    const existing = userMap.get(levelNumber) || {};
+    const nextBest = Math.max(existing.bestScore || 0, Number(input.bestScore) || 0);
+    const nextMastered = Boolean(existing.mastered || input.mastered || nextBest >= 5);
+
+    userMap.set(levelNumber, {
+      userId,
+      levelNumber,
+      tier,
+      unlocked: true,
+      mastered: nextMastered,
+      testedOut: Boolean(existing.testedOut || input.testedOut),
+      bestScore: nextBest,
+      stars: Math.max(existing.stars || 0, Number(input.stars) || 0),
+      attemptsCount: Math.max(existing.attemptsCount || 0, Number(input.attemptsCount) || 0),
+      xpEarned: Math.max(existing.xpEarned || 0, Number(input.xpEarned) || 0),
+      stepCompleted: Math.max(existing.stepCompleted || 1, Number(input.stepCompleted) || 1),
+      practiceModeUsed: input.practiceModeUsed || existing.practiceModeUsed || null,
+      seenQuestionIds: Array.isArray(input.seenQuestionIds)
+        ? input.seenQuestionIds
+        : existing.seenQuestionIds || [],
+      lastAttemptIds: Array.isArray(input.lastAttemptIds)
+        ? input.lastAttemptIds
+        : existing.lastAttemptIds || [],
+      masteredAt: existing.masteredAt || (nextMastered ? new Date() : null),
+    });
+
+    if (nextMastered && levelNumber < 55) {
+      const nextLvl = levelNumber + 1;
+      const nextExisting = userMap.get(nextLvl) || {};
+      userMap.set(nextLvl, {
+        userId,
+        levelNumber: nextLvl,
+        tier: nextLvl <= 18 ? "easy" : nextLvl <= 37 ? "medium" : "difficult",
+        unlocked: true,
+        mastered: Boolean(nextExisting.mastered),
+        testedOut: Boolean(nextExisting.testedOut),
+        bestScore: nextExisting.bestScore || 0,
+        stars: nextExisting.stars || 0,
+        attemptsCount: nextExisting.attemptsCount || 0,
+        xpEarned: nextExisting.xpEarned || 0,
+        stepCompleted: nextExisting.stepCompleted || 1,
+        seenQuestionIds: nextExisting.seenQuestionIds || [],
+        lastAttemptIds: nextExisting.lastAttemptIds || [],
+      });
+    }
+
+    memoryStore.courseProgress.set(userId, userMap);
+    return this.getCourseState(userId);
   },
 
   async createConversationSession(userId, sessionData) {
@@ -1090,6 +1366,7 @@ export const userRepository = {
     memoryStore.dailyPlans.delete(userId);
     memoryStore.learningGoals.delete(userId);
     memoryStore.userAchievements.delete(userId);
+    memoryStore.courseProgress.delete(userId);
 
     return { success: true };
   },

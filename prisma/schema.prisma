@@ -27,6 +27,7 @@ model User {
   dailyPlans           DailyPlan[]
   learningGoals        LearningGoal[]
   achievements         UserAchievement[]
+  courseProgress       CourseProgress[]
   examOrders           ExamOrder[]
   examAttempts         ExamAttempt[]
   examReports          ExamReport[]
@@ -40,9 +41,14 @@ model UserPreference {
   learningLevel      String   @default("intermediate")
   preferredLanguage  String   @default("en")
   correctionMode     String   @default("gentle")
-  autoSpeakReplies   Boolean  @default(true)
-  dailyTargetMinutes Int      @default(15)
-  createdAt          DateTime @default(now())
+  autoSpeakReplies     Boolean  @default(true)
+  dailyTargetMinutes   Int      @default(15)
+  coursePersona        String   @default("job_seeker")
+  courseGoal           String   @default("fluency")
+  courseFocus          String   @default("both")
+  courseStartLevel     Int      @default(1)
+  courseOnboardingDone Boolean  @default(false)
+  createdAt            DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -111,6 +117,32 @@ model GrammarProgress {
 
   @@unique([userId, lessonId])
   @@map("grammar_progress")
+}
+
+model CourseProgress {
+  id               String    @id @default(cuid())
+  userId           String
+  levelNumber      Int
+  tier             String    @default("easy") // easy, medium, difficult
+  unlocked         Boolean   @default(false)
+  mastered         Boolean   @default(false)
+  testedOut        Boolean   @default(false)
+  bestScore        Int       @default(0) // 0..5
+  stars            Int       @default(0) // 0..3
+  attemptsCount    Int       @default(0)
+  xpEarned         Int       @default(0)
+  stepCompleted    Int       @default(1) // 1..4
+  practiceModeUsed String?   // speak | write
+  seenQuestionIds  Json?
+  lastAttemptIds   Json?
+  masteredAt       DateTime?
+  updatedAt        DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, levelNumber])
+  @@index([userId, unlocked])
+  @@map("course_progress")
 }
 
 model ConversationSession {

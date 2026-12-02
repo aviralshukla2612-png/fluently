@@ -5,16 +5,14 @@ import { usePathname } from "next/navigation";
 import ProgressLink from "@/components/auth/ProgressLink";
 import {
   House,
-  Mic,
-  MessageSquare,
+  Compass,
   GraduationCap,
   ChartNoAxesColumnIncreasing,
 } from "lucide-react";
 
 const MOBILE_NAV_ITEMS = [
-  { label: "Home", href: "/", icon: House },
-  { label: "Practice", href: "/say-it", icon: Mic },
-  { label: "AI Tutor", href: "/conversation", icon: MessageSquare },
+  { label: "Overview", href: "/", icon: House },
+  { label: "My Course", href: "/course", icon: Compass },
   { label: "IELTS", href: "/mock-tests", icon: GraduationCap },
   { label: "Analytics", href: "/progress", icon: ChartNoAxesColumnIncreasing },
 ];

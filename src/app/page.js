@@ -15,27 +15,27 @@ export const metadata = {
 const CURRICULUM_ROWS = [
   {
     number: "01",
-    title: "Shadowing",
-    desc: "Match native English rhythm, syllable stress, and natural intonation.",
-    href: "/say-it",
+    title: "Tier 1 · Easy (Levels 1–18)",
+    desc: "Sentence basics, nouns, pronouns, articles (a/an/the), core verbs & prepositions.",
+    href: "/course",
   },
   {
     number: "02",
-    title: "Dictation",
-    desc: "Sharpen active listening and English sentence spelling precision.",
-    href: "/dictation",
+    title: "Tier 2 · Medium (Levels 19–37)",
+    desc: "Perfect tenses, subject-verb agreement, polite workplace modals & connectors.",
+    href: "/course",
   },
   {
     number: "03",
-    title: "Grammar",
-    desc: "Refine English sentence structures and tenses in real conversational context.",
-    href: "/grammar",
+    title: "Tier 3 · Difficult (Levels 38–55)",
+    desc: "Conditionals, relative clauses, passive voice, phrasal verbs & executive tone.",
+    href: "/course",
   },
   {
     number: "04",
-    title: "Vocabulary",
-    desc: "Master natural English idioms, collocations, and everyday phrasing.",
-    href: "/vocabulary",
+    title: "Voice, Writing & 5/5 Mastery",
+    desc: "Real-life persona audio examples, voice drills, and non-repeating 5/5 level tests.",
+    href: "/course",
   },
 ];
 
@@ -66,18 +66,18 @@ export default function HomePage() {
 
             <div className="flex flex-wrap sm:flex-nowrap items-center lg:justify-end gap-3 shrink-0">
               <Link
-                href="/conversation"
+                href="/course"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#4A75C5] hover:bg-[#3D65B3] text-white text-sm font-semibold whitespace-nowrap transition-colors focus-accessible"
               >
-                <span>Start AI Conversation</span>
+                <span>Open 55-Level Course</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <Link
-                href="/say-it"
+              <ProgressLink
+                href="/progress"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white text-sm font-semibold whitespace-nowrap transition-colors focus-accessible"
               >
-                <span>Practice Shadowing</span>
-              </Link>
+                <span>View Analytics</span>
+              </ProgressLink>
             </div>
           </div>
 

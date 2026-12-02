@@ -8,14 +8,9 @@ import {
   Menu,
   X,
   House,
+  Compass,
   GraduationCap,
-  Mic,
-  AudioLines,
-  MessageSquare,
-  BookOpen,
-  BookMarked,
   ChartNoAxesColumnIncreasing,
-  Sparkles,
   Target,
 } from "lucide-react";
 import BrandMark from "./BrandMark";
@@ -28,19 +23,11 @@ import { useAuth } from "@/lib/auth/useAuth";
 
 const FOOTER_COLUMNS = [
   {
-    heading: "Practice",
+    heading: "Course",
     links: [
-      { label: "Voice Shadowing", href: "/say-it" },
-      { label: "AI Conversation", href: "/conversation" },
-      { label: "Active Dictation", href: "/dictation" },
-    ],
-  },
-  {
-    heading: "Foundations",
-    links: [
-      { label: "Grammar Studio", href: "/grammar" },
-      { label: "Vocabulary Bank", href: "/vocabulary" },
-      { label: "AI Learning Coach", href: "/coach" },
+      { label: "55-Level Roadmap", href: "/course" },
+      { label: "Home Overview", href: "/" },
+      { label: "IELTS", href: "/mock-tests", badge: "Soon" },
     ],
   },
   {
@@ -48,7 +35,15 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Learning Analytics", href: "/progress" },
       { label: "Goals & Milestones", href: "/goals" },
-      { label: "IELTS", href: "/mock-tests", badge: "Soon" },
+      { label: "Weekly Review", href: "/weekly-review" },
+    ],
+  },
+  {
+    heading: "Account",
+    links: [
+      { label: "Achievements", href: "/achievements" },
+      { label: "Account Settings", href: "/settings" },
+      { label: "Sign In", href: "/login" },
     ],
   },
 ];
@@ -59,6 +54,7 @@ export default function AppShell({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isHome = pathname === "/";
+  const isCourse = pathname === "/course" || pathname.startsWith("/course/");
   const isConversation = pathname === "/conversation";
   const isSayIt = pathname === "/say-it";
   const isAuthActive = pathname === "/settings" || pathname === "/login";
@@ -132,14 +128,9 @@ export default function AppShell({ children }) {
           <div className="lg:hidden w-full bg-white border-t border-[#173B67]/10 px-4 py-4 shadow-lg">
             <div className="max-w-3xl mx-auto divide-y divide-[#173B67]/10">
               {[
-                { label: "Overview", href: "/", icon: House, desc: "Daily practice & open overview" },
-                { label: "Say It Shadowing", href: "/say-it", icon: Mic, desc: "English cadence & scoring" },
-                { label: "AI Conversation", href: "/conversation", icon: MessageSquare, desc: "Interactive English dialogue" },
+                { label: "Overview", href: "/", icon: House, desc: "Home & daily summary" },
+                { label: "My Course", href: "/course", icon: Compass, desc: "55-level personalized roadmap" },
                 { label: "IELTS Mock Tests", href: "/mock-tests", icon: GraduationCap, desc: "Coming Soon" },
-                { label: "Active Dictation", href: "/dictation", icon: AudioLines, desc: "Listening transcription" },
-                { label: "Grammar Studio", href: "/grammar", icon: BookOpen, desc: "Syntax lessons & quizzes" },
-                { label: "Vocabulary SRS", href: "/vocabulary", icon: BookMarked, desc: "Spaced repetition flashcards" },
-                { label: "AI Coach & Practice", href: "/coach", icon: Sparkles, desc: "Personalized explanations" },
                 { label: "Goals & Milestones", href: "/goals", icon: Target, desc: "Track daily targets" },
                 { label: "Analytics & Progress", href: "/progress", icon: ChartNoAxesColumnIncreasing, desc: "Streak & trajectory" },
               ].map((item) => {
@@ -179,6 +170,8 @@ export default function AppShell({ children }) {
         className={`flex-1 w-full ${
           isHome
             ? "pb-20 md:pb-0"
+            : isCourse
+            ? "max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-10 pb-24 md:pb-16"
             : isConversation
             ? "max-w-6xl mx-auto px-3 sm:px-6 md:px-8 flex flex-col min-h-0 overflow-hidden pb-20 md:pb-4 pt-4"
             : isSayIt

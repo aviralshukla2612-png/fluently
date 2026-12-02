@@ -16,6 +16,8 @@ export const STORAGE_KEYS = {
   DAILY_PLAN: `shadowly_daily_plan_${STORAGE_VERSION}`,
   GOALS: `shadowly_goals_${STORAGE_VERSION}`,
   ACHIEVEMENTS: `shadowly_achievements_${STORAGE_VERSION}`,
+  COURSE_PROFILE: `shadowly_course_profile_${STORAGE_VERSION}`,
+  COURSE_PROGRESS: `shadowly_course_progress_${STORAGE_VERSION}`,
   IS_LOGGED_IN: `shadowly_is_logged_in_${STORAGE_VERSION}`,
 };
 

@@ -79,16 +79,16 @@ export default function HeroWaveSection() {
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <Link
-            href="/say-it"
+            href="/course"
             className="px-7 py-3.5 rounded-full bg-[#4A75C5] hover:bg-[#3D65B3] text-white text-sm font-semibold shadow-[0_10px_28px_-10px_rgba(74,117,197,0.55)] transition-all focus-accessible"
           >
-            Start Learning
+            Build My 55-Level Course
           </Link>
           <Link
-            href="/conversation"
+            href="/progress"
             className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full border border-[#173B67]/15 text-[#173B67] hover:bg-[#F4F8FE] text-sm font-semibold transition-colors focus-accessible"
           >
-            <span>Try AI Conversation</span>
+            <span>View Analytics</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
