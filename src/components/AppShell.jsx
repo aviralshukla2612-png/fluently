@@ -24,6 +24,33 @@ import MobileBottomNav from "./MobileBottomNav";
 import LanguageSelector from "./LanguageSelector";
 import { useAuth } from "@/lib/auth/useAuth";
 
+const FOOTER_COLUMNS = [
+  {
+    heading: "Practice",
+    links: [
+      { label: "Voice Shadowing", href: "/say-it" },
+      { label: "AI Conversation", href: "/conversation" },
+      { label: "Active Dictation", href: "/dictation" },
+    ],
+  },
+  {
+    heading: "Foundations",
+    links: [
+      { label: "Grammar Studio", href: "/grammar" },
+      { label: "Vocabulary Bank", href: "/vocabulary" },
+      { label: "AI Learning Coach", href: "/coach" },
+    ],
+  },
+  {
+    heading: "Progress",
+    links: [
+      { label: "Learning Analytics", href: "/progress" },
+      { label: "Goals & Milestones", href: "/goals" },
+      { label: "IELTS", href: "/mock-tests", badge: "Soon" },
+    ],
+  },
+];
+
 export default function AppShell({ children }) {
   const pathname = usePathname();
   const { user, isAuthenticated } = useAuth();
@@ -159,22 +186,57 @@ export default function AppShell({ children }) {
         {children}
       </main>
 
-      {/* Minimal Editorial Footer */}
+      {/* Open Editorial Footer */}
       {!isConversation && (
-        <footer className="w-full bg-white border-t border-[#173B67]/10 py-8 pb-28 md:pb-8 text-xs text-[#7B8EA8] shrink-0">
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5 text-[#4F6482]">
-              <BrandMark size={24} />
-              <p>© 2026 Fluently. Your English. Your Confidence.</p>
+        <footer className="w-full bg-white border-t border-[#173B67]/10 py-12 pb-28 md:pb-12 shrink-0">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#173B67]/8">
+              <div className="md:col-span-5 flex flex-col gap-3">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2.5 self-start focus-accessible rounded-lg"
+                >
+                  <BrandMark size={30} />
+                  <span className="font-heading font-bold text-lg tracking-[-0.03em] text-[#173B67]">
+                    Fluently
+                  </span>
+                </Link>
+                <p className="text-xs text-[#4F6482] max-w-xs leading-relaxed">
+                  Spoken English mastery built on daily rhythm, live voice shadowing, and natural AI coaching.
+                </p>
+              </div>
+
+              <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6">
+                {FOOTER_COLUMNS.map((col) => (
+                  <div key={col.heading} className="flex flex-col gap-2.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4A75C5]">
+                      {col.heading}
+                    </span>
+                    <ul className="flex flex-col gap-2 text-xs">
+                      {col.links.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            className="inline-flex items-center gap-1.5 text-[#4F6482] hover:text-[#173B67] font-medium transition-colors focus-accessible"
+                          >
+                            <span>{item.label}</span>
+                            {item.badge && (
+                              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#F4F8FE] text-[#4A75C5] leading-none">
+                                {item.badge}
+                              </span>
+                            )}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-4 text-[#7B8EA8]">
-              <Link href="/say-it" className="hover:text-[#173B67] transition-colors">Shadowing</Link>
-              <span>•</span>
-              <Link href="/conversation" className="hover:text-[#173B67] transition-colors">AI Tutor</Link>
-              <span>•</span>
-              <Link href="/mock-tests" className="hover:text-[#173B67] transition-colors">IELTS (Coming Soon)</Link>
-              <span>•</span>
-              <Link href="/progress" className="hover:text-[#173B67] transition-colors">Analytics</Link>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7B8EA8]">
+              <p>© 2026 Fluently. Your English. Your Confidence.</p>
+              <span className="text-[#4F6482]">Spoken English Fluency Studio</span>
             </div>
           </div>
         </footer>
