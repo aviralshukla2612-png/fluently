@@ -66,6 +66,7 @@ export async function PUT(request) {
       focus: body.focus,
       startLevel: Number(body.startLevel) || 1,
       onboardingDone: body.onboardingDone !== false,
+      resetProgress: Boolean(body.resetProgress),
     });
 
     return NextResponse.json({

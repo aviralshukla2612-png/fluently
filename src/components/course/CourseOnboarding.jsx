@@ -138,16 +138,19 @@ export default function CourseOnboarding({
 
   const selectedPersonaMeta = getPersonaMeta(persona || "job_seeker");
 
-  const finalizeOnboarding = (finalStartLevel, finalFocus = focus) => {
+  const finalizeOnboarding = (finalStartLevel, finalFocus = focus, options = {}) => {
     setBuildingPath(true);
     setTimeout(() => {
-      onComplete({
-        persona: persona || "job_seeker",
-        goal: goal || "speaking_hesitation",
-        focus: finalFocus || "both",
-        startLevel: finalStartLevel,
-        onboardingDone: true,
-      });
+      onComplete(
+        {
+          persona: persona || "job_seeker",
+          goal: goal || "speaking_hesitation",
+          focus: finalFocus || "both",
+          startLevel: finalStartLevel,
+          onboardingDone: true,
+        },
+        options
+      );
     }, 550);
   };
 
@@ -455,7 +458,11 @@ export default function CourseOnboarding({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
             <button
               type="button"
-              onClick={() => finalizeOnboarding(1)}
+              onClick={() =>
+                finalizeOnboarding(1, focus, {
+                  resetProgress: Boolean(initialProfile?.onboardingDone),
+                })
+              }
               className="group flex flex-col justify-between p-6 rounded-2xl bg-white border-2 border-[#DCE7F5] hover:border-[#173B67] hover:bg-[#F4F8FE]/70 text-left transition-all cursor-pointer focus-accessible shadow-[0_12px_28px_-16px_rgba(23,59,103,0.16)]"
             >
               <div>

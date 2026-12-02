@@ -9,6 +9,7 @@ import {
   loadLocalCourseState,
   saveLocalCourseProfile,
   saveLocalCourseLevelUpdate,
+  resetLocalCourseProgress,
 } from "./courseEngine.js";
 import { recordActivity } from "@/lib/learning/progressService.js";
 
@@ -72,22 +73,41 @@ export function useCourseState() {
   }, [authLoading, isAuthenticated]);
 
   const completeOnboarding = useCallback(
-    async (nextProfile) => {
-      const savedLocal = saveLocalCourseProfile(nextProfile);
+    async (nextProfile, options = {}) => {
+      const resetProgress = Boolean(options?.resetProgress || nextProfile?.resetProgress);
+      const savedLocal = saveLocalCourseProfile(nextProfile, { resetProgress });
       setCourseState(savedLocal);
 
       if (isAuthenticated) {
-        fetch("/api/course/state", {
+        const req = fetch("/api/course/state", {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(savedLocal.profile),
+          body: JSON.stringify({ ...savedLocal.profile, resetProgress }),
         }).catch(() => {});
+        if (resetProgress) {
+          await req;
+        }
       }
 
       return savedLocal;
     },
     [isAuthenticated]
   );
+
+  const restartCourse = useCallback(async () => {
+    const resetState = resetLocalCourseProgress(courseState.profile);
+    setCourseState(resetState);
+
+    if (isAuthenticated) {
+      await fetch("/api/course/state", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...resetState.profile, resetProgress: true }),
+      }).catch(() => {});
+    }
+
+    return resetState;
+  }, [courseState.profile, isAuthenticated]);
 
   const persistLevelUpdate = useCallback(
     (payload, extraActivity = null) => {
@@ -173,6 +193,7 @@ export function useCourseState() {
     courseState,
     summary,
     completeOnboarding,
+    restartCourse,
     savePracticeStep,
     recordQuizDraw,
     completeQuiz,

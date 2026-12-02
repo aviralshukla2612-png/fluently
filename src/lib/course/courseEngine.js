@@ -46,9 +46,9 @@ export function createDefaultLevelProgress(levelNumber, startLevel = 1) {
     mastered: testedOut,
     testedOut,
     bestScore: testedOut ? 5 : 0,
-    stars: testedOut ? 3 : 0,
+    stars: 0,
     attemptsCount: 0,
-    xpEarned: testedOut ? 25 : 0,
+    xpEarned: 0,
     stepCompleted: 1,
     practiceModeUsed: null,
     seenQuestionIds: [],
@@ -268,13 +268,28 @@ export function loadLocalCourseState() {
   return { profile, levels };
 }
 
-export function saveLocalCourseProfile(nextProfile) {
+export function saveLocalCourseProfile(nextProfile, { resetProgress = false } = {}) {
   const normalized = normalizeCourseProfile(nextProfile);
   setItem(STORAGE_KEYS.COURSE_PROFILE, normalized);
-  const currentLevels = getItem(STORAGE_KEYS.COURSE_PROGRESS, {});
+  if (resetProgress) {
+    clearPendingCourseTravel();
+  }
+  const currentLevels = resetProgress ? {} : getItem(STORAGE_KEYS.COURSE_PROGRESS, {});
   const merged = mergeCourseProgressMap(currentLevels, normalized.startLevel);
   setItem(STORAGE_KEYS.COURSE_PROGRESS, merged);
   return { profile: normalized, levels: merged };
+}
+
+export function resetLocalCourseProgress(currentProfile = DEFAULT_COURSE_PROFILE) {
+  const base = normalizeCourseProfile(currentProfile);
+  return saveLocalCourseProfile(
+    {
+      ...base,
+      startLevel: 1,
+      onboardingDone: true,
+    },
+    { resetProgress: true }
+  );
 }
 
 export function saveLocalCourseLevelUpdate(levelUpdate) {

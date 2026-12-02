@@ -367,7 +367,9 @@ function renderChapterPath({
 
             {/* Stars + Full Wrapping Caption Pill anchored BELOW the stone circle */}
             <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 flex flex-col items-center w-40 sm:w-52 pointer-events-none">
-              {isUnlocked && (stars > 0 || progress.bestScore > 0) && (
+              {isUnlocked &&
+                stars > 0 &&
+                (!progress.testedOut || Number(progress.attemptsCount) > 0) && (
                 <div className="flex items-center gap-0.5 mb-1" aria-hidden="true">
                   {[1, 2, 3].map((s) => (
                     <Star

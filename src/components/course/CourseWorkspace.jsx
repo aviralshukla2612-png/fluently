@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { SlidersHorizontal, Sparkles, Play } from "lucide-react";
+import { SlidersHorizontal, Sparkles, Play, RotateCcw } from "lucide-react";
 import { getPersonaMeta } from "@/data/course/personas.js";
 import {
   DEFAULT_COURSE_PROFILE,
@@ -21,8 +21,10 @@ const FOCUS_LABELS = {
 
 export default function CourseWorkspace() {
   const router = useRouter();
-  const { courseState, summary, completeOnboarding } = useCourseState();
+  const { courseState, summary, completeOnboarding, restartCourse } = useCourseState();
   const [isAdjustingPath, setIsAdjustingPath] = useState(false);
+  const [confirmingRestart, setConfirmingRestart] = useState(false);
+  const [isRestarting, setIsRestarting] = useState(false);
   const [activeTravel, setActiveTravel] = useState(null);
 
   const handleTravelComplete = useCallback(() => {
@@ -42,9 +44,21 @@ export default function CourseWorkspace() {
 
   const personaMeta = getPersonaMeta(courseState.profile?.persona);
 
-  const handleCompleteOnboarding = async (nextProfile) => {
-    await completeOnboarding(nextProfile);
+  const handleCompleteOnboarding = async (nextProfile, options = {}) => {
+    setActiveTravel(null);
+    await completeOnboarding(nextProfile, options);
     setIsAdjustingPath(false);
+  };
+
+  const handleConfirmRestart = async () => {
+    setIsRestarting(true);
+    setActiveTravel(null);
+    try {
+      await restartCourse();
+    } finally {
+      setIsRestarting(false);
+      setConfirmingRestart(false);
+    }
   };
 
   // Show non-form onboarding if not completed yet OR user clicked Adjust Path
@@ -84,6 +98,41 @@ export default function CourseWorkspace() {
               <SlidersHorizontal className="w-3 h-3 text-[#4A75C5]" aria-hidden="true" />
               <span>Adjust Path</span>
             </button>
+
+            {confirmingRestart ? (
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF1F2] border border-[#FECDD3] text-xs">
+                <span className="font-semibold text-[#881337]">
+                  Restart at Level 1?
+                </span>
+                <button
+                  type="button"
+                  disabled={isRestarting}
+                  onClick={handleConfirmRestart}
+                  className="px-2 py-0.5 rounded-full bg-[#BE123C] hover:bg-[#9F1239] disabled:opacity-60 text-white font-semibold cursor-pointer"
+                >
+                  {isRestarting ? "Resetting..." : "Confirm"}
+                </button>
+                <button
+                  type="button"
+                  disabled={isRestarting}
+                  onClick={() => setConfirmingRestart(false)}
+                  className="px-2 py-0.5 rounded-full text-[#4F6482] hover:text-[#173B67] font-semibold cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              (summary.currentLevel > 1 || summary.masteredCount > 0) && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmingRestart(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#DCE7F5] hover:border-[#BE123C]/50 hover:text-[#BE123C] text-xs font-semibold text-[#4F6482] transition-colors cursor-pointer focus-accessible"
+                >
+                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                  <span>Restart Course</span>
+                </button>
+              )
+            )}
           </div>
 
           <p className="text-xs text-[#4F6482]">

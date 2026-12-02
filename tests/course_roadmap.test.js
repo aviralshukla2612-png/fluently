@@ -24,6 +24,7 @@ import {
   saveLocalCourseLevelUpdate,
   loadLocalCourseState,
   computeCourseSummary,
+  resetLocalCourseProgress,
   queuePendingCourseTravel,
   consumePendingCourseTravel,
   clearPendingCourseTravel,
@@ -313,5 +314,65 @@ test("Unified 55-Level Personalized Course & Game Roadmap", async (t) => {
         globalThis.sessionStorage = prevSessionStorage;
       }
     }
+  });
+
+  await t.test("Test 8: Placement seeds do not grant fake stars and course restart resets back to Level 1", async () => {
+    const placedLocal = saveLocalCourseProfile(
+      {
+        persona: "job_seeker",
+        goal: "career_fluency",
+        focus: "both",
+        startLevel: 28,
+        onboardingDone: true,
+      },
+      { resetProgress: true }
+    );
+    assert.equal(placedLocal.levels[25].mastered, true);
+    assert.equal(placedLocal.levels[25].testedOut, true);
+    assert.equal(placedLocal.levels[25].stars, 0, "Placement-skipped levels must start with 0 stars");
+    assert.equal(placedLocal.levels[28].unlocked, true);
+
+    const restartedLocal = resetLocalCourseProgress(placedLocal.profile);
+    assert.equal(restartedLocal.profile.startLevel, 1);
+    assert.equal(restartedLocal.levels[1].unlocked, true);
+    assert.equal(restartedLocal.levels[1].mastered, false);
+    assert.equal(restartedLocal.levels[2].unlocked, false);
+    assert.equal(restartedLocal.levels[25].mastered, false);
+
+    const summary = computeCourseSummary(restartedLocal.levels);
+    assert.equal(summary.currentLevel, 1);
+    assert.equal(summary.masteredCount, 0);
+    assert.equal(summary.totalXp, 0);
+
+    // Repository resetProgress clears previously placed/mastered levels
+    userRepository._resetMemoryStore();
+    const user = await userRepository.createUser({
+      email: "reset_learner@example.com",
+      passwordHash: "hashed",
+      displayName: "Meera",
+    });
+
+    const repoPlaced = await userRepository.saveCourseProfile(user.id, {
+      persona: "student",
+      goal: "grammar_basics",
+      focus: "both",
+      startLevel: 28,
+      onboardingDone: true,
+    });
+    assert.equal(repoPlaced.levels[25].stars, 0);
+    assert.equal(repoPlaced.levels[28].unlocked, true);
+
+    const repoReset = await userRepository.saveCourseProfile(user.id, {
+      persona: "student",
+      goal: "grammar_basics",
+      focus: "both",
+      startLevel: 1,
+      onboardingDone: true,
+      resetProgress: true,
+    });
+    assert.equal(repoReset.levels[1].unlocked, true);
+    assert.equal(Boolean(repoReset.levels[2]?.unlocked), false);
+    assert.equal(Boolean(repoReset.levels[25]?.unlocked), false);
+    assert.equal(Boolean(repoReset.levels[28]?.unlocked), false);
   });
 });

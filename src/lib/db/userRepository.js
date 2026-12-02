@@ -553,7 +553,10 @@ export const userRepository = {
     return { profile, levels };
   },
 
-  async saveCourseProfile(userId, { persona, goal, focus, startLevel = 1, onboardingDone = true }) {
+  async saveCourseProfile(
+    userId,
+    { persona, goal, focus, startLevel = 1, onboardingDone = true, resetProgress = false }
+  ) {
     const safeStart = Math.max(1, Math.min(55, Number(startLevel) || 1));
     await this.updateUserPreferences(userId, {
       coursePersona: persona || "job_seeker",
@@ -574,17 +577,22 @@ export const userRepository = {
         mastered: isTestedOut,
         testedOut: isTestedOut,
         bestScore: isTestedOut ? 5 : 0,
-        stars: isTestedOut ? 3 : 0,
-        xpEarned: isTestedOut ? 25 : 0,
+        stars: 0,
+        xpEarned: 0,
       });
     }
 
     if (isDatabaseConfigured()) {
       try {
+        if (resetProgress) {
+          await prisma.courseProgress.deleteMany({ where: { userId } });
+        }
         for (const item of seedRecords) {
-          const existing = await prisma.courseProgress.findUnique({
-            where: { userId_levelNumber: { userId, levelNumber: item.levelNumber } },
-          });
+          const existing = resetProgress
+            ? null
+            : await prisma.courseProgress.findUnique({
+                where: { userId_levelNumber: { userId, levelNumber: item.levelNumber } },
+              });
           if (!existing) {
             await prisma.courseProgress.create({
               data: { userId, ...item },
@@ -608,6 +616,9 @@ export const userRepository = {
       }
     }
 
+    if (resetProgress) {
+      memoryStore.courseProgress.delete(userId);
+    }
     const userMap = memoryStore.courseProgress.get(userId) || new Map();
     for (const item of seedRecords) {
       const existing = userMap.get(item.levelNumber);
