@@ -46,11 +46,13 @@ export const metadata = {
     "Practice every day. Speak fluently. Grow confidently through spoken English shadowing, AI conversation coaching, and adaptive daily plans.",
   icons: {
     icon: [
-      { url: "/icon.png", type: "image/png" },
-      { url: "/images/logo.png", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "48x48 32x32 16x16", type: "image/x-icon" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/icon.png?v=2", sizes: "192x192", type: "image/png" },
+      { url: "/images/logo.png?v=2", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/apple-icon.png",
-    shortcut: "/icon.png",
+    apple: [{ url: "/apple-icon.png?v=2", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico?v=2",
   },
 };
 

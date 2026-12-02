@@ -50,8 +50,8 @@ export default function AppShell({ children }) {
             className="group inline-flex items-center gap-2.5 focus-accessible rounded-lg py-1 shrink-0"
             aria-label="Fluently Home"
           >
-            <BrandMark size={32} />
-            <span className="font-heading font-bold text-lg tracking-tight text-[#173B67]">
+            <BrandMark size={34} />
+            <span className="font-heading font-bold text-[19px] tracking-[-0.03em] text-[#173B67]">
               Fluently
             </span>
           </Link>
@@ -163,7 +163,10 @@ export default function AppShell({ children }) {
       {!isConversation && (
         <footer className="w-full bg-white border-t border-[#173B67]/10 py-8 pb-28 md:pb-8 text-xs text-[#7B8EA8] shrink-0">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-[#4F6482]">© 2026 Fluently. Your English. Your Confidence.</p>
+            <div className="flex items-center gap-2.5 text-[#4F6482]">
+              <BrandMark size={24} />
+              <p>© 2026 Fluently. Your English. Your Confidence.</p>
+            </div>
             <div className="flex flex-wrap items-center justify-center gap-4 text-[#7B8EA8]">
               <Link href="/say-it" className="hover:text-[#173B67] transition-colors">Shadowing</Link>
               <span>•</span>

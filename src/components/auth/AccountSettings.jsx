@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/useAuth.js";
+import BrandMark from "@/components/BrandMark";
 import {
-  User,
   Settings,
   Cloud,
   CloudCheck,
@@ -110,8 +110,8 @@ export default function AccountSettings() {
   if (!isAuthenticated) {
     return (
       <div className="w-full max-w-xl mx-auto p-8 sm:p-10 bg-[#F4F8FE]/70 rounded-3xl text-center ">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#EAF2FC] text-[#173B67] mb-4 shadow-sm">
-          <User className="w-7 h-7" />
+        <div className="inline-flex items-center justify-center mb-4">
+          <BrandMark size={48} />
         </div>
         <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#173B67] tracking-tight">
           Account & Cloud Sync
