@@ -12,27 +12,14 @@ import { detectWeaknesses } from "@/lib/learning/weaknessDetector.js";
 import { useProgress } from "@/lib/learning/useProgress.js";
 import { useGoals } from "@/lib/goals/useGoals.js";
 import { useIsMounted } from "@/lib/learning/useIsMounted.js";
+import SkillIcon from "@/components/learning/SkillIcon.jsx";
 import {
   Calendar,
   CheckCircle2,
   Circle,
   ArrowRight,
-  Languages,
-  Headphones,
-  BookOpen,
-  BookMarked,
-  MessageSquare,
-  Sparkles,
   Clock,
 } from "lucide-react";
-
-const MODULE_ICONS = {
-  speaking: Languages,
-  dictation: Headphones,
-  grammar: BookOpen,
-  vocabulary: BookMarked,
-  conversation: MessageSquare,
-};
 
 export default function DailyPlanCard() {
   const { activities } = useProgress();
@@ -154,71 +141,59 @@ export default function DailyPlanCard() {
         </div>
       </div>
 
-      {/* Hairline-Separated Task Rows (Zero Boxed Cards!) */}
+      {/* Hairline-Separated Task Rows with Custom Duotone Icons */}
       <div className="divide-y divide-[#173B67]/10">
-        {evaluation.tasksWithStatus.map((task) => {
-          const Icon = MODULE_ICONS[task.module] || Sparkles;
+        {evaluation.tasksWithStatus.map((task) => (
+          <Link
+            key={task.id}
+            href={task.href}
+            className="group py-4 flex items-center justify-between gap-4 hover:opacity-90 transition-opacity focus-accessible"
+          >
+            <div className="flex items-center gap-4 min-w-0">
+              <SkillIcon module={task.module} completed={task.isCompleted} />
 
-          return (
-            <Link
-              key={task.id}
-              href={task.href}
-              className="group py-4 flex items-center justify-between gap-4 hover:opacity-80 transition-opacity focus-accessible"
-            >
-              <div className="flex items-start gap-4 min-w-0">
-                <div
-                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                    task.isCompleted
-                      ? "bg-[#ECFDF5] text-[#15803D]"
-                      : "bg-[#F4F8FE] text-[#4A75C5]"
-                  }`}
-                >
-                  <Icon className="w-4 h-4" aria-hidden="true" />
-                </div>
-
-                <div className="flex flex-col gap-0.5 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`text-sm sm:text-base font-semibold truncate ${
-                        task.isCompleted
-                          ? "line-through text-[#7B8EA8]"
-                          : "text-[#173B67] group-hover:text-[#4A75C5] transition-colors"
-                      }`}
-                    >
-                      {task.title}
-                    </span>
-                    {task.priority === "high" && !task.isCompleted && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A75C5] bg-[#F4F8FE] px-2 py-0.5 rounded-full">
-                        Focus
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-xs text-[#4F6482]">
-                    {task.subtitle} — {task.reason}
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`text-sm sm:text-base font-semibold truncate ${
+                      task.isCompleted
+                        ? "line-through text-[#7B8EA8]"
+                        : "text-[#173B67] group-hover:text-[#4A75C5] transition-colors"
+                    }`}
+                  >
+                    {task.title}
                   </span>
+                  {task.priority === "high" && !task.isCompleted && (
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A75C5] bg-[#F4F8FE] px-2 py-0.5 rounded-full">
+                      Focus
+                    </span>
+                  )}
                 </div>
-              </div>
-
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="font-mono-num text-xs text-[#7B8EA8]">
-                  {task.estimatedMinutes}m
+                <span className="text-xs text-[#4F6482]">
+                  {task.subtitle} — {task.reason}
                 </span>
-
-                {task.isCompleted ? (
-                  <CheckCircle2
-                    className="w-5 h-5 text-[#15803D]"
-                    aria-label="Completed"
-                  />
-                ) : (
-                  <Circle
-                    className="w-5 h-5 text-[#B7D5F3] group-hover:text-[#4A75C5] transition-colors"
-                    aria-label="Not completed"
-                  />
-                )}
               </div>
-            </Link>
-          );
-        })}
+            </div>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="font-mono-num text-xs text-[#7B8EA8]">
+                {task.estimatedMinutes}m
+              </span>
+
+              {task.isCompleted ? (
+                <CheckCircle2
+                  className="w-5 h-5 text-[#15803D]"
+                  aria-label="Completed"
+                />
+              ) : (
+                <Circle
+                  className="w-5 h-5 text-[#B7D5F3] group-hover:text-[#4A75C5] transition-colors"
+                  aria-label="Not completed"
+                />
+              )}
+            </div>
+          </Link>
+        ))}
       </div>
 
       {/* Clean Footer Link */}

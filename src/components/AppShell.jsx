@@ -9,7 +9,7 @@ import {
   X,
   House,
   GraduationCap,
-  Languages,
+  Mic,
   AudioLines,
   MessageSquare,
   BookOpen,
@@ -103,7 +103,7 @@ export default function AppShell({ children }) {
             <div className="max-w-3xl mx-auto divide-y divide-[#173B67]/10">
               {[
                 { label: "Overview", href: "/", icon: House, desc: "Daily practice & open overview" },
-                { label: "Say It Shadowing", href: "/say-it", icon: Languages, desc: "English cadence & scoring" },
+                { label: "Say It Shadowing", href: "/say-it", icon: Mic, desc: "English cadence & scoring" },
                 { label: "AI Conversation", href: "/conversation", icon: MessageSquare, desc: "Interactive English dialogue" },
                 { label: "IELTS Mock Tests", href: "/mock-tests", icon: GraduationCap, desc: "Coming Soon" },
                 { label: "Active Dictation", href: "/dictation", icon: AudioLines, desc: "Listening transcription" },

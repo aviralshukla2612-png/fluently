@@ -19,7 +19,7 @@ import {
   Clock,
   ArrowRight,
   Headphones,
-  Languages,
+  Mic,
   BookOpen,
   BookMarked,
   RotateCcw,
@@ -104,7 +104,7 @@ export default function ProgressDashboard() {
       score: analytics.skills.speaking.averageScore,
       attempts: analytics.skills.speaking.attempts,
       trend: analytics.skills.speaking.trend,
-      icon: Languages,
+      icon: Mic,
       href: "/say-it",
     },
     {

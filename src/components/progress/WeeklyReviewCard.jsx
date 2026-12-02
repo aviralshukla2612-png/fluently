@@ -15,7 +15,7 @@ import {
   ArrowRight,
   BookOpen,
   Headphones,
-  Languages,
+  Mic,
   BookMarked,
   MessageSquare,
   CheckCircle2,
@@ -24,7 +24,7 @@ import Link from "next/link";
 import { generateWeeklyReview } from "@/lib/learning/weeklyReview.js";
 
 const SKILL_ICONS = {
-  speaking: Languages,
+  speaking: Mic,
   dictation: Headphones,
   grammar: BookOpen,
   vocabulary: BookMarked,

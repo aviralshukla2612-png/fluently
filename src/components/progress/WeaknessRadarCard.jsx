@@ -8,13 +8,13 @@ import {
   Sparkles,
   BookOpen,
   Headphones,
-  Languages,
+  Mic,
   BookMarked,
   MessageSquare,
 } from "lucide-react";
 
 const SKILL_ICONS = {
-  speaking: Languages,
+  speaking: Mic,
   dictation: Headphones,
   grammar: BookOpen,
   vocabulary: BookMarked,
