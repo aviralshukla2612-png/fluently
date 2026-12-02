@@ -32,9 +32,9 @@ export default function VoiceStatus({ state, errorMessage, recognitionError }) {
       <div
         role="status"
         aria-live="polite"
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E3EDE6] border border-[#CEDDD2] text-xs font-medium text-[#203D35]"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EAF2FC] border border-[#B7D5F3] text-xs font-medium text-[#173B67]"
       >
-        <Volume2 className="w-3.5 h-3.5 animate-pulse text-[#327653]" aria-hidden="true" />
+        <Volume2 className="w-3.5 h-3.5 animate-pulse text-[#15803D]" aria-hidden="true" />
         <span>Playing reference speaker model...</span>
       </div>
     );
@@ -45,7 +45,7 @@ export default function VoiceStatus({ state, errorMessage, recognitionError }) {
       <div
         role="status"
         aria-live="polite"
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E8F6EE] border border-[#327653]/30 text-xs font-medium text-[#327653]"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E8F6EE] border border-[#15803D]/30 text-xs font-medium text-[#15803D]"
       >
         <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
         <span>Reference complete. Press record to shadow the sentence.</span>
@@ -71,9 +71,9 @@ export default function VoiceStatus({ state, errorMessage, recognitionError }) {
       <div
         role="status"
         aria-live="polite"
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9F5] border border-[#E6E2D9] text-xs font-medium text-[#716F65]"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4F8FE] border border-[#173B67]/12 text-xs font-medium text-[#4F6482]"
       >
-        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#203D35]" aria-hidden="true" />
+        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#173B67]" aria-hidden="true" />
         <span>Finalizing audio recording & transcript...</span>
       </div>
     );
@@ -86,12 +86,12 @@ export default function VoiceStatus({ state, errorMessage, recognitionError }) {
         aria-live="polite"
         className="flex flex-col gap-1 text-xs"
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E8F6EE] border border-[#327653]/30 font-medium text-[#327653] self-start">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E8F6EE] border border-[#15803D]/30 font-medium text-[#15803D] self-start">
           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Recording successfully captured</span>
         </div>
         {recognitionError && (
-          <span className="text-[11px] text-[#929087] mt-1">
+          <span className="text-[11px] text-[#7B8EA8] mt-1">
             Note: {recognitionError}
           </span>
         )}
@@ -103,9 +103,9 @@ export default function VoiceStatus({ state, errorMessage, recognitionError }) {
     <div
       role="status"
       aria-live="polite"
-      className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF9F5] border border-[#E6E2D9] text-xs text-[#716F65]"
+      className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F8FE] border border-[#173B67]/12 text-xs text-[#4F6482]"
     >
-      <span className="w-1.5 h-1.5 rounded-full bg-[#929087]" aria-hidden="true" />
+      <span className="w-1.5 h-1.5 rounded-full bg-[#7B8EA8]" aria-hidden="true" />
       <span>Listen to reference or start recording</span>
     </div>
   );

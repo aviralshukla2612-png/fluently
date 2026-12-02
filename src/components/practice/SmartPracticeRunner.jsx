@@ -224,11 +224,11 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
 
   if (isLoading) {
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-12 text-center text-[#716F65] animate-pulse">
-        <div className="w-10 h-10 rounded-full bg-[#E7F2E9] border border-[#CEDDD2] flex items-center justify-center text-[#203D35] mx-auto mb-3">
-          <Zap className="w-5 h-5 text-[#327653]" />
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-12 text-center text-[#4F6482] animate-pulse">
+        <div className="w-10 h-10 rounded-full bg-[#ECFDF5] border border-[#B7D5F3] flex items-center justify-center text-[#173B67] mx-auto mb-3">
+          <Zap className="w-5 h-5 text-[#15803D]" />
         </div>
-        <h4 className="font-heading font-semibold text-base text-[#30362F]">
+        <h4 className="font-heading font-semibold text-base text-[#173B67]">
           Generating Calibrated Exercise...
         </h4>
         <p className="text-xs mt-1">Analyzing recent history and preparing targeted practice questions.</p>
@@ -241,34 +241,34 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
     const isPassing = evaluationResult.score >= 70;
 
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-8 shadow-card flex flex-col gap-6 max-w-2xl mx-auto">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-8  flex flex-col gap-6 max-w-2xl mx-auto">
         {/* Results Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F2F0E9] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6EFFA] pb-5">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
               Practice Complete
             </span>
-            <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#30362F] mt-0.5">
+            <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#173B67] mt-0.5">
               {evaluationResult.title}
             </h3>
-            <p className="text-xs text-[#716F65] mt-1">
+            <p className="text-xs text-[#4F6482] mt-1">
               Target Concept: {evaluationResult.targetConcept}
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-[#FAF9F5] border border-[#E6E2D9] px-4 py-3 rounded-xl self-start sm:self-auto">
+          <div className="flex items-center gap-3 bg-[#F4F8FE] border border-[#173B67]/12 px-4 py-3 rounded-xl self-start sm:self-auto">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                isPassing ? "bg-[#E7F2E9] text-[#327653]" : "bg-[#F8E8E5] text-[#A5413B]"
+                isPassing ? "bg-[#ECFDF5] text-[#15803D]" : "bg-[#F8E8E5] text-[#A5413B]"
               }`}
             >
               {isPassing ? <Trophy className="w-5 h-5 text-[#FDD835]" /> : <Award className="w-5 h-5" />}
             </div>
             <div>
-              <div className="font-heading font-bold text-2xl text-[#203D35]">
+              <div className="font-heading font-bold text-2xl text-[#173B67]">
                 {evaluationResult.score}%
               </div>
-              <div className="text-[10px] uppercase font-semibold text-[#716F65]">
+              <div className="text-[10px] uppercase font-semibold text-[#4F6482]">
                 {evaluationResult.correctCount} / {evaluationResult.totalQuestions} Correct
               </div>
             </div>
@@ -277,10 +277,10 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
 
         {/* Adaptive Difficulty Recommendation Pill */}
         {difficultyAdaptation && (
-          <div className="p-4 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-start gap-3 text-xs">
+          <div className="p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-start gap-3 text-xs">
             <div className="mt-0.5">
               {difficultyAdaptation.direction === "increase" && (
-                <div className="w-6 h-6 rounded-md bg-[#E7F2E9] text-[#327653] flex items-center justify-center">
+                <div className="w-6 h-6 rounded-md bg-[#ECFDF5] text-[#15803D] flex items-center justify-center">
                   <TrendingUp className="w-3.5 h-3.5" />
                 </div>
               )}
@@ -290,19 +290,19 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
                 </div>
               )}
               {difficultyAdaptation.direction === "maintain" && (
-                <div className="w-6 h-6 rounded-md bg-white border border-[#E6E2D9] text-[#716F65] flex items-center justify-center">
+                <div className="w-6 h-6 rounded-md bg-[#F4F8FE]/70 text-[#4F6482] flex items-center justify-center">
                   <Minus className="w-3.5 h-3.5" />
                 </div>
               )}
             </div>
             <div className="flex-1">
-              <div className="font-semibold text-[#30362F] flex items-center gap-1.5">
+              <div className="font-semibold text-[#173B67] flex items-center gap-1.5">
                 <span>Adaptive Recommendation:</span>
-                <span className="capitalize text-[#203D35] font-bold">
+                <span className="capitalize text-[#173B67] font-bold">
                   {difficultyAdaptation.recommendedDifficulty} Difficulty
                 </span>
               </div>
-              <p className="text-[11px] text-[#716F65] mt-0.5 leading-relaxed">
+              <p className="text-[11px] text-[#4F6482] mt-0.5 leading-relaxed">
                 {difficultyAdaptation.reason}
               </p>
             </div>
@@ -311,7 +311,7 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
 
         {/* Question Breakdown */}
         <div className="flex flex-col gap-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#716F65]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4F6482]">
             Question Review
           </h4>
           <div className="flex flex-col gap-3">
@@ -320,39 +320,39 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
                 key={qr.questionId}
                 className={`p-4 rounded-xl border text-xs flex flex-col gap-2 ${
                   qr.isCorrect
-                    ? "bg-[#E7F2E9]/40 border-[#CEDDD2]"
+                    ? "bg-[#ECFDF5]/40 border-[#B7D5F3]"
                     : "bg-[#F8E8E5]/40 border-[#E6B6B0]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {qr.isCorrect ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#327653] shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" />
                     ) : (
                       <XCircle className="w-4 h-4 text-[#A5413B] shrink-0" />
                     )}
-                    <span className="font-semibold text-[#30362F]">Question {idx + 1}</span>
+                    <span className="font-semibold text-[#173B67]">Question {idx + 1}</span>
                   </div>
                   <span
                     className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
-                      qr.isCorrect ? "bg-white text-[#327653]" : "bg-white text-[#A5413B]"
+                      qr.isCorrect ? "bg-white text-[#15803D]" : "bg-white text-[#A5413B]"
                     }`}
                   >
                     {qr.isCorrect ? "Correct" : "Needs Review"}
                   </span>
                 </div>
 
-                <div className="text-[11px] text-[#716F65]">
-                  <div>Your answer: <strong className="text-[#30362F]">{qr.userAnswer || "(None)"}</strong></div>
+                <div className="text-[11px] text-[#4F6482]">
+                  <div>Your answer: <strong className="text-[#173B67]">{qr.userAnswer || "(None)"}</strong></div>
                   {!qr.isCorrect && (
                     <div className="mt-0.5">
-                      Correct answer: <strong className="text-[#203D35]">{qr.correctAnswer}</strong>
+                      Correct answer: <strong className="text-[#173B67]">{qr.correctAnswer}</strong>
                     </div>
                   )}
                 </div>
 
                 {qr.explanation && (
-                  <div className="text-[11px] text-[#716F65] bg-white/70 p-2.5 rounded-lg border border-[#E6E2D9]/70 leading-relaxed mt-1">
+                  <div className="text-[11px] text-[#4F6482] bg-white/70 p-2.5 rounded-lg border border-[#173B67]/12/70 leading-relaxed mt-1">
                     <strong>Rule:</strong> {qr.explanation}
                   </div>
                 )}
@@ -362,10 +362,10 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#F2F0E9]">
+        <div className="flex items-center justify-between pt-4 border-t border-[#E6EFFA]">
           <Link
             href="/coach"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#716F65] hover:text-[#30362F] focus-accessible"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F6482] hover:text-[#173B67] focus-accessible"
           >
             <GraduationCap className="w-4 h-4" />
             <span>Consult Coach</span>
@@ -374,7 +374,7 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
           <button
             type="button"
             onClick={() => loadExercise(selectedSkill)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#203D35] hover:bg-[#294C42] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#173B67] hover:bg-[#102B4D] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Next Smart Practice</span>
@@ -386,26 +386,26 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
 
   // --- QUESTION RUNNER SCREEN ---
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-8 shadow-card flex flex-col gap-6 max-w-2xl mx-auto">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-8  flex flex-col gap-6 max-w-2xl mx-auto">
       {/* Exercise Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2F0E9] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6EFFA] pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#E7F2E9] text-[#327653] border border-[#CEDDD2]">
+            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#15803D] border border-[#B7D5F3]">
               {exercise.difficulty}
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
               {exercise.skill}
             </span>
           </div>
-          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#30362F] mt-0.5">
+          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#173B67] mt-0.5">
             {exercise.title}
           </h3>
-          <p className="text-xs text-[#716F65] mt-1">{exercise.instructions}</p>
+          <p className="text-xs text-[#4F6482] mt-1">{exercise.instructions}</p>
         </div>
 
         {/* Skill switcher pills */}
-        <div className="flex items-center gap-1 bg-[#FAF9F5] border border-[#E6E2D9] p-1 rounded-xl text-xs self-start sm:self-auto">
+        <div className="flex items-center gap-1 bg-[#F4F8FE] border border-[#173B67]/12 p-1 rounded-xl text-xs self-start sm:self-auto">
           {["grammar", "vocabulary", "sentence_construction", "dictation"].map((sk) => (
             <button
               key={sk}
@@ -413,8 +413,8 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
               onClick={() => setSelectedSkill(sk)}
               className={`px-2.5 py-1 rounded-lg font-medium capitalize transition-colors focus-accessible ${
                 selectedSkill === sk
-                  ? "bg-[#203D35] text-white shadow-xs"
-                  : "text-[#716F65] hover:text-[#30362F]"
+                  ? "bg-[#173B67] text-white shadow-xs"
+                  : "text-[#4F6482] hover:text-[#173B67]"
               }`}
             >
               {sk === "sentence_construction" ? "Sentences" : sk}
@@ -425,18 +425,18 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
 
       {/* Progress meter */}
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-center justify-between text-xs text-[#716F65]">
+        <div className="flex items-center justify-between text-xs text-[#4F6482]">
           <span>
             Question {currentQuestionIdx + 1} of {totalQuestions}
           </span>
-          <span className="font-semibold text-[#203D35]">
+          <span className="font-semibold text-[#173B67]">
             {Math.round(((currentQuestionIdx + 1) / totalQuestions) * 100)}%
           </span>
         </div>
-        <div className="w-full h-1.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-full overflow-hidden">
+        <div className="w-full h-1.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-full overflow-hidden">
           <div
             style={{ width: `${((currentQuestionIdx + 1) / totalQuestions) * 100}%` }}
-            className="h-full bg-[#203D35] rounded-full transition-all duration-300"
+            className="h-full bg-[#173B67] rounded-full transition-all duration-300"
           />
         </div>
       </div>
@@ -452,15 +452,15 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
       {/* Question Prompt */}
       {currentQ && (
         <div className="flex flex-col gap-4">
-          <div className="p-4 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-start justify-between gap-3">
-            <div className="text-sm font-medium text-[#30362F] leading-relaxed">
+          <div className="p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-start justify-between gap-3">
+            <div className="text-sm font-medium text-[#173B67] leading-relaxed">
               {currentQ.prompt}
             </div>
             {currentQ.type === "dictation" && (
               <button
                 type="button"
                 onClick={() => handleSpeakText(currentQ.prompt.replace(/^Listen and type:\s*['"]?|['"]?$/gi, ""))}
-                className="p-2 rounded-lg bg-white border border-[#E6E2D9] text-[#203D35] hover:bg-[#FAF9F5] transition-colors focus-accessible shrink-0"
+                className="p-2 rounded-lg bg-[#F4F8FE]/70 text-[#173B67] hover:bg-[#F4F8FE] transition-colors focus-accessible shrink-0"
                 title="Play Audio"
                 aria-label="Play audio passage"
               >
@@ -481,12 +481,12 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
                     onClick={() => handleSelectOption(opt)}
                     className={`p-3.5 rounded-xl border text-left text-xs font-medium transition-all flex items-center justify-between focus-accessible ${
                       isSelected
-                        ? "bg-[#E3EDE6] border-[#CEDDD2] text-[#203D35] font-semibold shadow-xs"
-                        : "bg-white border-[#E6E2D9] text-[#30362F] hover:bg-[#FAF9F5]"
+                        ? "bg-[#EAF2FC] border-[#B7D5F3] text-[#173B67] font-semibold shadow-xs"
+                        : "bg-white border-[#DCE7F5] text-[#173B67] hover:bg-[#F4F8FE]"
                     }`}
                   >
                     <span>{opt}</span>
-                    {isSelected && <Check className="w-4 h-4 text-[#327653] shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#15803D] shrink-0" />}
                   </button>
                 );
               })}
@@ -496,7 +496,7 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
           {/* Text input for fill-in-the-blank, sentence construction, or dictation */}
           {currentQ.type !== "multiple_choice" && (
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-[#716F65]">Your Answer</label>
+              <label className="text-xs font-semibold text-[#4F6482]">Your Answer</label>
               <input
                 type="text"
                 value={currentTypedAnswer}
@@ -505,7 +505,7 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
                   setValidationError("");
                 }}
                 placeholder="Type your answer here..."
-                className="w-full px-4 py-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible"
+                className="w-full px-4 py-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible"
                 autoFocus
               />
             </div>
@@ -514,7 +514,7 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
       )}
 
       {/* Bottom Nav / Submission Controls */}
-      <div className="flex items-center justify-between pt-4 border-t border-[#F2F0E9]">
+      <div className="flex items-center justify-between pt-4 border-t border-[#E6EFFA]">
         <button
           type="button"
           disabled={currentQuestionIdx === 0}
@@ -527,7 +527,7 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
               setValidationError("");
             }
           }}
-          className="text-xs font-semibold text-[#716F65] hover:text-[#30362F] disabled:opacity-30 disabled:pointer-events-none focus-accessible"
+          className="text-xs font-semibold text-[#4F6482] hover:text-[#173B67] disabled:opacity-30 disabled:pointer-events-none focus-accessible"
         >
           Previous
         </button>
@@ -536,7 +536,7 @@ export default function SmartPracticeRunner({ initialSkill = "grammar" }) {
           type="button"
           disabled={isSubmitting}
           onClick={handleConfirmCurrentAnswer}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#203D35] hover:bg-[#294C42] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#173B67] hover:bg-[#102B4D] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs disabled:opacity-50"
         >
           <span>{currentQuestionIdx === totalQuestions - 1 ? "Submit Attempt" : "Next Question"}</span>
           <ArrowRight className="w-3.5 h-3.5" />

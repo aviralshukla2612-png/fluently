@@ -141,7 +141,7 @@ export default function VocabularyQuiz({ words = [] }) {
 
   if (!currentQ && !quizCompleted) {
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-8 text-center text-[#716F65]">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-8 text-center text-[#4F6482]">
         Loading vocabulary quiz questions...
       </div>
     );
@@ -151,19 +151,19 @@ export default function VocabularyQuiz({ words = [] }) {
   if (quizCompleted) {
     const accuracy = Math.round((scoreCount / questions.length) * 100);
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-8 sm:p-10 shadow-card max-w-[620px] mx-auto text-center flex flex-col items-center gap-6">
-        <div className="w-16 h-16 rounded-full bg-[#E3EDE6] text-[#203D35] flex items-center justify-center">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-8 sm:p-10  max-w-[620px] mx-auto text-center flex flex-col items-center gap-6">
+        <div className="w-16 h-16 rounded-full bg-[#EAF2FC] text-[#173B67] flex items-center justify-center">
           <Award className="w-8 h-8" aria-hidden="true" />
         </div>
 
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
             Quiz Complete
           </span>
-          <h3 className="font-heading font-bold text-3xl text-[#203D35] mt-1">
+          <h3 className="font-heading font-bold text-3xl text-[#173B67] mt-1">
             {accuracy}% Accuracy
           </h3>
-          <p className="text-sm text-[#716F65] mt-2">
+          <p className="text-sm text-[#4F6482] mt-2">
             You answered {scoreCount} of {questions.length} questions correctly. Your review schedule has been updated.
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function VocabularyQuiz({ words = [] }) {
         <button
           type="button"
           onClick={handleRestartQuiz}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#203D35] text-white text-xs sm:text-sm font-semibold hover:bg-[#294C42] shadow-sm transition-colors focus-accessible"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#173B67] text-white text-xs sm:text-sm font-semibold hover:bg-[#102B4D] shadow-sm transition-colors focus-accessible"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
           <span>Practice Another Quiz</span>
@@ -183,24 +183,24 @@ export default function VocabularyQuiz({ words = [] }) {
   return (
     <div className="flex flex-col gap-6 max-w-[680px] mx-auto w-full">
       {/* Quiz Header & Mode Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E2D9] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DCE7F5] pb-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
             Vocabulary Recall Drill
           </span>
-          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#30362F] mt-0.5">
+          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#173B67] mt-0.5">
             Question {questionIndex + 1} of {questions.length}
           </h3>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-[#FAF9F5] border border-[#E6E2D9] p-1 rounded-xl">
+        <div className="flex items-center gap-1.5 bg-[#F4F8FE] border border-[#173B67]/12 p-1 rounded-xl">
           <button
             type="button"
             onClick={() => handleModeChange("meaning")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors focus-accessible ${
               quizMode === "meaning"
-                ? "bg-[#203D35] text-white shadow-xs"
-                : "text-[#716F65] hover:text-[#30362F]"
+                ? "bg-[#173B67] text-white shadow-xs"
+                : "text-[#4F6482] hover:text-[#173B67]"
             }`}
           >
             Meaning Match
@@ -210,8 +210,8 @@ export default function VocabularyQuiz({ words = [] }) {
             onClick={() => handleModeChange("recall")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors focus-accessible ${
               quizMode === "recall"
-                ? "bg-[#203D35] text-white shadow-xs"
-                : "text-[#716F65] hover:text-[#30362F]"
+                ? "bg-[#173B67] text-white shadow-xs"
+                : "text-[#4F6482] hover:text-[#173B67]"
             }`}
           >
             Word Recall
@@ -220,14 +220,14 @@ export default function VocabularyQuiz({ words = [] }) {
       </div>
 
       {/* Question Card */}
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-8 shadow-card flex flex-col gap-6">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-8  flex flex-col gap-6">
         {/* Prompt */}
         <div className="flex flex-col gap-2">
-          <h4 className="font-heading font-semibold text-lg text-[#30362F]">
+          <h4 className="font-heading font-semibold text-lg text-[#173B67]">
             {currentQ.prompt}
           </h4>
           {currentQ.context && (
-            <div className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs sm:text-sm text-[#716F65] italic">
+            <div className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs sm:text-sm text-[#4F6482] italic">
               “{currentQ.context}”
             </div>
           )}
@@ -236,19 +236,19 @@ export default function VocabularyQuiz({ words = [] }) {
         {/* Options List */}
         <div className="flex flex-col gap-2.5">
           {currentQ.options.map((opt, idx) => {
-            let optionStyles = "bg-[#FAF9F5] border-[#E6E2D9] text-[#30362F] hover:bg-white hover:border-[#CEDDD2]";
+            let optionStyles = "bg-[#F4F8FE] border-[#DCE7F5] text-[#173B67] hover:bg-white hover:border-[#B7D5F3]";
 
             if (selectedOption?.id === opt.id && !isAnswerSubmitted) {
-              optionStyles = "bg-[#E3EDE6] border-[#203D35] text-[#203D35] font-semibold";
+              optionStyles = "bg-[#EAF2FC] border-[#173B67] text-[#173B67] font-semibold";
             }
 
             if (isAnswerSubmitted) {
               if (opt.isCorrect) {
-                optionStyles = "bg-[#E7F2E9] border-[#327653] text-[#327653] font-semibold";
+                optionStyles = "bg-[#ECFDF5] border-[#15803D] text-[#15803D] font-semibold";
               } else if (selectedOption?.id === opt.id && !opt.isCorrect) {
                 optionStyles = "bg-[#F8E8E5] border-[#A5413B] text-[#A5413B] font-semibold line-through";
               } else {
-                optionStyles = "bg-white border-[#E6E2D9] text-[#929087] opacity-60";
+                optionStyles = "bg-white border-[#DCE7F5] text-[#7B8EA8] opacity-60";
               }
             }
 
@@ -268,7 +268,7 @@ export default function VocabularyQuiz({ words = [] }) {
                 </div>
 
                 {isAnswerSubmitted && opt.isCorrect && (
-                  <CheckCircle2 className="w-4 h-4 text-[#327653] shrink-0 mt-0.5" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
                 )}
                 {isAnswerSubmitted && selectedOption?.id === opt.id && !opt.isCorrect && (
                   <XCircle className="w-4 h-4 text-[#A5413B] shrink-0 mt-0.5" aria-hidden="true" />
@@ -283,8 +283,8 @@ export default function VocabularyQuiz({ words = [] }) {
           <div
             className={`p-4 rounded-xl text-xs flex flex-col gap-1 border ${
               selectedOption?.isCorrect
-                ? "bg-[#E7F2E9] border-[#CEDDD2] text-[#327653]"
-                : "bg-[#F8E8E5] border-[#E6E2D9] text-[#A5413B]"
+                ? "bg-[#ECFDF5] border-[#B7D5F3] text-[#15803D]"
+                : "bg-[#F8E8E5] border-[#DCE7F5] text-[#A5413B]"
             }`}
           >
             <div className="flex items-center gap-1.5 font-semibold text-sm">
@@ -300,13 +300,13 @@ export default function VocabularyQuiz({ words = [] }) {
                 </>
               )}
             </div>
-            <p className="text-[#30362F] mt-1">{currentQ.explanation}</p>
+            <p className="text-[#173B67] mt-1">{currentQ.explanation}</p>
           </div>
         )}
 
         {/* Action Controls */}
-        <div className="flex items-center justify-between pt-2 border-t border-[#F2F0E9]">
-          <span className="text-xs text-[#929087]">
+        <div className="flex items-center justify-between pt-2 border-t border-[#E6EFFA]">
+          <span className="text-xs text-[#7B8EA8]">
             Score: {scoreCount} / {questions.length}
           </span>
 
@@ -315,7 +315,7 @@ export default function VocabularyQuiz({ words = [] }) {
               type="button"
               onClick={handleSubmitAnswer}
               disabled={!selectedOption}
-              className="px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs sm:text-sm font-semibold hover:bg-[#294C42] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition-colors focus-accessible"
+              className="px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs sm:text-sm font-semibold hover:bg-[#102B4D] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition-colors focus-accessible"
             >
               Check Answer
             </button>
@@ -323,7 +323,7 @@ export default function VocabularyQuiz({ words = [] }) {
             <button
               type="button"
               onClick={handleNextQuestion}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs sm:text-sm font-semibold hover:bg-[#294C42] shadow-sm transition-colors focus-accessible"
+              className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs sm:text-sm font-semibold hover:bg-[#102B4D] shadow-sm transition-colors focus-accessible"
             >
               <span>{questionIndex < questions.length - 1 ? "Next Question" : "View Results"}</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />

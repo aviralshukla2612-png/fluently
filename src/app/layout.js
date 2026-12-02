@@ -1,17 +1,37 @@
-import { Manrope, Inter } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/lib/auth/useAuth";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 const inter = Inter({
-  variable: "--font-inter",
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600"],
@@ -20,10 +40,10 @@ const inter = Inter({
 export const metadata = {
   title: {
     template: "%s | Fluently",
-    default: "Fluently — Build Confidence in English, One Sentence at a Time",
+    default: "Fluently — Your English. Your Confidence.",
   },
   description:
-    "A premium, editorial English language-learning web application for shadowing, dictation, grammar, and vocabulary practice.",
+    "Practice every day. Speak fluently. Grow confidently through voice shadowing, AI conversation coaching, and IELTS academic mock simulations.",
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -35,7 +55,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#F5F2EA",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -44,9 +64,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} antialiased`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-[#F5F2EA] text-[#30362F]">
+      <body className="min-h-screen flex flex-col bg-white text-[#173B67]">
         <AuthProvider>
           <AppShell>{children}</AppShell>
         </AuthProvider>

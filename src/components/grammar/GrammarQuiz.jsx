@@ -131,7 +131,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
 
   if (!currentQ && !quizCompleted) {
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-8 text-center text-[#716F65]">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-8 text-center text-[#4F6482]">
         No practice questions available for this lesson.
       </div>
     );
@@ -143,23 +143,23 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
     const passed = finalPercentage >= 70;
 
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-8 sm:p-10 shadow-card max-w-[620px] mx-auto text-center flex flex-col items-center gap-6">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-8 sm:p-10  max-w-[620px] mx-auto text-center flex flex-col items-center gap-6">
         <div
           className={`w-16 h-16 rounded-full flex items-center justify-center ${
-            passed ? "bg-[#E3EDE6] text-[#203D35]" : "bg-[#F8EFD9] text-[#93621B]"
+            passed ? "bg-[#EAF2FC] text-[#173B67]" : "bg-[#F8EFD9] text-[#93621B]"
           }`}
         >
           <Award className="w-8 h-8" aria-hidden="true" />
         </div>
 
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
             Lesson Practice Complete
           </span>
-          <h3 className="font-heading font-bold text-3xl text-[#203D35] mt-1">
+          <h3 className="font-heading font-bold text-3xl text-[#173B67] mt-1">
             {finalPercentage}% Score
           </h3>
-          <p className="text-sm text-[#716F65] mt-2">
+          <p className="text-sm text-[#4F6482] mt-2">
             You answered {scoreCount} of {questions.length} questions correctly.
             {passed
               ? " You've earned completion credit for this grammar unit!"
@@ -171,7 +171,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
           <button
             type="button"
             onClick={handleRestartQuiz}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#E6E2D9] text-xs font-semibold text-[#30362F] hover:bg-[#FAF9F5] transition-colors focus-accessible shadow-xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F4F8FE]/70 text-xs font-semibold text-[#173B67] hover:bg-[#F4F8FE] transition-colors focus-accessible shadow-xs"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Retry Quiz</span>
@@ -180,7 +180,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
           <button
             type="button"
             onClick={onBackToLesson}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs font-semibold hover:bg-[#294C42] shadow-sm transition-colors focus-accessible"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs font-semibold hover:bg-[#102B4D] shadow-sm transition-colors focus-accessible"
           >
             <span>Back to Curriculum</span>
           </button>
@@ -190,14 +190,14 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
   }
 
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-8 shadow-card flex flex-col gap-6 max-w-[720px] mx-auto w-full">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-8  flex flex-col gap-6 max-w-[720px] mx-auto w-full">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#F2F0E9] pb-4">
+      <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
             {lesson.title} Practice
           </span>
-          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#30362F] mt-0.5">
+          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#173B67] mt-0.5">
             Question {questionIndex + 1} of {questions.length}
           </h3>
         </div>
@@ -205,7 +205,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
         <button
           type="button"
           onClick={onBackToLesson}
-          className="text-xs text-[#716F65] hover:text-[#30362F] hover:underline focus-accessible"
+          className="text-xs text-[#4F6482] hover:text-[#173B67] hover:underline focus-accessible"
         >
           View Lesson Notes
         </button>
@@ -213,7 +213,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
 
       {/* Question Prompt */}
       <div className="flex flex-col gap-2">
-        <h4 className="font-heading font-semibold text-base sm:text-lg text-[#30362F]">
+        <h4 className="font-heading font-semibold text-base sm:text-lg text-[#173B67]">
           {currentQ.prompt}
         </h4>
       </div>
@@ -221,7 +221,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
       {/* Answer Form: Multiple Choice vs Fill in Blank */}
       {currentQ.type === "fill_blank" ? (
         <div className="flex flex-col gap-2">
-          <label htmlFor="grammar-fill-blank" className="text-xs font-medium text-[#716F65]">
+          <label htmlFor="grammar-fill-blank" className="text-xs font-medium text-[#4F6482]">
             Type the missing word(s):
           </label>
           <input
@@ -240,25 +240,25 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
             }}
             disabled={isAnswerSubmitted}
             placeholder="Type your answer here..."
-            className="p-3.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-sm text-[#30362F] placeholder:text-[#929087] focus-accessible disabled:bg-white"
+            className="p-3.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus-accessible disabled:bg-white"
           />
         </div>
       ) : (
         <div className="flex flex-col gap-2.5">
           {currentQ.options.map((opt, idx) => {
-            let optionStyles = "bg-[#FAF9F5] border-[#E6E2D9] text-[#30362F] hover:bg-white hover:border-[#CEDDD2]";
+            let optionStyles = "bg-[#F4F8FE] border-[#DCE7F5] text-[#173B67] hover:bg-white hover:border-[#B7D5F3]";
 
             if (selectedOption === opt && !isAnswerSubmitted) {
-              optionStyles = "bg-[#E3EDE6] border-[#203D35] text-[#203D35] font-semibold";
+              optionStyles = "bg-[#EAF2FC] border-[#173B67] text-[#173B67] font-semibold";
             }
 
             if (isAnswerSubmitted) {
               if (opt === currentQ.correctAnswer) {
-                optionStyles = "bg-[#E7F2E9] border-[#327653] text-[#327653] font-semibold";
+                optionStyles = "bg-[#ECFDF5] border-[#15803D] text-[#15803D] font-semibold";
               } else if (selectedOption === opt && opt !== currentQ.correctAnswer) {
                 optionStyles = "bg-[#F8E8E5] border-[#A5413B] text-[#A5413B] font-semibold line-through";
               } else {
-                optionStyles = "bg-white border-[#E6E2D9] text-[#929087] opacity-60";
+                optionStyles = "bg-white border-[#DCE7F5] text-[#7B8EA8] opacity-60";
               }
             }
 
@@ -278,7 +278,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
                 </div>
 
                 {isAnswerSubmitted && opt === currentQ.correctAnswer && (
-                  <CheckCircle2 className="w-4 h-4 text-[#327653] shrink-0 mt-0.5" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
                 )}
                 {isAnswerSubmitted && selectedOption === opt && opt !== currentQ.correctAnswer && (
                   <XCircle className="w-4 h-4 text-[#A5413B] shrink-0 mt-0.5" aria-hidden="true" />
@@ -301,8 +301,8 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
         <div
           className={`p-4 rounded-xl text-xs flex flex-col gap-1 border ${
             isCurrentCorrect
-              ? "bg-[#E7F2E9] border-[#CEDDD2] text-[#327653]"
-              : "bg-[#F8E8E5] border-[#E6E2D9] text-[#A5413B]"
+              ? "bg-[#ECFDF5] border-[#B7D5F3] text-[#15803D]"
+              : "bg-[#F8E8E5] border-[#DCE7F5] text-[#A5413B]"
           }`}
         >
           <div className="flex items-center gap-1.5 font-semibold text-sm">
@@ -318,9 +318,9 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
               </>
             )}
           </div>
-          <p className="text-[#30362F] mt-1">{currentQ.explanation}</p>
+          <p className="text-[#173B67] mt-1">{currentQ.explanation}</p>
           {!isCurrentCorrect && currentQ.acceptedAnswers && (
-            <p className="text-xs text-[#716F65] mt-1 font-medium">
+            <p className="text-xs text-[#4F6482] mt-1 font-medium">
               Accepted answer: {currentQ.acceptedAnswers.join(" or ")}
             </p>
           )}
@@ -328,8 +328,8 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
       )}
 
       {/* Footer Controls */}
-      <div className="flex items-center justify-between pt-2 border-t border-[#F2F0E9]">
-        <span className="text-xs text-[#929087]">
+      <div className="flex items-center justify-between pt-2 border-t border-[#E6EFFA]">
+        <span className="text-xs text-[#7B8EA8]">
           Score: {scoreCount} / {questions.length}
         </span>
 
@@ -337,7 +337,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
           <button
             type="button"
             onClick={handleCheckAnswer}
-            className="px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs sm:text-sm font-semibold hover:bg-[#294C42] shadow-sm transition-colors focus-accessible"
+            className="px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs sm:text-sm font-semibold hover:bg-[#102B4D] shadow-sm transition-colors focus-accessible"
           >
             Check Answer
           </button>
@@ -345,7 +345,7 @@ export default function GrammarQuiz({ lesson, onCompleteLesson, onBackToLesson }
           <button
             type="button"
             onClick={handleNextQuestion}
-            className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs sm:text-sm font-semibold hover:bg-[#294C42] shadow-sm transition-colors focus-accessible"
+            className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs sm:text-sm font-semibold hover:bg-[#102B4D] shadow-sm transition-colors focus-accessible"
           >
             <span>{questionIndex < questions.length - 1 ? "Next Question" : "Complete Lesson"}</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />

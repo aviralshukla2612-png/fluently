@@ -111,7 +111,7 @@ export default function ExamInstructionsPage({ params }) {
   if (isLoading) {
     return (
       <ModulePage eyebrow="Instructions" title="Loading Examination" badge="Exam Setup">
-        <div className="p-16 text-center text-sm text-[#716F65] bg-white border border-[#E6E2D9] rounded-3xl">
+        <div className="p-16 text-center text-sm text-[#4F6482] bg-[#F4F8FE]/70 rounded-3xl">
           Preparing instructions and hardware check...
         </div>
       </ModulePage>
@@ -121,11 +121,11 @@ export default function ExamInstructionsPage({ params }) {
   if (!exam) {
     return (
       <ModulePage eyebrow="Instructions" title="Exam Not Found" badge="Error">
-        <div className="p-12 text-center bg-white border border-[#E6E2D9] rounded-3xl">
-          <p className="text-sm text-[#716F65]">The requested examination could not be found.</p>
+        <div className="p-12 text-center bg-[#F4F8FE]/70 rounded-3xl">
+          <p className="text-sm text-[#4F6482]">The requested examination could not be found.</p>
           <Link
             href="/mock-tests"
-            className="inline-flex items-center gap-2 mt-4 px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs font-semibold"
+            className="inline-flex items-center gap-2 mt-4 px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs font-semibold"
           >
             Return to Exam Catalog
           </Link>
@@ -160,18 +160,18 @@ export default function ExamInstructionsPage({ params }) {
         )}
 
         {/* Section Cards Breakdown */}
-        <div className="bg-white border border-[#E6E2D9] rounded-3xl p-6 sm:p-8 shadow-card flex flex-col gap-6">
-          <div className="flex items-center justify-between border-b border-[#F2F0E9] pb-4">
+        <div className="bg-[#F4F8FE]/70 rounded-3xl p-6 sm:p-8  flex flex-col gap-6">
+          <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Total Duration
               </span>
-              <h3 className="font-heading font-bold text-2xl text-[#30362F] mt-0.5">
+              <h3 className="font-heading font-bold text-2xl text-[#173B67] mt-0.5">
                 {exam.durationMinutes} Minutes Continuous Clock
               </h3>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1 bg-[#FAF9F5] border border-[#E6E2D9] rounded-full text-xs font-semibold text-[#203D35]">
-              <Clock className="w-3.5 h-3.5 text-[#466657]" />
+            <div className="flex items-center gap-1.5 px-3 py-1 bg-[#F4F8FE] border border-[#173B67]/12 rounded-full text-xs font-semibold text-[#173B67]">
+              <Clock className="w-3.5 h-3.5 text-[#4A75C5]" />
               <span>{exam.sections.length} Sections</span>
             </div>
           </div>
@@ -180,17 +180,17 @@ export default function ExamInstructionsPage({ params }) {
             {exam.sections.map((sec) => (
               <div
                 key={sec.id}
-                className="p-4 bg-[#FAF9F5] border border-[#E6E2D9] rounded-2xl flex flex-col justify-between gap-2"
+                className="p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-2xl flex flex-col justify-between gap-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-heading font-bold text-base text-[#30362F]">
+                  <span className="font-heading font-bold text-base text-[#173B67]">
                     {sec.title}
                   </span>
-                  <span className="text-xs font-mono font-semibold text-[#466657]">
+                  <span className="text-xs font-mono font-semibold text-[#4A75C5]">
                     {sec.durationMinutes}m
                   </span>
                 </div>
-                <p className="text-xs text-[#716F65] leading-relaxed">
+                <p className="text-xs text-[#4F6482] leading-relaxed">
                   {sec.instructions || `${sec.questions.length} questions included in this section.`}
                 </p>
               </div>
@@ -199,24 +199,24 @@ export default function ExamInstructionsPage({ params }) {
         </div>
 
         {/* Hardware & System Checks */}
-        <div className="bg-white border border-[#E6E2D9] rounded-3xl p-6 sm:p-8 shadow-card flex flex-col gap-6">
-          <h3 className="font-heading font-bold text-xl text-[#30362F]">
+        <div className="bg-[#F4F8FE]/70 rounded-3xl p-6 sm:p-8  flex flex-col gap-6">
+          <h3 className="font-heading font-bold text-xl text-[#173B67]">
             Step 1: Hardware & Audio Verification
           </h3>
-          <p className="text-xs text-[#716F65]">
+          <p className="text-xs text-[#4F6482]">
             Confirm your audio output and microphone to prevent technical interruptions during the Listening and Speaking components.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Audio Check */}
-            <div className="p-4 border border-[#E6E2D9] rounded-2xl flex items-center justify-between gap-3">
+            <div className="p-4 border border-[#173B67]/12 rounded-2xl flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#E3EDE6] text-[#203D35] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#EAF2FC] text-[#173B67] flex items-center justify-center shrink-0">
                   <Volume2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#30362F]">Audio Output Check</h4>
-                  <span className="text-[11px] text-[#716F65]">
+                  <h4 className="text-xs font-bold text-[#173B67]">Audio Output Check</h4>
+                  <span className="text-[11px] text-[#4F6482]">
                     {audioTested ? "Audio verified" : "Click to test playback"}
                   </span>
                 </div>
@@ -226,8 +226,8 @@ export default function ExamInstructionsPage({ params }) {
                 onClick={handleTestAudio}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold focus-accessible ${
                   audioTested
-                    ? "bg-[#E3EDE6] text-[#327653]"
-                    : "bg-[#203D35] text-white hover:bg-[#294C42]"
+                    ? "bg-[#EAF2FC] text-[#15803D]"
+                    : "bg-[#173B67] text-white hover:bg-[#102B4D]"
                 }`}
               >
                 {audioTested ? "Verified ✓" : "Play Sound"}
@@ -235,14 +235,14 @@ export default function ExamInstructionsPage({ params }) {
             </div>
 
             {/* Microphone Check */}
-            <div className="p-4 border border-[#E6E2D9] rounded-2xl flex items-center justify-between gap-3">
+            <div className="p-4 border border-[#173B67]/12 rounded-2xl flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#E3EDE6] text-[#203D35] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#EAF2FC] text-[#173B67] flex items-center justify-center shrink-0">
                   <Mic className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#30362F]">Microphone Check</h4>
-                  <span className="text-[11px] text-[#716F65]">
+                  <h4 className="text-xs font-bold text-[#173B67]">Microphone Check</h4>
+                  <span className="text-[11px] text-[#4F6482]">
                     {micTested ? "Microphone verified" : "Click to test permissions"}
                   </span>
                 </div>
@@ -252,8 +252,8 @@ export default function ExamInstructionsPage({ params }) {
                 onClick={handleTestMic}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold focus-accessible ${
                   micTested
-                    ? "bg-[#E3EDE6] text-[#327653]"
-                    : "bg-[#203D35] text-white hover:bg-[#294C42]"
+                    ? "bg-[#EAF2FC] text-[#15803D]"
+                    : "bg-[#173B67] text-white hover:bg-[#102B4D]"
                 }`}
               >
                 {micTested ? "Verified ✓" : "Check Mic"}
@@ -263,9 +263,9 @@ export default function ExamInstructionsPage({ params }) {
         </div>
 
         {/* Regulatory Guidelines & Rules */}
-        <div className="p-6 bg-[#FAF9F5] border border-[#E6E2D9] rounded-3xl flex flex-col gap-3 text-xs text-[#716F65] leading-relaxed">
-          <div className="flex items-center gap-2 font-bold text-sm text-[#30362F]">
-            <Info className="w-4 h-4 text-[#466657]" />
+        <div className="p-6 bg-[#F4F8FE] border border-[#173B67]/12 rounded-3xl flex flex-col gap-3 text-xs text-[#4F6482] leading-relaxed">
+          <div className="flex items-center gap-2 font-bold text-sm text-[#173B67]">
+            <Info className="w-4 h-4 text-[#4A75C5]" />
             <span>Candidate Examination Rules</span>
           </div>
           <ul className="list-disc list-inside space-y-1 pl-1">
@@ -292,7 +292,7 @@ export default function ExamInstructionsPage({ params }) {
             </div>
             <Link
               href={`/login?redirect=${encodeURIComponent(`/mock-tests/${examId}/instructions`)}`}
-              className="px-5 py-2.5 rounded-full bg-[#203D35] text-white font-semibold text-xs hover:bg-[#294C42] shrink-0 transition-colors shadow-xs"
+              className="px-5 py-2.5 rounded-full bg-[#173B67] text-white font-semibold text-xs hover:bg-[#102B4D] shrink-0 transition-colors shadow-xs"
             >
               Sign In / Register
             </Link>
@@ -300,10 +300,10 @@ export default function ExamInstructionsPage({ params }) {
         )}
 
         {/* Start Button */}
-        <div className="flex items-center justify-end gap-4 pt-4 border-t border-[#E6E2D9]">
+        <div className="flex items-center justify-end gap-4 pt-4 border-t border-[#DCE7F5]">
           <Link
             href="/mock-tests"
-            className="px-6 py-3 rounded-full text-xs font-semibold text-[#716F65] hover:text-[#30362F]"
+            className="px-6 py-3 rounded-full text-xs font-semibold text-[#4F6482] hover:text-[#173B67]"
           >
             Cancel & Return
           </Link>
@@ -312,7 +312,7 @@ export default function ExamInstructionsPage({ params }) {
             type="button"
             onClick={handleStartExam}
             disabled={isStarting}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#203D35] text-white font-bold text-sm hover:bg-[#294C42] disabled:opacity-50 transition-transform active:scale-95 focus-accessible shadow-sm"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#173B67] text-white font-bold text-sm hover:bg-[#102B4D] disabled:opacity-50 transition-transform active:scale-95 focus-accessible shadow-sm"
           >
             <span>
               {isStarting

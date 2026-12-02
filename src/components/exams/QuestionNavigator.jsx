@@ -12,26 +12,26 @@ export default function QuestionNavigator({
   }).length;
 
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-4 shadow-card">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-4 ">
       {/* Palette Header with Status Breakdown */}
-      <div className="space-y-2.5 pb-3 mb-3 border-b border-[#F2F0E9]">
+      <div className="space-y-2.5 pb-3 mb-3 border-b border-[#E6EFFA]">
         <div className="flex items-center justify-between">
-          <span className="font-heading font-semibold text-xs text-[#30362F]">Question Palette</span>
-          <span className="text-[11px] font-mono text-[#716F65] bg-[#FAF9F5] px-2 py-0.5 rounded-full border border-[#E6E2D9]">
+          <span className="font-heading font-semibold text-xs text-[#173B67]">Question Palette</span>
+          <span className="text-[11px] font-mono text-[#4F6482] bg-[#F4F8FE] px-2 py-0.5 rounded-full border border-[#173B67]/12">
             {answeredCount} of {questions.length} answered
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#716F65]">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#4F6482]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E3EDE6] border border-[#327653]/40" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EAF2FC] border border-[#15803D]/40" />
             <span>Answered</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#E6E2D9]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F4F8FE]/70" />
             <span>Unanswered</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#203D35]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#173B67]" />
             <span>Current</span>
           </span>
         </div>
@@ -54,10 +54,10 @@ export default function QuestionNavigator({
               onClick={() => onSelectQuestion(idx)}
               className={`w-full h-9 rounded-xl text-xs font-semibold flex items-center justify-center transition-all focus-accessible ${
                 isCurrent
-                  ? "bg-[#203D35] text-white shadow-xs font-bold ring-2 ring-[#203D35] ring-offset-1"
+                  ? "bg-[#173B67] text-white shadow-xs font-bold ring-2 ring-[#173B67] ring-offset-1"
                   : isAnswered
-                  ? "bg-[#E3EDE6] text-[#203D35] border border-[#CEDDD2] hover:bg-[#D4E4D8]"
-                  : "bg-white border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5]"
+                  ? "bg-[#EAF2FC] text-[#173B67] border border-[#B7D5F3] hover:bg-[#D4E4D8]"
+                  : "bg-[#F4F8FE]/70 text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
               }`}
               aria-label={`Jump to question ${idx + 1}`}
             >

@@ -15,11 +15,11 @@ export default function AttemptHistory({
   }
 
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col gap-4">
-      <div className="flex items-center justify-between border-b border-[#F2F0E9] pb-3">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-4">
+      <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-3">
         <div className="flex items-center gap-2">
-          <History className="w-4 h-4 text-[#466657]" aria-hidden="true" />
-          <h3 className="font-heading font-semibold text-base text-[#30362F]">
+          <History className="w-4 h-4 text-[#4A75C5]" aria-hidden="true" />
+          <h3 className="font-heading font-semibold text-base text-[#173B67]">
             Session Attempt History
           </h3>
         </div>
@@ -27,7 +27,7 @@ export default function AttemptHistory({
         <button
           type="button"
           onClick={onClearHistory}
-          className="inline-flex items-center gap-1 text-[11px] text-[#929087] hover:text-[#A5413B] transition-colors focus-accessible px-2 py-0.5 rounded"
+          className="inline-flex items-center gap-1 text-[11px] text-[#7B8EA8] hover:text-[#A5413B] transition-colors focus-accessible px-2 py-0.5 rounded"
           title="Clear in-memory attempts"
         >
           <Trash2 className="w-3 h-3" aria-hidden="true" />
@@ -58,18 +58,18 @@ export default function AttemptHistory({
           return (
             <div
               key={attempt.id}
-              className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-xs"
+              className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs"
             >
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-white border border-[#E6E2D9] font-mono text-[11px] font-semibold text-[#203D35] flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-[#F4F8FE]/70 font-mono text-[11px] font-semibold text-[#173B67] flex items-center justify-center shrink-0">
                   #{attempt.sequence}
                 </span>
 
                 <div className="flex flex-col">
-                  <span className="font-medium text-[#30362F] truncate max-w-[200px] sm:max-w-xs">
+                  <span className="font-medium text-[#173B67] truncate max-w-[200px] sm:max-w-xs">
                     “{attempt.transcriptText || "(no words recognized)"}”
                   </span>
-                  <span className="text-[10px] text-[#929087]">
+                  <span className="text-[10px] text-[#7B8EA8]">
                     {attempt.timestamp}
                   </span>
                 </div>
@@ -80,10 +80,10 @@ export default function AttemptHistory({
                   <span
                     className={`inline-flex items-center text-[10px] font-semibold px-1.5 py-0.5 rounded ${
                       scoreDiff > 0
-                        ? "bg-[#E7F2E9] text-[#327653]"
+                        ? "bg-[#ECFDF5] text-[#15803D]"
                         : scoreDiff < 0
                         ? "bg-[#F8E8E5] text-[#A5413B]"
-                        : "bg-[#FAF9F5] text-[#929087]"
+                        : "bg-[#F4F8FE] text-[#7B8EA8]"
                     }`}
                   >
                     {scoreDiff > 0 ? (
@@ -97,7 +97,7 @@ export default function AttemptHistory({
                   </span>
                 )}
 
-                <span className="font-heading font-bold text-sm text-[#203D35] bg-white border border-[#E6E2D9] px-2 py-0.5 rounded-lg">
+                <span className="font-heading font-bold text-sm text-[#173B67] bg-[#F4F8FE]/70 px-2 py-0.5 rounded-lg">
                   {scoreVal}%
                 </span>
               </div>

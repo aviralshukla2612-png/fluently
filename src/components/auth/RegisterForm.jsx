@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/useAuth.js";
+import BrandMark from "@/components/BrandMark";
 import { UserPlus, Eye, EyeOff, AlertCircle, ArrowRight, CloudUpload } from "lucide-react";
 
 export default function RegisterForm() {
@@ -72,21 +72,15 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto p-6 sm:p-8 bg-white border border-[#E6E2D9] rounded-3xl shadow-card">
+    <div className="w-full max-w-md mx-auto p-6 sm:p-8 bg-[#F4F8FE]/70 rounded-3xl ">
       <div className="text-center mb-6">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white border border-[#E6E2D9] mb-4 shadow-xs p-1">
-          <Image
-            src="/images/logo.png"
-            alt="Fluently"
-            width={48}
-            height={48}
-            className="w-full h-full object-contain"
-          />
+        <div className="inline-flex items-center justify-center mb-4">
+          <BrandMark size={44} />
         </div>
-        <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#30362F] tracking-tight">
+        <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#173B67] tracking-tight">
           Create an Account
         </h1>
-        <p className="text-sm text-[#716F65] mt-1.5">
+        <p className="text-sm text-[#4F6482] mt-1.5">
           Save your mock test scores, vocabulary, and AI conversation history forever.
         </p>
       </div>
@@ -103,7 +97,7 @@ export default function RegisterForm() {
         type="button"
         onClick={handleGoogleSignIn}
         disabled={isGoogleLoading || isLoading}
-        className="w-full py-3 px-4 rounded-2xl border border-[#E6E2D9] bg-white hover:bg-[#FAF9F5] hover:border-[#CEDDD2] text-[#30362F] font-semibold text-sm transition-all duration-200 shadow-xs flex items-center justify-center gap-3 focus-accessible disabled:opacity-60 disabled:cursor-not-allowed mb-5"
+        className="w-full py-3 px-4 rounded-2xl border border-[#173B67]/12 bg-white hover:bg-[#F4F8FE] hover:border-[#B7D5F3] text-[#173B67] font-semibold text-sm transition-all duration-200 shadow-xs flex items-center justify-center gap-3 focus-accessible disabled:opacity-60 disabled:cursor-not-allowed mb-5"
       >
         <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -116,15 +110,15 @@ export default function RegisterForm() {
 
       {/* Divider */}
       <div className="relative mb-5 flex items-center justify-center">
-        <div className="border-t border-[#E6E2D9] w-full" />
-        <span className="bg-white px-3 text-[11px] uppercase font-semibold text-[#929087] tracking-wider shrink-0">
+        <div className="border-t border-[#DCE7F5] w-full" />
+        <span className="bg-white px-3 text-[11px] uppercase font-semibold text-[#7B8EA8] tracking-wider shrink-0">
           Or register with email
         </span>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
-          <label htmlFor="reg-name" className="block text-xs font-semibold uppercase tracking-wider text-[#716F65] mb-1.5">
+          <label htmlFor="reg-name" className="block text-xs font-semibold uppercase tracking-wider text-[#4F6482] mb-1.5">
             Your Name / Nickname
           </label>
           <input
@@ -133,12 +127,12 @@ export default function RegisterForm() {
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="e.g. Alex"
-            className="w-full px-4 py-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-sm text-[#30362F] placeholder:text-[#929087] focus:outline-none focus:border-[#203D35] focus:bg-white transition-all"
+            className="w-full px-4 py-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus:outline-none focus:border-[#173B67] focus:bg-white transition-all"
           />
         </div>
 
         <div>
-          <label htmlFor="reg-email" className="block text-xs font-semibold uppercase tracking-wider text-[#716F65] mb-1.5">
+          <label htmlFor="reg-email" className="block text-xs font-semibold uppercase tracking-wider text-[#4F6482] mb-1.5">
             Email address
           </label>
           <input
@@ -149,12 +143,12 @@ export default function RegisterForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-4 py-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-sm text-[#30362F] placeholder:text-[#929087] focus:outline-none focus:border-[#203D35] focus:bg-white transition-all"
+            className="w-full px-4 py-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus:outline-none focus:border-[#173B67] focus:bg-white transition-all"
           />
         </div>
 
         <div>
-          <label htmlFor="reg-password" className="block text-xs font-semibold uppercase tracking-wider text-[#716F65] mb-1.5">
+          <label htmlFor="reg-password" className="block text-xs font-semibold uppercase tracking-wider text-[#4F6482] mb-1.5">
             Password (min 8 characters)
           </label>
           <div className="relative">
@@ -166,13 +160,13 @@ export default function RegisterForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-3 pr-11 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-sm text-[#30362F] placeholder:text-[#929087] focus:outline-none focus:border-[#203D35] focus:bg-white transition-all"
+              className="w-full px-4 py-3 pr-11 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus:outline-none focus:border-[#173B67] focus:bg-white transition-all"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#716F65] hover:text-[#30362F] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#4F6482] hover:text-[#173B67] transition-colors"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -180,20 +174,20 @@ export default function RegisterForm() {
         </div>
 
         {hasUnsyncedLocalData && (
-          <div className="p-3.5 bg-[#FAF9F5] border border-[#CEDDD2] rounded-xl flex items-start gap-3">
+          <div className="p-3.5 bg-[#F4F8FE] border border-[#B7D5F3] rounded-xl flex items-start gap-3">
             <input
               id="reg-autosync"
               type="checkbox"
               checked={autoSyncLocal}
               onChange={(e) => setAutoSyncLocal(e.target.checked)}
-              className="mt-0.5 rounded text-[#203D35] focus:ring-[#203D35]"
+              className="mt-0.5 rounded text-[#173B67] focus:ring-[#173B67]"
             />
-            <label htmlFor="reg-autosync" className="text-xs text-[#30362F] cursor-pointer">
+            <label htmlFor="reg-autosync" className="text-xs text-[#173B67] cursor-pointer">
               <span className="font-semibold block flex items-center gap-1.5">
-                <CloudUpload className="w-3.5 h-3.5 text-[#203D35]" />
+                <CloudUpload className="w-3.5 h-3.5 text-[#173B67]" />
                 Import existing progress on this device
               </span>
-              <span className="text-[#716F65] text-[11px] block mt-0.5">
+              <span className="text-[#4F6482] text-[11px] block mt-0.5">
                 Sync existing drills, saved words, and streak history into your new account.
               </span>
             </label>
@@ -203,7 +197,7 @@ export default function RegisterForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="mt-2 w-full py-3.5 px-6 rounded-full bg-[#203D35] hover:bg-[#294C42] text-white font-semibold text-sm transition-all duration-200 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="mt-2 w-full py-3.5 px-6 rounded-full bg-[#173B67] hover:bg-[#102B4D] text-white font-semibold text-sm transition-all duration-200 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <span>Creating account...</span>
@@ -216,9 +210,9 @@ export default function RegisterForm() {
         </button>
       </form>
 
-      <div className="mt-8 pt-6 border-t border-[#E6E2D9] text-center text-xs text-[#716F65]">
+      <div className="mt-8 pt-6 border-t border-[#DCE7F5] text-center text-xs text-[#4F6482]">
         <span>Already have an account? </span>
-        <Link href="/login" className="font-semibold text-[#203D35] hover:underline">
+        <Link href="/login" className="font-semibold text-[#173B67] hover:underline">
           Sign in
         </Link>
       </div>

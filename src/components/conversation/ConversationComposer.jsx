@@ -137,7 +137,7 @@ export default function ConversationComposer({
   const currentLangName = languageConfig?.name || "English";
 
   return (
-    <div className="border-t border-[#E6E2D9] bg-white p-3 sm:p-4 rounded-b-3xl">
+    <div className="border-t border-[#DCE7F5] bg-white p-3 sm:p-4 rounded-b-3xl">
       {/* Speech Recognition Error Notice */}
       {voiceError && (
         <div
@@ -164,12 +164,12 @@ export default function ConversationComposer({
         <div
           role="status"
           aria-live="polite"
-          className="mb-3 p-3 bg-[#FAF9F5] border border-[#CEDDD2] rounded-xl flex items-center justify-between gap-3 text-xs shadow-xs animate-in fade-in"
+          className="mb-3 p-3 bg-[#F4F8FE] border border-[#B7D5F3] rounded-xl flex items-center justify-between gap-3 text-xs shadow-xs animate-in fade-in"
         >
-          <div className="flex items-center gap-2 text-[#30362F] min-w-0">
+          <div className="flex items-center gap-2 text-[#173B67] min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#D94A64] animate-pulse shrink-0" aria-hidden="true" />
             <span className="font-semibold text-[#D94A64] shrink-0">Listening ({currentLangName})…</span>
-            <span className="text-[#716F65] italic truncate">
+            <span className="text-[#4F6482] italic truncate">
               {voiceDraft ? `"${voiceDraft}"` : `Say your message in ${currentLangName}...`}
             </span>
           </div>
@@ -178,7 +178,7 @@ export default function ConversationComposer({
             <button
               type="button"
               onClick={handleStop}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#203D35] text-white text-[11px] font-semibold hover:bg-[#294C42] focus-accessible shadow-xs transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#173B67] text-white text-[11px] font-semibold hover:bg-[#102B4D] focus-accessible shadow-xs transition-colors"
               title="Finish listening and review text"
               aria-label="Finish listening"
             >
@@ -188,7 +188,7 @@ export default function ConversationComposer({
             <button
               type="button"
               onClick={handleCancel}
-              className="p-1 text-[#716F65] hover:text-[#A5413B] rounded focus-accessible transition-colors"
+              className="p-1 text-[#4F6482] hover:text-[#A5413B] rounded focus-accessible transition-colors"
               title="Discard voice recording"
               aria-label="Discard voice recording"
             >
@@ -206,8 +206,8 @@ export default function ConversationComposer({
           onClick={togglePlayback}
           className={`p-2.5 rounded-xl border transition-colors focus-accessible shrink-0 ${
             effectivePlayback
-              ? "bg-[#E3EDE6] border-[#CEDDD2] text-[#203D35]"
-              : "bg-[#FAF9F5] border-[#E6E2D9] text-[#929087] hover:text-[#30362F]"
+              ? "bg-[#EAF2FC] border-[#B7D5F3] text-[#173B67]"
+              : "bg-[#F4F8FE] border-[#DCE7F5] text-[#7B8EA8] hover:text-[#173B67]"
           }`}
           title={
             effectivePlayback
@@ -232,7 +232,7 @@ export default function ConversationComposer({
             className={`p-2.5 rounded-xl border transition-all focus-accessible shrink-0 ${
               isRecording
                 ? "bg-[#D94A64] border-[#D94A64] text-white animate-pulse shadow-sm"
-                : "bg-[#FAF9F5] border-[#E6E2D9] text-[#716F65] hover:text-[#203D35] hover:border-[#CEDDD2]"
+                : "bg-[#F4F8FE] border-[#DCE7F5] text-[#4F6482] hover:text-[#173B67] hover:border-[#B7D5F3]"
             } ${effectiveIsSending ? "opacity-40 cursor-not-allowed" : ""}`}
             title={isRecording ? "Stop listening" : `Start voice input (${currentLangName})`}
             aria-label={isRecording ? "Stop listening" : `Start voice input (${currentLangName})`}
@@ -247,7 +247,7 @@ export default function ConversationComposer({
           <button
             type="button"
             disabled
-            className="p-2.5 rounded-xl border border-[#E6E2D9] bg-[#FAF9F5] text-[#B8B5AD] cursor-not-allowed opacity-50 shrink-0"
+            className="p-2.5 rounded-xl border border-[#173B67]/12 bg-[#F4F8FE] text-[#B8B5AD] cursor-not-allowed opacity-50 shrink-0"
             title="Speech recognition is not supported in this browser. You can type your message."
             aria-label="Speech recognition not supported in this browser"
           >
@@ -271,7 +271,7 @@ export default function ConversationComposer({
                   ? `Type or speak in ${languageConfig.name} (${languageConfig.nativeName})...`
                   : "Type or speak your message in English (Enter to send)..."
             }
-            className="w-full px-4 py-2.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-2xl text-sm text-[#30362F] placeholder:text-[#929087] focus-accessible resize-none max-h-[140px] leading-relaxed"
+            className="w-full px-4 py-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-2xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus-accessible resize-none max-h-[140px] leading-relaxed"
           />
         </div>
 
@@ -279,16 +279,16 @@ export default function ConversationComposer({
         <button
           type="submit"
           disabled={!inputText.trim() || effectiveIsSending}
-          className="p-2.5 rounded-xl bg-[#203D35] text-white hover:bg-[#294C42] disabled:opacity-40 disabled:cursor-not-allowed transition-all focus-accessible shadow-sm shrink-0"
+          className="p-2.5 rounded-xl bg-[#173B67] text-white hover:bg-[#102B4D] disabled:opacity-40 disabled:cursor-not-allowed transition-all focus-accessible shadow-sm shrink-0"
           aria-label="Send message to AI tutor"
         >
           <Send className="w-4 h-4" aria-hidden="true" />
         </button>
       </form>
 
-      <div className="flex items-center justify-between text-[11px] text-[#929087] pt-2 px-1">
+      <div className="flex items-center justify-between text-[11px] text-[#7B8EA8] pt-2 px-1">
         <span>
-          Press <kbd className="px-1 py-0.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded text-[10px]">Enter</kbd> to send, <kbd className="px-1 py-0.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded text-[10px]">Shift+Enter</kbd> for newline
+          Press <kbd className="px-1 py-0.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded text-[10px]">Enter</kbd> to send, <kbd className="px-1 py-0.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded text-[10px]">Shift+Enter</kbd> for newline
         </span>
         <span>Voice is converted to text; no raw audio is sent to Ollama.</span>
       </div>

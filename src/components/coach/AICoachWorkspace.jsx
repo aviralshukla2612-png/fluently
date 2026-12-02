@@ -96,20 +96,20 @@ export default function AICoachWorkspace() {
   return (
     <div className="flex flex-col gap-8 max-w-[1040px] mx-auto pb-12">
       {/* Top Banner: Smart Practice Callout */}
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-8 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-8  flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex flex-col gap-2 max-w-xl">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
               Context-Aware Practice
             </span>
-            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#E7F2E9] text-[#327653] border border-[#CEDDD2]">
+            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#15803D] border border-[#B7D5F3]">
               Adaptive Difficulty
             </span>
           </div>
-          <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#30362F]">
+          <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#173B67]">
             Smart Practice Engine
           </h2>
-          <p className="text-xs sm:text-sm text-[#716F65] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#4F6482] leading-relaxed">
             {topWeakness
               ? `Your coach recommends targeted practice in ${topWeakness.category} (${topWeakness.topicName}) based on your recent activity.`
               : "Generate customized practice sessions calibrated to your current proficiency level and goals."}
@@ -118,7 +118,7 @@ export default function AICoachWorkspace() {
 
         <Link
           href="/practice"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#203D35] hover:bg-[#294C42] text-white rounded-xl text-sm font-semibold transition-all shadow-xs shrink-0 focus-accessible"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#173B67] hover:bg-[#102B4D] text-white rounded-xl text-sm font-semibold transition-all shadow-xs shrink-0 focus-accessible"
         >
           <Zap className="w-4 h-4 text-[#FDD835]" />
           <span>Launch Smart Practice</span>
@@ -129,15 +129,15 @@ export default function AICoachWorkspace() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Ask Coach Form & Weakness Shortcuts (7 cols) */}
         <div className="lg:col-span-7 flex flex-col gap-6">
-          <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-7 shadow-card flex flex-col gap-5">
-            <div className="border-b border-[#F2F0E9] pb-4">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+          <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-7  flex flex-col gap-5">
+            <div className="border-b border-[#E6EFFA] pb-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Tutor Assistance
               </span>
-              <h3 className="font-heading font-semibold text-lg text-[#30362F] mt-0.5">
+              <h3 className="font-heading font-semibold text-lg text-[#173B67] mt-0.5">
                 Explain a Mistake or Concept
               </h3>
-              <p className="text-xs text-[#716F65] mt-1">
+              <p className="text-xs text-[#4F6482] mt-1">
                 Enter any sentence, question, or error you encountered to receive a clear, level-appropriate explanation.
               </p>
             </div>
@@ -151,48 +151,48 @@ export default function AICoachWorkspace() {
 
             <form onSubmit={handleExplain} className="flex flex-col gap-4 text-xs">
               <div className="flex flex-col gap-1.5">
-                <label className="font-semibold text-[#30362F]">Question or Sentence *</label>
+                <label className="font-semibold text-[#173B67]">Question or Sentence *</label>
                 <input
                   type="text"
                   value={questionText}
                   onChange={(e) => setQuestionText(e.target.value)}
                   placeholder="e.g. Yesterday she go to the library."
-                  className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible"
+                  className="w-full px-3.5 py-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-semibold text-[#30362F]">Your Answer (Optional)</label>
+                  <label className="font-semibold text-[#173B67]">Your Answer (Optional)</label>
                   <input
                     type="text"
                     value={userAnswer}
                     onChange={(e) => setUserAnswer(e.target.value)}
                     placeholder="e.g. go"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible"
+                    className="w-full px-3.5 py-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-semibold text-[#30362F]">Expected Answer (Optional)</label>
+                  <label className="font-semibold text-[#173B67]">Expected Answer (Optional)</label>
                   <input
                     type="text"
                     value={correctAnswer}
                     onChange={(e) => setCorrectAnswer(e.target.value)}
                     placeholder="e.g. went"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible"
+                    className="w-full px-3.5 py-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-semibold text-[#30362F]">Skill Area</label>
+                  <label className="font-semibold text-[#173B67]">Skill Area</label>
                   <select
                     value={skill}
                     onChange={(e) => setSkill(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible capitalize"
+                    className="w-full px-3.5 py-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible capitalize"
                   >
                     <option value="grammar">Grammar & Syntax</option>
                     <option value="vocabulary">Vocabulary & Diction</option>
@@ -202,13 +202,13 @@ export default function AICoachWorkspace() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-semibold text-[#30362F]">Topic / Rule (Optional)</label>
+                  <label className="font-semibold text-[#173B67]">Topic / Rule (Optional)</label>
                   <input
                     type="text"
                     value={concept}
                     onChange={(e) => setConcept(e.target.value)}
                     placeholder="e.g. Past Simple Irregular Verbs"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible"
+                    className="w-full px-3.5 py-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible"
                   />
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default function AICoachWorkspace() {
               <button
                 type="submit"
                 disabled={isLoadingExplanation}
-                className="mt-2 py-3 px-5 bg-[#203D35] hover:bg-[#294C42] text-white rounded-xl font-semibold transition-colors focus-accessible shadow-xs disabled:opacity-50 flex items-center justify-center gap-2"
+                className="mt-2 py-3 px-5 bg-[#173B67] hover:bg-[#102B4D] text-white rounded-xl font-semibold transition-colors focus-accessible shadow-xs disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isLoadingExplanation ? (
                   <span>Analyzing Context...</span>
@@ -232,11 +232,11 @@ export default function AICoachWorkspace() {
 
           {/* Detected Growth Areas */}
           {weaknesses.length > 0 && (
-            <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Identified Growth Areas
               </span>
-              <p className="text-xs text-[#716F65]">
+              <p className="text-xs text-[#4F6482]">
                 Click any topic below to automatically populate the coach explanation form:
               </p>
               <div className="flex flex-col gap-2 mt-1">
@@ -245,15 +245,15 @@ export default function AICoachWorkspace() {
                     key={i}
                     type="button"
                     onClick={() => handlePreloadWeakness(w)}
-                    className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-left hover:border-[#CEDDD2] hover:bg-white transition-all text-xs focus-accessible"
+                    className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-left hover:border-[#B7D5F3] hover:bg-white transition-all text-xs focus-accessible"
                   >
                     <div>
-                      <div className="font-semibold text-[#30362F]">
+                      <div className="font-semibold text-[#173B67]">
                         {w.topicName || w.category}
                       </div>
-                      <div className="text-[11px] text-[#716F65] mt-0.5">{w.evidence}</div>
+                      <div className="text-[11px] text-[#4F6482] mt-0.5">{w.evidence}</div>
                     </div>
-                    <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-white border border-[#E6E2D9] text-[#203D35]">
+                    <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-[#F4F8FE]/70 text-[#173B67]">
                       Ask Coach
                     </span>
                   </button>
@@ -266,11 +266,11 @@ export default function AICoachWorkspace() {
         {/* Right: Coach Feedback Display (5 cols) */}
         <aside className="lg:col-span-5 flex flex-col gap-6">
           {!coachResponse ? (
-            <div className="bg-white border border-[#E6E2D9] rounded-2xl p-8 shadow-card flex flex-col items-center justify-center text-center gap-3 text-[#716F65]">
-              <div className="w-12 h-12 rounded-2xl bg-[#FAF9F5] border border-[#E6E2D9] flex items-center justify-center text-[#203D35]">
-                <GraduationCap className="w-6 h-6 text-[#466657]" />
+            <div className="bg-[#F4F8FE]/70 rounded-2xl p-8  flex flex-col items-center justify-center text-center gap-3 text-[#4F6482]">
+              <div className="w-12 h-12 rounded-2xl bg-[#F4F8FE] border border-[#173B67]/12 flex items-center justify-center text-[#173B67]">
+                <GraduationCap className="w-6 h-6 text-[#4A75C5]" />
               </div>
-              <h4 className="font-heading font-semibold text-base text-[#30362F]">
+              <h4 className="font-heading font-semibold text-base text-[#173B67]">
                 AI Learning Coach Ready
               </h4>
               <p className="text-xs max-w-xs leading-relaxed">
@@ -278,17 +278,17 @@ export default function AICoachWorkspace() {
               </p>
             </div>
           ) : (
-            <div className="bg-white border border-[#CEDDD2] rounded-2xl p-6 sm:p-7 shadow-card flex flex-col gap-5">
-              <div className="border-b border-[#F2F0E9] pb-3 flex items-center justify-between">
+            <div className="bg-white border border-[#B7D5F3] rounded-2xl p-6 sm:p-7  flex flex-col gap-5">
+              <div className="border-b border-[#E6EFFA] pb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#E7F2E9] border border-[#CEDDD2] flex items-center justify-center text-[#203D35]">
-                    <Sparkles className="w-4 h-4 text-[#327653]" />
+                  <div className="w-8 h-8 rounded-lg bg-[#ECFDF5] border border-[#B7D5F3] flex items-center justify-center text-[#173B67]">
+                    <Sparkles className="w-4 h-4 text-[#15803D]" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#466657]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A75C5]">
                       Coach Feedback
                     </span>
-                    <h4 className="font-heading font-bold text-base text-[#30362F] mt-0.5">
+                    <h4 className="font-heading font-bold text-base text-[#173B67] mt-0.5">
                       {coachResponse.title}
                     </h4>
                   </div>
@@ -296,17 +296,17 @@ export default function AICoachWorkspace() {
               </div>
 
               {/* Explanation */}
-              <div className="text-xs text-[#30362F] leading-relaxed bg-[#FAF9F5] p-3.5 rounded-xl border border-[#E6E2D9]">
+              <div className="text-xs text-[#173B67] leading-relaxed bg-[#F4F8FE] p-3.5 rounded-xl border border-[#173B67]/12">
                 {coachResponse.explanation}
               </div>
 
               {/* Correct Answer if available */}
               {coachResponse.correctAnswer && (
-                <div className="flex items-center gap-2 p-3 bg-[#E7F2E9]/60 border border-[#CEDDD2] rounded-xl text-xs">
-                  <CheckCircle2 className="w-4 h-4 text-[#327653] shrink-0" />
+                <div className="flex items-center gap-2 p-3 bg-[#ECFDF5]/60 border border-[#B7D5F3] rounded-xl text-xs">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" />
                   <div>
-                    <span className="font-semibold text-[#203D35]">Target Answer: </span>
-                    <span className="font-medium text-[#30362F]">{coachResponse.correctAnswer}</span>
+                    <span className="font-semibold text-[#173B67]">Target Answer: </span>
+                    <span className="font-medium text-[#173B67]">{coachResponse.correctAnswer}</span>
                   </div>
                 </div>
               )}
@@ -314,10 +314,10 @@ export default function AICoachWorkspace() {
               {/* Grammar Rule */}
               {coachResponse.grammarRule && (
                 <div className="flex flex-col gap-1 text-xs">
-                  <span className="font-semibold text-[#716F65] uppercase text-[10px]">
+                  <span className="font-semibold text-[#4F6482] uppercase text-[10px]">
                     Underlying Rule
                   </span>
-                  <p className="text-[#30362F] font-medium leading-relaxed">
+                  <p className="text-[#173B67] font-medium leading-relaxed">
                     {coachResponse.grammarRule}
                   </p>
                 </div>
@@ -326,7 +326,7 @@ export default function AICoachWorkspace() {
               {/* Examples */}
               {Array.isArray(coachResponse.examples) && coachResponse.examples.length > 0 && (
                 <div className="flex flex-col gap-2">
-                  <span className="font-semibold text-[#716F65] uppercase text-[10px]">
+                  <span className="font-semibold text-[#4F6482] uppercase text-[10px]">
                     Illustrative Examples
                   </span>
                   <div className="flex flex-col gap-2">
@@ -335,13 +335,13 @@ export default function AICoachWorkspace() {
                         key={i}
                         className={`p-2.5 rounded-lg border text-xs ${
                           ex.isContrasting
-                            ? "bg-[#F8E8E5]/50 border-[#E6B6B0] text-[#716F65]"
-                            : "bg-[#FAF9F5] border-[#E6E2D9] text-[#30362F]"
+                            ? "bg-[#F8E8E5]/50 border-[#E6B6B0] text-[#4F6482]"
+                            : "bg-[#F4F8FE] border-[#DCE7F5] text-[#173B67]"
                         }`}
                       >
                         <div className="font-medium">{ex.phrase}</div>
                         {ex.usage && (
-                          <div className="text-[11px] text-[#929087] mt-0.5">{ex.usage}</div>
+                          <div className="text-[11px] text-[#7B8EA8] mt-0.5">{ex.usage}</div>
                         )}
                       </div>
                     ))}
@@ -362,11 +362,11 @@ export default function AICoachWorkspace() {
 
               {/* Recommended Next Action */}
               {coachResponse.recommendedAction && (
-                <div className="pt-2 border-t border-[#F2F0E9] flex items-center justify-between text-xs">
-                  <span className="text-[#716F65]">{coachResponse.recommendedAction}</span>
+                <div className="pt-2 border-t border-[#E6EFFA] flex items-center justify-between text-xs">
+                  <span className="text-[#4F6482]">{coachResponse.recommendedAction}</span>
                   <Link
                     href="/practice"
-                    className="font-semibold text-[#203D35] hover:text-[#294C42] flex items-center gap-1 shrink-0"
+                    className="font-semibold text-[#173B67] hover:text-[#102B4D] flex items-center gap-1 shrink-0"
                   >
                     <span>Practice Now</span>
                     <ArrowRight className="w-3.5 h-3.5" />

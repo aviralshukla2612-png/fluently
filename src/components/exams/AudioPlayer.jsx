@@ -41,14 +41,14 @@ export default function AudioPlayer({
   };
 
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-4 sm:p-5 shadow-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-4 sm:p-5  flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-[#E3EDE6] text-[#203D35] flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-full bg-[#EAF2FC] text-[#173B67] flex items-center justify-center shrink-0">
           <Volume2 className="w-5 h-5" aria-hidden="true" />
         </div>
         <div>
-          <h4 className="font-heading font-semibold text-sm text-[#30362F]">{title}</h4>
-          <span className="text-xs text-[#716F65]">
+          <h4 className="font-heading font-semibold text-sm text-[#173B67]">{title}</h4>
+          <span className="text-xs text-[#4F6482]">
             Simulated British English Academic Audio • Plays remaining: {Math.max(0, maxPlays - playCount)}
           </span>
         </div>
@@ -63,8 +63,8 @@ export default function AudioPlayer({
             isPlaying
               ? "bg-[#A5413B] text-white hover:bg-[#8A3631]"
               : playCount >= maxPlays
-              ? "bg-[#FAF9F5] text-[#929087] border border-[#E6E2D9] cursor-not-allowed"
-              : "bg-[#203D35] text-white hover:bg-[#294C42]"
+              ? "bg-[#F4F8FE] text-[#7B8EA8] border border-[#173B67]/12 cursor-not-allowed"
+              : "bg-[#173B67] text-white hover:bg-[#102B4D]"
           }`}
         >
           {isPlaying ? (
@@ -84,7 +84,7 @@ export default function AudioPlayer({
           <button
             type="button"
             onClick={handleStop}
-            className="p-2.5 rounded-full bg-[#FAF9F5] border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F]"
+            className="p-2.5 rounded-full bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:text-[#173B67]"
             aria-label="Stop playback"
           >
             <RotateCcw className="w-4 h-4" />

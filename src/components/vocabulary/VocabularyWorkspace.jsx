@@ -16,12 +16,12 @@ export default function VocabularyWorkspace() {
   return (
     <div className="flex flex-col gap-5 max-w-[1020px] mx-auto">
       {/* Top Module Subnav Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6E2D9] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DCE7F5] pb-3">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
             Active Lexical Study
           </span>
-          <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#30362F] mt-0.5">
+          <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#173B67] mt-0.5">
             Vocabulary & Collocations
           </h2>
         </div>
@@ -33,8 +33,8 @@ export default function VocabularyWorkspace() {
             onClick={() => setActiveTab("explorer")}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-accessible ${
               activeTab === "explorer"
-                ? "bg-[#203D35] text-white shadow-xs"
-                : "bg-white border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5]"
+                ? "bg-[#173B67] text-white shadow-xs"
+                : "bg-[#F4F8FE]/70 text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
             }`}
           >
             <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -46,8 +46,8 @@ export default function VocabularyWorkspace() {
             onClick={() => setActiveTab("flashcards")}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-accessible ${
               activeTab === "flashcards"
-                ? "bg-[#203D35] text-white shadow-xs"
-                : "bg-white border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5]"
+                ? "bg-[#173B67] text-white shadow-xs"
+                : "bg-[#F4F8FE]/70 text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
             }`}
           >
             <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -59,8 +59,8 @@ export default function VocabularyWorkspace() {
             onClick={() => setActiveTab("quiz")}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-accessible ${
               activeTab === "quiz"
-                ? "bg-[#203D35] text-white shadow-xs"
-                : "bg-white border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5]"
+                ? "bg-[#173B67] text-white shadow-xs"
+                : "bg-[#F4F8FE]/70 text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
             }`}
           >
             <HelpCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -72,8 +72,8 @@ export default function VocabularyWorkspace() {
             onClick={() => setActiveTab("due")}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-accessible ${
               activeTab === "due"
-                ? "bg-[#203D35] text-white shadow-xs"
-                : "bg-white border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5]"
+                ? "bg-[#173B67] text-white shadow-xs"
+                : "bg-[#F4F8FE]/70 text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
             }`}
           >
             <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -88,12 +88,12 @@ export default function VocabularyWorkspace() {
       {activeTab === "quiz" && <VocabularyQuiz words={VOCABULARY_DATASET} />}
       {activeTab === "due" && (
         <div className="flex flex-col gap-6">
-          <div className="p-4 sm:p-5 bg-white border border-[#E6E2D9] rounded-2xl shadow-card flex items-center justify-between">
+          <div className="p-4 sm:p-5 bg-[#F4F8FE]/70 rounded-2xl  flex items-center justify-between">
             <div>
-              <h3 className="font-heading font-semibold text-base text-[#30362F]">
+              <h3 className="font-heading font-semibold text-base text-[#173B67]">
                 Spaced Repetition Queue
               </h3>
-              <p className="text-xs text-[#716F65] mt-0.5">
+              <p className="text-xs text-[#4F6482] mt-0.5">
                 {dueWords.length === 0
                   ? "All words have been reviewed for today! Great job."
                   : `${dueWords.length} words are ready for scheduled recall practice.`}
@@ -103,7 +103,7 @@ export default function VocabularyWorkspace() {
               <button
                 type="button"
                 onClick={() => setActiveTab("flashcards")}
-                className="px-4 py-2 rounded-full bg-[#203D35] text-white text-xs font-semibold hover:bg-[#294C42] shadow-sm transition-colors focus-accessible"
+                className="px-4 py-2 rounded-full bg-[#173B67] text-white text-xs font-semibold hover:bg-[#102B4D] shadow-sm transition-colors focus-accessible"
               >
                 Review Deck Now
               </button>
@@ -115,16 +115,16 @@ export default function VocabularyWorkspace() {
       )}
 
       {/* Bottom Educational Banner */}
-      <div className="p-6 bg-[#FAF9F5] border border-[#E6E2D9] rounded-2xl flex items-center justify-between gap-4">
+      <div className="p-6 bg-[#F4F8FE] border border-[#173B67]/12 rounded-2xl flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#E3EDE6] text-[#203D35] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#EAF2FC] text-[#173B67] flex items-center justify-center shrink-0">
             <Sparkles className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs sm:text-sm font-semibold text-[#30362F]">
+            <p className="text-xs sm:text-sm font-semibold text-[#173B67]">
               Spaced Repetition Practice Intervals
             </p>
-            <p className="text-xs text-[#716F65]">
+            <p className="text-xs text-[#4F6482]">
               Rating words as Good (3 days) or Easy (7 days) schedules future review intervals deterministically, building durable long-term memory.
             </p>
           </div>

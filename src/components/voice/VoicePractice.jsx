@@ -84,12 +84,12 @@ export default function VoicePractice() {
   return (
     <div className="flex flex-col gap-4 sm:gap-5 max-w-[1020px] mx-auto pb-16">
       {/* Session Header & Sentence Selector Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#E6E2D9] pb-2.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#DCE7F5] pb-2.5">
         <div className="flex items-center gap-2.5">
-          <h2 className="font-heading font-bold text-lg sm:text-xl text-[#30362F]">
+          <h2 className="font-heading font-bold text-lg sm:text-xl text-[#173B67]">
             Sentence {activeSentenceIndex + 1} of {REFERENCE_SENTENCES.length}
           </h2>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#466657] bg-[#E3EDE6] px-2 py-0.5 rounded-full border border-[#CEDDD2]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A75C5] bg-[#EAF2FC] px-2 py-0.5 rounded-full border border-[#B7D5F3]">
             Unit 1
           </span>
         </div>
@@ -103,8 +103,8 @@ export default function VoicePractice() {
               onClick={() => handleSelectSentence(idx)}
               className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors focus-accessible ${
                 activeSentenceIndex === idx
-                  ? "bg-[#203D35] text-white shadow-xs"
-                  : "bg-white border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5]"
+                  ? "bg-[#173B67] text-white shadow-xs"
+                  : "bg-[#F4F8FE]/70 text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
               }`}
             >
               Drill {idx + 1}
@@ -113,7 +113,7 @@ export default function VoicePractice() {
           <button
             type="button"
             onClick={handleNextSentence}
-            className="p-1 rounded-full bg-[#FAF9F5] border border-[#E6E2D9] text-[#716F65] hover:text-[#203D35] hover:bg-white transition-colors focus-accessible ml-0.5"
+            className="p-1 rounded-full bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:text-[#173B67] hover:bg-white transition-colors focus-accessible ml-0.5"
             title="Next sentence"
             aria-label="Next sentence"
           >
@@ -203,42 +203,42 @@ export default function VoicePractice() {
           />
 
           {/* Technique Guidelines Card */}
-          <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col gap-3">
+          <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#466657]" aria-hidden="true" />
-              <h3 className="font-heading font-semibold text-base text-[#30362F]">
+              <Sparkles className="w-4 h-4 text-[#4A75C5]" aria-hidden="true" />
+              <h3 className="font-heading font-semibold text-base text-[#173B67]">
                 The Shadowing Method
               </h3>
             </div>
-            <p className="text-xs text-[#716F65] leading-relaxed">
+            <p className="text-xs text-[#4F6482] leading-relaxed">
               Listen once at normal speed. Then replay and speak the words
               simultaneously, matching the rhythm and intonation curve of the
               speaker rather than isolating individual sounds.
             </p>
 
-            <ul className="flex flex-col gap-2 pt-2 border-t border-[#F2F0E9] text-xs text-[#716F65]">
+            <ul className="flex flex-col gap-2 pt-2 border-t border-[#E6EFFA] text-xs text-[#4F6482]">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#327653] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Deterministic word alignment uses standard Levenshtein distance.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#327653] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>AI Coach analyzes lexical alignment to provide context-aware tips.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#327653] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Microphone audio remains local in browser memory.</span>
               </li>
             </ul>
           </div>
 
           {/* Reset / Clean State Button */}
-          <div className="flex items-center justify-between p-4 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#716F65]">
+          <div className="flex items-center justify-between p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#4F6482]">
             <span>Need a fresh attempt?</span>
             <button
               type="button"
               onClick={handleResetSession}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6E2D9] text-xs font-medium text-[#30362F] hover:bg-[#FAF9F5] transition-colors focus-accessible shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F8FE]/70 text-xs font-medium text-[#173B67] hover:bg-[#F4F8FE] transition-colors focus-accessible shadow-xs"
             >
               <RotateCcw className="w-3 h-3" aria-hidden="true" />
               <span>Reset Exercise</span>

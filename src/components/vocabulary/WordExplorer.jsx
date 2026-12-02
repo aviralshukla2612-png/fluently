@@ -141,17 +141,17 @@ export default function WordExplorer({ words = [] }) {
   return (
     <div className="flex flex-col gap-4">
       {/* Search & Filter Toolbar */}
-      <div className="flex flex-col gap-2.5 p-3.5 bg-white border border-[#E6E2D9] rounded-2xl shadow-card">
+      <div className="flex flex-col gap-2.5 p-3.5 bg-[#F4F8FE]/70 rounded-2xl ">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#929087] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <Search className="w-4 h-4 text-[#7B8EA8] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search across 3,700+ words, definitions, collocations..."
-              className="w-full pl-10 pr-4 py-2 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs sm:text-sm text-[#30362F] placeholder:text-[#929087] focus-accessible"
+              className="w-full pl-10 pr-4 py-2 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs sm:text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus-accessible"
             />
           </div>
 
@@ -162,8 +162,8 @@ export default function WordExplorer({ words = [] }) {
               onClick={handleSavedOnlyChange}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors focus-accessible ${
                 filterSavedOnly
-                  ? "bg-[#203D35] text-white"
-                  : "bg-[#FAF9F5] border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F]"
+                  ? "bg-[#173B67] text-white"
+                  : "bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:text-[#173B67]"
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
@@ -173,7 +173,7 @@ export default function WordExplorer({ words = [] }) {
             <select
               value={selectedDifficulty}
               onChange={(e) => handleDifficultyChange(e.target.value)}
-              className="px-3 py-2 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] font-medium focus-accessible capitalize"
+              className="px-3 py-2 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] font-medium focus-accessible capitalize"
               aria-label="Filter by difficulty"
             >
               <option value="all">All Levels</option>
@@ -186,7 +186,7 @@ export default function WordExplorer({ words = [] }) {
 
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-          <Filter className="w-3.5 h-3.5 text-[#716F65] shrink-0 mr-1" aria-hidden="true" />
+          <Filter className="w-3.5 h-3.5 text-[#4F6482] shrink-0 mr-1" aria-hidden="true" />
           {categories.map((cat) => (
             <button
               key={cat}
@@ -194,8 +194,8 @@ export default function WordExplorer({ words = [] }) {
               onClick={() => handleCategoryChange(cat)}
               className={`px-3 py-1 rounded-full text-xs font-medium shrink-0 transition-colors focus-accessible ${
                 selectedCategory === cat
-                  ? "bg-[#203D35] text-white shadow-xs"
-                  : "bg-[#FAF9F5] border border-[#E6E2D9] text-[#716F65] hover:bg-white"
+                  ? "bg-[#173B67] text-white shadow-xs"
+                  : "bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:bg-white"
               }`}
             >
               {cat}
@@ -205,15 +205,15 @@ export default function WordExplorer({ words = [] }) {
       </div>
 
       {/* Words Grid Status & Top Quick Pagination */}
-      <div id="words-list-header" className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-1 text-xs text-[#716F65] pt-1">
+      <div id="words-list-header" className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-1 text-xs text-[#4F6482] pt-1">
         <div className="flex flex-wrap items-center gap-2">
           <span>
-            Showing <strong className="text-[#30362F] font-semibold">{filteredWords.length > 0 ? startIndex + 1 : 0}–{Math.min(startIndex + pageSize, filteredWords.length)}</strong> of <strong className="text-[#30362F] font-semibold">{filteredWords.length.toLocaleString()}</strong> words
+            Showing <strong className="text-[#173B67] font-semibold">{filteredWords.length > 0 ? startIndex + 1 : 0}–{Math.min(startIndex + pageSize, filteredWords.length)}</strong> of <strong className="text-[#173B67] font-semibold">{filteredWords.length.toLocaleString()}</strong> words
           </span>
 
           {/* Page Size Selector */}
           <div className="flex items-center gap-1 ml-1 text-[11px]">
-            <span className="text-[#929087]">Show:</span>
+            <span className="text-[#7B8EA8]">Show:</span>
             {PAGE_SIZE_OPTIONS.map((size) => (
               <button
                 key={size}
@@ -221,8 +221,8 @@ export default function WordExplorer({ words = [] }) {
                 onClick={() => handlePageSizeChange(size)}
                 className={`px-1.5 py-0.5 rounded font-medium transition-colors ${
                   pageSize === size
-                    ? "bg-[#203D35] text-white"
-                    : "text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5]"
+                    ? "bg-[#173B67] text-white"
+                    : "text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE]"
                 }`}
               >
                 {size}
@@ -238,14 +238,14 @@ export default function WordExplorer({ words = [] }) {
               type="button"
               disabled={validCurrentPage <= 1}
               onClick={() => handlePageChange(validCurrentPage - 1)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-[#E6E2D9] text-[#30362F] hover:bg-[#FAF9F5] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F4F8FE]/70 text-[#173B67] hover:bg-[#F4F8FE] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
               aria-label="Previous page"
             >
               <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Prev</span>
             </button>
 
-            <span className="text-xs font-medium text-[#30362F]">
+            <span className="text-xs font-medium text-[#173B67]">
               {validCurrentPage} / {totalPages}
             </span>
 
@@ -253,7 +253,7 @@ export default function WordExplorer({ words = [] }) {
               type="button"
               disabled={validCurrentPage >= totalPages}
               onClick={() => handlePageChange(validCurrentPage + 1)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-[#E6E2D9] text-[#30362F] hover:bg-[#FAF9F5] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#F4F8FE]/70 text-[#173B67] hover:bg-[#F4F8FE] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
               aria-label="Next page"
             >
               <span>Next</span>
@@ -265,7 +265,7 @@ export default function WordExplorer({ words = [] }) {
 
       {/* Words Grid */}
       {paginatedWords.length === 0 ? (
-        <div className="p-10 text-center bg-white border border-[#E6E2D9] rounded-2xl text-[#716F65] text-sm">
+        <div className="p-10 text-center bg-[#F4F8FE]/70 rounded-2xl text-[#4F6482] text-sm">
           No vocabulary words match your current filters.
         </div>
       ) : (
@@ -277,29 +277,29 @@ export default function WordExplorer({ words = [] }) {
             return (
               <div
                 key={item.id}
-                className="bg-white border border-[#E6E2D9] rounded-2xl p-5 sm:p-6 shadow-card hover:border-[#CEDDD2] transition-colors flex flex-col justify-between gap-4"
+                className="bg-[#F4F8FE]/70 rounded-2xl p-5 sm:p-6  hover:border-[#B7D5F3] transition-colors flex flex-col justify-between gap-4"
               >
                 <div>
                   {/* Card Header */}
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-baseline gap-2.5">
-                        <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#30362F]">
+                        <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#173B67]">
                           {item.word}
                         </h3>
-                        <span className="text-xs font-medium text-[#716F65] italic">
+                        <span className="text-xs font-medium text-[#4F6482] italic">
                           {item.partOfSpeech}
                         </span>
                       </div>
                       {item.phoneticSpelling && (
-                        <span className="text-xs font-mono text-[#466657] mt-0.5 inline-block">
+                        <span className="text-xs font-mono text-[#4A75C5] mt-0.5 inline-block">
                           {item.phoneticSpelling}
                         </span>
                       )}
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-semibold text-[#466657] bg-[#E3EDE6] px-2 py-0.5 rounded capitalize">
+                      <span className="text-[11px] font-semibold text-[#4A75C5] bg-[#EAF2FC] px-2 py-0.5 rounded capitalize">
                         {item.difficulty}
                       </span>
                       <button
@@ -307,8 +307,8 @@ export default function WordExplorer({ words = [] }) {
                         onClick={() => handleToggleSave(item.id)}
                         className={`p-1.5 rounded-lg transition-colors focus-accessible ${
                           isSaved
-                            ? "bg-[#E3EDE6] text-[#203D35]"
-                            : "text-[#929087] hover:text-[#203D35] hover:bg-[#FAF9F5]"
+                            ? "bg-[#EAF2FC] text-[#173B67]"
+                            : "text-[#7B8EA8] hover:text-[#173B67] hover:bg-[#F4F8FE]"
                         }`}
                         aria-label={isSaved ? `Remove bookmark for ${item.word}` : `Bookmark ${item.word}`}
                       >
@@ -318,31 +318,31 @@ export default function WordExplorer({ words = [] }) {
                   </div>
 
                   {/* Definition */}
-                  <p className="text-sm text-[#30362F] mt-3 font-medium">
+                  <p className="text-sm text-[#173B67] mt-3 font-medium">
                     {item.meaning}
                   </p>
 
                   {/* Context sentence */}
-                  <div className="mt-3 p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#716F65] leading-relaxed">
-                    <span className="font-semibold text-[#30362F]">Example: </span>
+                  <div className="mt-3 p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#4F6482] leading-relaxed">
+                    <span className="font-semibold text-[#173B67]">Example: </span>
                     “{item.exampleSentence}”
                   </div>
 
                   {/* Synonyms & Collocations */}
                   {item.synonyms && item.synonyms.length > 0 && (
-                    <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#716F65]">
-                      <span className="font-medium text-[#30362F]">Synonyms:</span>
+                    <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#4F6482]">
+                      <span className="font-medium text-[#173B67]">Synonyms:</span>
                       <span className="italic">{item.synonyms.join(", ")}</span>
                     </div>
                   )}
                 </div>
 
                 {/* Footer Controls */}
-                <div className="flex items-center justify-between pt-3 border-t border-[#F2F0E9] text-xs">
+                <div className="flex items-center justify-between pt-3 border-t border-[#E6EFFA] text-xs">
                   <button
                     type="button"
                     onClick={() => handlePlayPronunciation(item.word)}
-                    className="inline-flex items-center gap-1.5 text-[#203D35] font-medium hover:underline focus-accessible"
+                    className="inline-flex items-center gap-1.5 text-[#173B67] font-medium hover:underline focus-accessible"
                   >
                     <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Pronounce</span>
@@ -350,14 +350,14 @@ export default function WordExplorer({ words = [] }) {
 
                   <div className="flex items-center gap-2">
                     {review?.status ? (
-                      <span className="text-[11px] font-medium text-[#466657] bg-[#E3EDE6] px-2 py-0.5 rounded capitalize">
+                      <span className="text-[11px] font-medium text-[#4A75C5] bg-[#EAF2FC] px-2 py-0.5 rounded capitalize">
                         {review.status} ({review.intervalDays}d)
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleQuickMarkLearned(item.id)}
-                        className="text-[11px] text-[#716F65] hover:text-[#203D35] hover:underline"
+                        className="text-[11px] text-[#4F6482] hover:text-[#173B67] hover:underline"
                       >
                         Mark as learned
                       </button>
@@ -372,14 +372,14 @@ export default function WordExplorer({ words = [] }) {
 
       {/* Comprehensive Bottom Pagination Bar */}
       {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E6E2D9] bg-white p-4 rounded-2xl shadow-xs">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#DCE7F5] bg-white p-4 rounded-2xl shadow-xs">
           {/* Left: Previous & First buttons */}
           <div className="flex items-center gap-1">
             <button
               type="button"
               disabled={validCurrentPage <= 1}
               onClick={() => handlePageChange(1)}
-              className="p-2 rounded-xl text-xs font-medium bg-[#FAF9F5] border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible"
+              className="p-2 rounded-xl text-xs font-medium bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:text-[#173B67] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible"
               title="First Page"
               aria-label="First Page"
             >
@@ -389,7 +389,7 @@ export default function WordExplorer({ words = [] }) {
               type="button"
               disabled={validCurrentPage <= 1}
               onClick={() => handlePageChange(validCurrentPage - 1)}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-[#FAF9F5] border border-[#E6E2D9] text-[#30362F] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-[#F4F8FE] border border-[#173B67]/12 text-[#173B67] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
             >
               <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Previous</span>
@@ -401,7 +401,7 @@ export default function WordExplorer({ words = [] }) {
             {getVisiblePages(validCurrentPage, totalPages).map((p, idx) => {
               if (p === "...") {
                 return (
-                  <span key={`ellipsis-${idx}`} className="px-1.5 text-xs text-[#929087]">
+                  <span key={`ellipsis-${idx}`} className="px-1.5 text-xs text-[#7B8EA8]">
                     ...
                   </span>
                 );
@@ -415,8 +415,8 @@ export default function WordExplorer({ words = [] }) {
                   onClick={() => handlePageChange(p)}
                   className={`w-8 h-8 rounded-xl text-xs font-semibold flex items-center justify-center transition-colors focus-accessible ${
                     isCurrent
-                      ? "bg-[#203D35] text-white shadow-xs"
-                      : "bg-[#FAF9F5] border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-white"
+                      ? "bg-[#173B67] text-white shadow-xs"
+                      : "bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:text-[#173B67] hover:bg-white"
                   }`}
                   aria-current={isCurrent ? "page" : undefined}
                 >
@@ -432,7 +432,7 @@ export default function WordExplorer({ words = [] }) {
               type="button"
               disabled={validCurrentPage >= totalPages}
               onClick={() => handlePageChange(validCurrentPage + 1)}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-[#FAF9F5] border border-[#E6E2D9] text-[#30362F] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium bg-[#F4F8FE] border border-[#173B67]/12 text-[#173B67] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
             >
               <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -441,7 +441,7 @@ export default function WordExplorer({ words = [] }) {
               type="button"
               disabled={validCurrentPage >= totalPages}
               onClick={() => handlePageChange(totalPages)}
-              className="p-2 rounded-xl text-xs font-medium bg-[#FAF9F5] border border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible"
+              className="p-2 rounded-xl text-xs font-medium bg-[#F4F8FE] border border-[#173B67]/12 text-[#4F6482] hover:text-[#173B67] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed focus-accessible"
               title="Last Page"
               aria-label="Last Page"
             >
@@ -457,12 +457,12 @@ export default function WordExplorer({ words = [] }) {
                 value={jumpPageInput}
                 onChange={(e) => setJumpPageInput(e.target.value)}
                 placeholder="Page"
-                className="w-14 px-2 py-1.5 text-xs text-center bg-[#FAF9F5] border border-[#E6E2D9] rounded-lg focus-accessible"
+                className="w-14 px-2 py-1.5 text-xs text-center bg-[#F4F8FE] border border-[#173B67]/12 rounded-lg focus-accessible"
                 aria-label="Jump to page"
               />
               <button
                 type="submit"
-                className="px-2.5 py-1.5 text-xs font-semibold bg-[#203D35] text-white rounded-lg hover:bg-[#294C42] focus-accessible transition-colors"
+                className="px-2.5 py-1.5 text-xs font-semibold bg-[#173B67] text-white rounded-lg hover:bg-[#102B4D] focus-accessible transition-colors"
               >
                 Go
               </button>

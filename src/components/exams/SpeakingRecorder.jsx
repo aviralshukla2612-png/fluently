@@ -90,25 +90,25 @@ export default function SpeakingRecorder({
   const wordCount = countWords(transcript);
 
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col gap-4">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-4">
       {/* Recording Header & Status */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2F0E9] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6EFFA] pb-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
             Speaking Response Capture
           </span>
-          <h4 className="font-heading font-bold text-lg text-[#30362F] mt-0.5">
+          <h4 className="font-heading font-bold text-lg text-[#173B67] mt-0.5">
             Voice Recording & Live Transcription
           </h4>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono font-semibold px-3 py-1 bg-[#FAF9F5] border border-[#E6E2D9] rounded-full text-[#30362F]">
+          <span className="text-xs font-mono font-semibold px-3 py-1 bg-[#F4F8FE] border border-[#173B67]/12 rounded-full text-[#173B67]">
             {Math.floor(duration / 60)}:
             {String(duration % 60).padStart(2, "0")} / {targetDurationSeconds}s
           </span>
 
-          <span className="text-xs font-medium text-[#716F65]">
+          <span className="text-xs font-medium text-[#4F6482]">
             {wordCount} words
           </span>
         </div>
@@ -120,9 +120,9 @@ export default function SpeakingRecorder({
           <button
             type="button"
             onClick={startRecording}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#203D35] text-white font-bold text-sm hover:bg-[#294C42] shadow-sm transition-transform active:scale-95 focus-accessible"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#173B67] text-white font-bold text-sm hover:bg-[#102B4D] shadow-sm transition-transform active:scale-95 focus-accessible"
           >
-            <Mic className="w-5 h-5 text-[#E3EDE6]" aria-hidden="true" />
+            <Mic className="w-5 h-5 text-[#EAF2FC]" aria-hidden="true" />
             <span>Start Speaking</span>
           </button>
         ) : (
@@ -139,7 +139,7 @@ export default function SpeakingRecorder({
 
       {/* Transcript Textarea / Review */}
       <div>
-        <div className="flex items-center justify-between mb-1.5 text-xs text-[#716F65]">
+        <div className="flex items-center justify-between mb-1.5 text-xs text-[#4F6482]">
           <span className="font-medium">Candidate Transcript</span>
           <span>You may edit or refine text before submitting</span>
         </div>
@@ -148,7 +148,7 @@ export default function SpeakingRecorder({
           value={transcript}
           onChange={handleManualEdit}
           placeholder="Your spoken response will appear here in real-time. If your browser does not support microphone capture, you can also type your spoken notes directly."
-          className="w-full p-4 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-sm text-[#30362F] placeholder:text-[#929087] focus-accessible resize-y leading-relaxed"
+          className="w-full p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus-accessible resize-y leading-relaxed"
         />
       </div>
 

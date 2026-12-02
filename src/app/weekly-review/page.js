@@ -16,7 +16,7 @@ export default function WeeklyReviewPage() {
     >
       <div className="flex flex-col gap-6">
         {!isLoaded ? (
-          <div className="bg-white border border-[#E6E2D9] rounded-2xl p-12 text-center text-[#716F65] animate-pulse">
+          <div className="bg-[#F4F8FE]/70 rounded-2xl p-12 text-center text-[#4F6482] animate-pulse">
             Loading your weekly learning review...
           </div>
         ) : (

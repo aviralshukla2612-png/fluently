@@ -81,7 +81,7 @@ export default function ProgressDashboard() {
 
   if (!isLoaded) {
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-12 text-center text-[#716F65] animate-pulse">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-12 text-center text-[#4F6482] animate-pulse">
         Loading your personalized learning intelligence...
       </div>
     );
@@ -154,41 +154,41 @@ export default function ProgressDashboard() {
       {/* 4 Top Overview Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1: Total Completed Activities */}
-        <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#716F65] mb-3">
+        <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#4F6482] mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider">
               Activities Completed
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] border border-[#E6E2D9] flex items-center justify-center text-[#203D35]">
+            <div className="w-8 h-8 rounded-lg bg-[#F4F8FE] border border-[#173B67]/12 flex items-center justify-center text-[#173B67]">
               <Award className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
           <div>
-            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#203D35]">
+            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#173B67]">
               {analytics.summary.totalCompletedActivities}
             </div>
-            <p className="text-xs text-[#929087] mt-1">Verified practice drills</p>
+            <p className="text-xs text-[#7B8EA8] mt-1">Verified practice drills</p>
           </div>
         </div>
 
         {/* Metric 2: Day Streak */}
-        <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#716F65] mb-3">
+        <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#4F6482] mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider">
               Day Streak
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] border border-[#E6E2D9] flex items-center justify-center text-[#203D35]">
+            <div className="w-8 h-8 rounded-lg bg-[#F4F8FE] border border-[#173B67]/12 flex items-center justify-center text-[#173B67]">
               <Flame className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
           <div>
-            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#203D35] flex items-baseline gap-1.5">
+            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#173B67] flex items-baseline gap-1.5">
               <span>{streak.currentStreak}</span>
-              <span className="text-base font-medium text-[#716F65]">
+              <span className="text-base font-medium text-[#4F6482]">
                 {streak.currentStreak === 1 ? "Day" : "Days"}
               </span>
             </div>
-            <p className="text-xs text-[#929087] mt-1">
+            <p className="text-xs text-[#7B8EA8] mt-1">
               {streak.hasPracticedToday
                 ? "Practiced today!"
                 : "Complete a drill to keep streak"}
@@ -197,21 +197,21 @@ export default function ProgressDashboard() {
         </div>
 
         {/* Metric 3: Active Time Spent */}
-        <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#716F65] mb-3">
+        <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#4F6482] mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider">
               Active Time Spent
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] border border-[#E6E2D9] flex items-center justify-center text-[#203D35]">
+            <div className="w-8 h-8 rounded-lg bg-[#F4F8FE] border border-[#173B67]/12 flex items-center justify-center text-[#173B67]">
               <Clock className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
           <div>
-            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#203D35] flex items-baseline gap-1.5">
+            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#173B67] flex items-baseline gap-1.5">
               <span>{analytics.summary.totalDurationMinutes}</span>
-              <span className="text-base font-medium text-[#716F65]">Min</span>
+              <span className="text-base font-medium text-[#4F6482]">Min</span>
             </div>
-            <p className="text-xs text-[#929087] mt-1">
+            <p className="text-xs text-[#7B8EA8] mt-1">
               {analytics.summary.totalDurationSeconds > 0
                 ? `${Math.round(analytics.summary.totalDurationSeconds)} seconds logged`
                 : "Active drill duration"}
@@ -220,22 +220,22 @@ export default function ProgressDashboard() {
         </div>
 
         {/* Metric 4: Overall Average Score */}
-        <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#716F65] mb-3">
+        <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#4F6482] mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider">
               Average Score
             </span>
-            <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] border border-[#E6E2D9] flex items-center justify-center text-[#203D35]">
+            <div className="w-8 h-8 rounded-lg bg-[#F4F8FE] border border-[#173B67]/12 flex items-center justify-center text-[#173B67]">
               <Target className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
           <div>
-            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#203D35]">
+            <div className="font-heading font-bold text-3xl sm:text-4xl text-[#173B67]">
               {analytics.summary.overallAverageScore !== null
                 ? `${analytics.summary.overallAverageScore}%`
                 : "—"}
             </div>
-            <p className="text-xs text-[#929087] mt-1">
+            <p className="text-xs text-[#7B8EA8] mt-1">
               {analytics.summary.recent7dAverageScore !== null
                 ? `7d avg: ${analytics.summary.recent7dAverageScore}%`
                 : "Across all scored exercises"}
@@ -247,19 +247,19 @@ export default function ProgressDashboard() {
       {/* Phase 8 Engagement Hub: Active Goals, Milestones & Weekly Review */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Card 1: Active Learning Goals */}
-        <div className="bg-white border border-[#E6E2D9] rounded-2xl p-5 shadow-card flex flex-col justify-between gap-4">
+        <div className="bg-[#F4F8FE]/70 rounded-2xl p-5  flex flex-col justify-between gap-4">
           <div>
-            <div className="flex items-center justify-between text-[#716F65] mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <div className="flex items-center justify-between text-[#4F6482] mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Active Goals
               </span>
-              <Target className="w-4 h-4 text-[#203D35]" />
+              <Target className="w-4 h-4 text-[#173B67]" />
             </div>
 
             {activeGoals.length === 0 ? (
               <div className="py-2">
-                <p className="text-xs text-[#716F65]">No active goals set yet.</p>
-                <p className="text-[11px] text-[#929087] mt-1">
+                <p className="text-xs text-[#4F6482]">No active goals set yet.</p>
+                <p className="text-[11px] text-[#7B8EA8] mt-1">
                   Commit to a daily practice duration or weekly drills to build strong habits.
                 </p>
               </div>
@@ -269,14 +269,14 @@ export default function ProgressDashboard() {
                   const p = g.progress || {};
                   return (
                     <div key={g.id} className="flex flex-col gap-1">
-                      <div className="flex items-center justify-between text-xs font-medium text-[#30362F]">
+                      <div className="flex items-center justify-between text-xs font-medium text-[#173B67]">
                         <span className="truncate pr-1">{g.title}</span>
-                        <span className="text-[11px] text-[#203D35] shrink-0 font-semibold">{p.percentage || 0}%</span>
+                        <span className="text-[11px] text-[#173B67] shrink-0 font-semibold">{p.percentage || 0}%</span>
                       </div>
-                      <div className="w-full h-1.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-full overflow-hidden">
                         <div
                           style={{ width: `${p.percentage || 0}%` }}
-                          className="h-full bg-[#203D35] rounded-full"
+                          className="h-full bg-[#173B67] rounded-full"
                         />
                       </div>
                     </div>
@@ -288,7 +288,7 @@ export default function ProgressDashboard() {
 
           <Link
             href="/goals"
-            className="inline-flex items-center justify-between text-xs font-semibold text-[#203D35] hover:text-[#294C42] border-t border-[#F2F0E9] pt-3 group"
+            className="inline-flex items-center justify-between text-xs font-semibold text-[#173B67] hover:text-[#102B4D] border-t border-[#E6EFFA] pt-3 group"
           >
             <span>{activeGoals.length > 0 ? "Manage All Goals" : "Set Your First Goal"}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -296,49 +296,49 @@ export default function ProgressDashboard() {
         </div>
 
         {/* Card 2: Milestones & Next Achievement */}
-        <div className="bg-white border border-[#E6E2D9] rounded-2xl p-5 shadow-card flex flex-col justify-between gap-4">
+        <div className="bg-[#F4F8FE]/70 rounded-2xl p-5  flex flex-col justify-between gap-4">
           <div>
-            <div className="flex items-center justify-between text-[#716F65] mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <div className="flex items-center justify-between text-[#4F6482] mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Milestones & Points
               </span>
               <Trophy className="w-4 h-4 text-[#FDD835]" />
             </div>
 
             <div className="flex items-baseline gap-2">
-              <span className="font-heading font-bold text-2xl text-[#203D35]">{totalPoints}</span>
-              <span className="text-xs text-[#716F65]">pts earned</span>
-              <span className="text-xs text-[#929087] ml-auto">
+              <span className="font-heading font-bold text-2xl text-[#173B67]">{totalPoints}</span>
+              <span className="text-xs text-[#4F6482]">pts earned</span>
+              <span className="text-xs text-[#7B8EA8] ml-auto">
                 {unlockedCount} / {totalCount} unlocked
               </span>
             </div>
 
             {nextMilestone ? (
-              <div className="mt-2.5 p-2.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex flex-col gap-1">
+              <div className="mt-2.5 p-2.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex flex-col gap-1">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-[#30362F] truncate">
+                  <span className="font-semibold text-[#173B67] truncate">
                     Next: {nextMilestone.name}
                   </span>
-                  <span className="font-semibold text-[#203D35] shrink-0">
+                  <span className="font-semibold text-[#173B67] shrink-0">
                     {nextMilestone.progress || 0}%
                   </span>
                 </div>
-                <div className="w-full h-1 bg-white border border-[#E6E2D9] rounded-full overflow-hidden">
+                <div className="w-full h-1 bg-[#F4F8FE]/70 rounded-full overflow-hidden">
                   <div
                     style={{ width: `${nextMilestone.progress || 0}%` }}
-                    className="h-full bg-[#466657] rounded-full"
+                    className="h-full bg-[#4A75C5] rounded-full"
                   />
                 </div>
               </div>
             ) : recentlyUnlocked ? (
-              <div className="mt-2.5 p-2 bg-[#E7F2E9]/60 border border-[#CEDDD2] rounded-xl flex items-center gap-2 text-xs">
-                <CheckCircle2 className="w-4 h-4 text-[#327653] shrink-0" />
-                <span className="text-[#30362F] font-medium truncate">
+              <div className="mt-2.5 p-2 bg-[#ECFDF5]/60 border border-[#B7D5F3] rounded-xl flex items-center gap-2 text-xs">
+                <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" />
+                <span className="text-[#173B67] font-medium truncate">
                   Latest: {recentlyUnlocked.name}
                 </span>
               </div>
             ) : (
-              <p className="text-xs text-[#929087] mt-2">
+              <p className="text-xs text-[#7B8EA8] mt-2">
                 Practice in any module to start unlocking milestone badges.
               </p>
             )}
@@ -346,7 +346,7 @@ export default function ProgressDashboard() {
 
           <Link
             href="/achievements"
-            className="inline-flex items-center justify-between text-xs font-semibold text-[#203D35] hover:text-[#294C42] border-t border-[#F2F0E9] pt-3 group"
+            className="inline-flex items-center justify-between text-xs font-semibold text-[#173B67] hover:text-[#102B4D] border-t border-[#E6EFFA] pt-3 group"
           >
             <span>View All Badges</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -354,20 +354,20 @@ export default function ProgressDashboard() {
         </div>
 
         {/* Card 3: Weekly Review Entry Point */}
-        <div className="bg-white border border-[#E6E2D9] rounded-2xl p-5 shadow-card flex flex-col justify-between gap-4">
+        <div className="bg-[#F4F8FE]/70 rounded-2xl p-5  flex flex-col justify-between gap-4">
           <div>
-            <div className="flex items-center justify-between text-[#716F65] mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <div className="flex items-center justify-between text-[#4F6482] mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Weekly Reflection
               </span>
-              <Calendar className="w-4 h-4 text-[#203D35]" />
+              <Calendar className="w-4 h-4 text-[#173B67]" />
             </div>
 
             <div className="py-1">
-              <h4 className="font-heading font-semibold text-sm text-[#30362F]">
+              <h4 className="font-heading font-semibold text-sm text-[#173B67]">
                 Weekly Performance Review
               </h4>
-              <p className="text-xs text-[#716F65] mt-1 leading-relaxed">
+              <p className="text-xs text-[#4F6482] mt-1 leading-relaxed">
                 Review week-over-week skill trends, verified practice minutes, and targeted focus areas.
               </p>
             </div>
@@ -375,7 +375,7 @@ export default function ProgressDashboard() {
 
           <Link
             href="/weekly-review"
-            className="inline-flex items-center justify-between text-xs font-semibold text-[#203D35] hover:text-[#294C42] border-t border-[#F2F0E9] pt-3 group"
+            className="inline-flex items-center justify-between text-xs font-semibold text-[#173B67] hover:text-[#102B4D] border-t border-[#E6EFFA] pt-3 group"
           >
             <span>Open Weekly Review</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -399,17 +399,17 @@ export default function ProgressDashboard() {
       />
 
       {/* Skill Mastery Overview Cards */}
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-8 shadow-card flex flex-col gap-6">
-        <div className="flex items-center justify-between border-b border-[#F2F0E9] pb-4">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-8  flex flex-col gap-6">
+        <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-4">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
               Skill Mastery
             </span>
-            <h3 className="font-heading font-semibold text-lg text-[#30362F] mt-0.5">
+            <h3 className="font-heading font-semibold text-lg text-[#173B67] mt-0.5">
               Core Competencies & Score Breakdown
             </h3>
           </div>
-          <span className="text-xs text-[#716F65] bg-[#FAF9F5] border border-[#E6E2D9] px-2.5 py-1 rounded-md">
+          <span className="text-xs text-[#4F6482] bg-[#F4F8FE] border border-[#173B67]/12 px-2.5 py-1 rounded-md">
             5 Core Pathways
           </span>
         </div>
@@ -420,39 +420,39 @@ export default function ProgressDashboard() {
             return (
               <div
                 key={skill.id}
-                className="p-5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex flex-col justify-between gap-4 hover:border-[#CEDDD2] transition-colors"
+                className="p-5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex flex-col justify-between gap-4 hover:border-[#B7D5F3] transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="w-8 h-8 rounded-lg bg-white border border-[#E6E2D9] flex items-center justify-center text-[#203D35]">
+                    <div className="w-8 h-8 rounded-lg bg-[#F4F8FE]/70 flex items-center justify-center text-[#173B67]">
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     {skill.score !== null ? (
-                      <span className="text-sm font-bold text-[#203D35] bg-white border border-[#E6E2D9] px-2 py-0.5 rounded-md">
+                      <span className="text-sm font-bold text-[#173B67] bg-[#F4F8FE]/70 px-2 py-0.5 rounded-md">
                         {skill.score}%
                       </span>
                     ) : (
-                      <span className="text-xs font-medium text-[#929087]">
+                      <span className="text-xs font-medium text-[#7B8EA8]">
                         {skill.id === "conversation" ? `${stats.conversation?.totalExchanges || 0} exch.` : "Unscored"}
                       </span>
                     )}
                   </div>
 
-                  <h4 className="font-heading font-semibold text-sm text-[#30362F]">
+                  <h4 className="font-heading font-semibold text-sm text-[#173B67]">
                     {skill.name}
                   </h4>
-                  <p className="text-[11px] text-[#929087] mt-1 leading-snug">
+                  <p className="text-[11px] text-[#7B8EA8] mt-1 leading-snug">
                     {skill.disclaimer}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#E6E2D9]/60 pt-3 text-xs">
-                  <span className="text-[#716F65]">
+                <div className="flex items-center justify-between border-t border-[#DCE7F5]/60 pt-3 text-xs">
+                  <span className="text-[#4F6482]">
                     {skill.attempts} attempt{skill.attempts === 1 ? "" : "s"}
                   </span>
                   <Link
                     href={skill.href}
-                    className="font-semibold text-[#203D35] hover:text-[#294C42] flex items-center gap-1 group"
+                    className="font-semibold text-[#173B67] hover:text-[#102B4D] flex items-center gap-1 group"
                   >
                     <span>Practice</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -467,23 +467,23 @@ export default function ProgressDashboard() {
       {/* Lower Grid: Recent Learning Activity Log & Practice Deep Links */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Recent Activity Log */}
-        <div className="lg:col-span-8 bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-[#F2F0E9] pb-3">
+        <div className="lg:col-span-8 bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-4">
+          <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-3">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Activity Log
               </span>
-              <h3 className="font-heading font-semibold text-base text-[#30362F] mt-0.5">
+              <h3 className="font-heading font-semibold text-base text-[#173B67] mt-0.5">
                 Recent Practice Sessions
               </h3>
             </div>
-            <span className="text-xs text-[#929087]">
+            <span className="text-xs text-[#7B8EA8]">
               {activities.length} total logged
             </span>
           </div>
 
           {!hasAnyActivity ? (
-            <div className="p-8 text-center text-xs text-[#716F65] bg-[#FAF9F5] rounded-xl border border-dashed border-[#E6E2D9]">
+            <div className="p-8 text-center text-xs text-[#4F6482] bg-[#F4F8FE] rounded-xl border border-dashed border-[#DCE7F5]">
               No learning activity recorded yet. Start practicing in any module to build your personal intelligence history!
             </div>
           ) : (
@@ -491,24 +491,24 @@ export default function ProgressDashboard() {
               {activities.slice(-12).reverse().map((act) => (
                 <div
                   key={act.id}
-                  className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-xs hover:border-[#CEDDD2] transition-colors"
+                  className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs hover:border-[#B7D5F3] transition-colors"
                 >
                   <div className="flex items-center gap-2.5 truncate pr-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-white border border-[#E6E2D9] text-[#203D35]">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-[#F4F8FE]/70 text-[#173B67]">
                       {act.module}
                     </span>
-                    <span className="text-[#30362F] font-medium truncate">
+                    <span className="text-[#173B67] font-medium truncate">
                       {act.exerciseId}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
                     {act.score !== null && (
-                      <span className="text-xs font-semibold text-[#327653] bg-[#E7F2E9] border border-[#CEDDD2] px-2 py-0.5 rounded">
+                      <span className="text-xs font-semibold text-[#15803D] bg-[#ECFDF5] border border-[#B7D5F3] px-2 py-0.5 rounded">
                         {act.score}%
                       </span>
                     )}
-                    <span suppressHydrationWarning className="text-[11px] text-[#929087]">
+                    <span suppressHydrationWarning className="text-[11px] text-[#7B8EA8]">
                       {formatActivityTime(act.timestamp)}
                     </span>
                   </div>
@@ -520,53 +520,53 @@ export default function ProgressDashboard() {
 
         {/* Right Sidebar: Shortcuts & Reset */}
         <aside className="lg:col-span-4 flex flex-col gap-5">
-          <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex flex-col gap-3">
-            <h4 className="font-heading font-semibold text-sm text-[#30362F]">
+          <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex flex-col gap-3">
+            <h4 className="font-heading font-semibold text-sm text-[#173B67]">
               Jump to Practice
             </h4>
             <div className="flex flex-col gap-2">
               <Link
                 href="/say-it"
-                className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-xs font-medium text-[#30362F] hover:bg-white hover:border-[#CEDDD2] transition-colors focus-accessible"
+                className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs font-medium text-[#173B67] hover:bg-white hover:border-[#B7D5F3] transition-colors focus-accessible"
               >
                 <span>Speaking Shadowing</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#716F65]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#4F6482]" />
               </Link>
               <Link
                 href="/dictation"
-                className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-xs font-medium text-[#30362F] hover:bg-white hover:border-[#CEDDD2] transition-colors focus-accessible"
+                className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs font-medium text-[#173B67] hover:bg-white hover:border-[#B7D5F3] transition-colors focus-accessible"
               >
                 <span>Listening Dictation</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#716F65]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#4F6482]" />
               </Link>
               <Link
                 href="/conversation"
-                className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-xs font-medium text-[#30362F] hover:bg-white hover:border-[#CEDDD2] transition-colors focus-accessible"
+                className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs font-medium text-[#173B67] hover:bg-white hover:border-[#B7D5F3] transition-colors focus-accessible"
               >
                 <span>AI Tutor Conversation</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#716F65]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#4F6482]" />
               </Link>
               <Link
                 href="/grammar"
-                className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-xs font-medium text-[#30362F] hover:bg-white hover:border-[#CEDDD2] transition-colors focus-accessible"
+                className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs font-medium text-[#173B67] hover:bg-white hover:border-[#B7D5F3] transition-colors focus-accessible"
               >
                 <span>Grammar Lessons</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#716F65]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#4F6482]" />
               </Link>
               <Link
                 href="/vocabulary"
-                className="p-3 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex items-center justify-between text-xs font-medium text-[#30362F] hover:bg-white hover:border-[#CEDDD2] transition-colors focus-accessible"
+                className="p-3 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex items-center justify-between text-xs font-medium text-[#173B67] hover:bg-white hover:border-[#B7D5F3] transition-colors focus-accessible"
               >
                 <span>Vocabulary Recall</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#716F65]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#4F6482]" />
               </Link>
             </div>
           </div>
 
           {/* Reset progress */}
-          <div className="p-4 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl flex flex-col gap-2 text-xs text-[#716F65]">
+          <div className="p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl flex flex-col gap-2 text-xs text-[#4F6482]">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-[#30362F]">Data Persistence</span>
+              <span className="font-semibold text-[#173B67]">Data Persistence</span>
               <button
                 type="button"
                 onClick={handleResetData}

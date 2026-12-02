@@ -54,8 +54,8 @@ export default function MessageList({
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs shadow-xs ${
                 isUser
-                  ? "bg-[#203D35] text-white"
-                  : "bg-[#E3EDE6] text-[#203D35] border border-[#CEDDD2]"
+                  ? "bg-[#173B67] text-white"
+                  : "bg-[#EAF2FC] text-[#173B67] border border-[#B7D5F3]"
               }`}
               aria-hidden="true"
             >
@@ -67,24 +67,24 @@ export default function MessageList({
               <div
                 className={`p-4 rounded-2xl text-sm leading-relaxed ${
                   isUser
-                    ? "bg-[#203D35] text-white rounded-tr-none shadow-xs"
-                    : "bg-white border border-[#E6E2D9] text-[#30362F] rounded-tl-none shadow-card"
+                    ? "bg-[#173B67] text-white rounded-tr-none shadow-xs"
+                    : "bg-[#F4F8FE]/70 text-[#173B67] rounded-tl-none "
                 }`}
               >
                 <p className="whitespace-pre-wrap">{msg.content}</p>
 
                 {/* Follow-up question if highlighted */}
                 {!isUser && msg.followUpQuestion && (
-                  <p className="mt-2 text-xs font-medium text-[#466657] border-t border-[#F2F0E9] pt-2">
+                  <p className="mt-2 text-xs font-medium text-[#4A75C5] border-t border-[#E6EFFA] pt-2">
                     {msg.followUpQuestion}
                   </p>
                 )}
 
                 {/* Useful Phrase callout */}
                 {!isUser && msg.usefulPhrase && (
-                  <div className="mt-2.5 inline-flex items-center justify-between flex-wrap gap-2 px-2.5 py-1.5 rounded-lg bg-[#FAF9F5] border border-[#E6E2D9] text-[11px] text-[#466657]">
+                  <div className="mt-2.5 inline-flex items-center justify-between flex-wrap gap-2 px-2.5 py-1.5 rounded-lg bg-[#F4F8FE] border border-[#173B67]/12 text-[11px] text-[#4A75C5]">
                     <div className="inline-flex items-center gap-1.5">
-                      <Quote className="w-3 h-3 text-[#327653] shrink-0" aria-hidden="true" />
+                      <Quote className="w-3 h-3 text-[#15803D] shrink-0" aria-hidden="true" />
                       <span>
                         Natural Phrase: <strong>{msg.usefulPhrase}</strong>
                       </span>
@@ -92,7 +92,7 @@ export default function MessageList({
                     <button
                       type="button"
                       onClick={() => onSpeak(msg.usefulPhrase)}
-                      className="inline-flex items-center gap-1 text-[#203D35] hover:text-[#327653] font-semibold transition-colors focus-accessible px-1 py-0.5 rounded cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[#173B67] hover:text-[#15803D] font-semibold transition-colors focus-accessible px-1 py-0.5 rounded cursor-pointer"
                       title="Hear phrase pronunciation"
                       aria-label={`Pronounce phrase: ${msg.usefulPhrase}`}
                     >
@@ -110,11 +110,11 @@ export default function MessageList({
 
               {/* Bottom controls on tutor messages (Speak aloud) */}
               {!isUser && (
-                <div className="flex items-center gap-2 mt-1 text-[11px] text-[#929087]">
+                <div className="flex items-center gap-2 mt-1 text-[11px] text-[#7B8EA8]">
                   <button
                     type="button"
                     onClick={() => onSpeak(msg.content)}
-                    className="inline-flex items-center gap-1 hover:text-[#203D35] transition-colors focus-accessible px-1 py-0.5 rounded"
+                    className="inline-flex items-center gap-1 hover:text-[#173B67] transition-colors focus-accessible px-1 py-0.5 rounded"
                     title="Listen to this response"
                     aria-label="Listen to this response aloud"
                   >
@@ -135,13 +135,13 @@ export default function MessageList({
       {/* Sending / Thinking Indicator */}
       {status === "sending" && (
         <div className="flex items-start gap-3 max-w-[80%] mr-auto">
-          <div className="w-8 h-8 rounded-full bg-[#E3EDE6] text-[#203D35] border border-[#CEDDD2] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+          <div className="w-8 h-8 rounded-full bg-[#EAF2FC] text-[#173B67] border border-[#B7D5F3] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
             <Bot className="w-4 h-4" />
           </div>
-          <div className="p-4 rounded-2xl rounded-tl-none bg-white border border-[#E6E2D9] shadow-card flex items-center gap-2 text-xs text-[#716F65]">
-            <span className="w-2 h-2 rounded-full bg-[#327653] animate-bounce" />
-            <span className="w-2 h-2 rounded-full bg-[#327653] animate-bounce [animation-delay:0.2s]" />
-            <span className="w-2 h-2 rounded-full bg-[#327653] animate-bounce [animation-delay:0.4s]" />
+          <div className="p-4 rounded-2xl rounded-tl-none bg-[#F4F8FE]/70  flex items-center gap-2 text-xs text-[#4F6482]">
+            <span className="w-2 h-2 rounded-full bg-[#15803D] animate-bounce" />
+            <span className="w-2 h-2 rounded-full bg-[#15803D] animate-bounce [animation-delay:0.2s]" />
+            <span className="w-2 h-2 rounded-full bg-[#15803D] animate-bounce [animation-delay:0.4s]" />
             <span className="ml-1 text-xs">Fluently Tutor is typing...</span>
           </div>
         </div>

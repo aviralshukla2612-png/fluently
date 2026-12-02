@@ -91,16 +91,16 @@ export default function GoalsWorkspace({
   };
 
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-8 shadow-card flex flex-col gap-6">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-8  flex flex-col gap-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2F0E9] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E6EFFA] pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
               Learning Commitments
             </span>
           </div>
-          <h3 className="font-heading font-semibold text-lg sm:text-xl text-[#30362F] mt-0.5">
+          <h3 className="font-heading font-semibold text-lg sm:text-xl text-[#173B67] mt-0.5">
             Personal Learning Goals
           </h3>
         </div>
@@ -108,7 +108,7 @@ export default function GoalsWorkspace({
         <button
           type="button"
           onClick={handleOpenModal}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#203D35] hover:bg-[#294C42] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#173B67] hover:bg-[#102B4D] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New Goal</span>
@@ -117,20 +117,20 @@ export default function GoalsWorkspace({
 
       {/* Goals List */}
       {goals.length === 0 ? (
-        <div className="py-10 px-4 text-center bg-[#FAF9F5] border border-dashed border-[#E6E2D9] rounded-xl flex flex-col items-center justify-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#E7F2E9] border border-[#CEDDD2] flex items-center justify-center text-[#203D35]">
+        <div className="py-10 px-4 text-center bg-[#F4F8FE] border border-dashed border-[#DCE7F5] rounded-xl flex flex-col items-center justify-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-[#ECFDF5] border border-[#B7D5F3] flex items-center justify-center text-[#173B67]">
             <Target className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h4 className="font-heading font-semibold text-sm text-[#30362F]">No active goals yet</h4>
-            <p className="text-xs text-[#716F65] max-w-sm mt-1">
+            <h4 className="font-heading font-semibold text-sm text-[#173B67]">No active goals yet</h4>
+            <p className="text-xs text-[#4F6482] max-w-sm mt-1">
               Set clear daily practice targets or weekly consistency goals to build lasting English fluency habits.
             </p>
           </div>
           <button
             type="button"
             onClick={handleOpenModal}
-            className="mt-1 px-4 py-1.5 rounded-lg bg-white border border-[#CEDDD2] text-xs font-semibold text-[#203D35] hover:bg-[#FAF9F5] transition-colors focus-accessible shadow-xs"
+            className="mt-1 px-4 py-1.5 rounded-lg bg-white border border-[#B7D5F3] text-xs font-semibold text-[#173B67] hover:bg-[#F4F8FE] transition-colors focus-accessible shadow-xs"
           >
             Create Your First Goal
           </button>
@@ -147,19 +147,19 @@ export default function GoalsWorkspace({
                 key={goal.id}
                 className={`p-4 rounded-xl border transition-all flex flex-col justify-between gap-3 ${
                   isPaused
-                    ? "bg-[#FAF9F5]/60 border-[#E6E2D9] opacity-80"
+                    ? "bg-[#F4F8FE]/60 border-[#DCE7F5] opacity-80"
                     : isCompleted
-                    ? "bg-[#E7F2E9]/40 border-[#CEDDD2]"
-                    : "bg-[#FAF9F5] border-[#E6E2D9] hover:border-[#CEDDD2]"
+                    ? "bg-[#ECFDF5]/40 border-[#B7D5F3]"
+                    : "bg-[#F4F8FE] border-[#DCE7F5] hover:border-[#B7D5F3]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-xs font-semibold text-[#30362F] flex items-center gap-1.5">
-                      <Target className="w-3.5 h-3.5 text-[#466657]" />
+                    <span className="text-xs font-semibold text-[#173B67] flex items-center gap-1.5">
+                      <Target className="w-3.5 h-3.5 text-[#4A75C5]" />
                       <span>{goal.title}</span>
                       {goal.skill && (
-                        <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-white border border-[#E6E2D9] text-[#716F65]">
+                        <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-[#F4F8FE]/70 text-[#4F6482]">
                           {goal.skill}
                         </span>
                       )}
@@ -168,42 +168,42 @@ export default function GoalsWorkspace({
                     <span
                       className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded border ${
                         isPaused
-                          ? "bg-white text-[#929087] border-[#E6E2D9]"
+                          ? "bg-white text-[#7B8EA8] border-[#DCE7F5]"
                           : isCompleted
-                          ? "bg-[#E7F2E9] text-[#327653] border-[#CEDDD2]"
-                          : "bg-white text-[#716F65] border-[#E6E2D9]"
+                          ? "bg-[#ECFDF5] text-[#15803D] border-[#B7D5F3]"
+                          : "bg-white text-[#4F6482] border-[#DCE7F5]"
                       }`}
                     >
                       {isPaused ? "Paused" : isCompleted ? "Completed" : "In Progress"}
                     </span>
                   </div>
 
-                  <p className="text-[11px] text-[#716F65]">
+                  <p className="text-[11px] text-[#4F6482]">
                     Target: {goal.targetValue} {p.targetUnit || goal.targetUnit}
                   </p>
                 </div>
 
                 {/* Progress bar */}
                 <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between text-[11px] text-[#716F65]">
+                  <div className="flex items-center justify-between text-[11px] text-[#4F6482]">
                     <span>
                       {p.current} / {p.target} {p.targetUnit}
                     </span>
-                    <span className="font-semibold text-[#203D35]">{p.percentage}%</span>
+                    <span className="font-semibold text-[#173B67]">{p.percentage}%</span>
                   </div>
-                  <div className="w-full h-2 bg-white border border-[#E6E2D9] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#F4F8FE]/70 rounded-full overflow-hidden">
                     <div
                       style={{ width: `${p.percentage}%` }}
                       className={`h-full rounded-full transition-all duration-500 ${
-                        isCompleted ? "bg-[#327653]" : "bg-[#203D35]"
+                        isCompleted ? "bg-[#15803D]" : "bg-[#173B67]"
                       }`}
                     />
                   </div>
                 </div>
 
                 {/* Action buttons */}
-                <div className="flex items-center justify-between border-t border-[#E6E2D9]/60 pt-2 text-xs text-[#716F65]">
-                  <span className="text-[10px] text-[#929087]">
+                <div className="flex items-center justify-between border-t border-[#DCE7F5]/60 pt-2 text-xs text-[#4F6482]">
+                  <span className="text-[10px] text-[#7B8EA8]">
                     Started {goal.startDate}
                   </span>
 
@@ -213,7 +213,7 @@ export default function GoalsWorkspace({
                       onClick={() => handleTogglePause(goal)}
                       title={isPaused ? "Resume goal" : "Pause goal"}
                       aria-label={isPaused ? "Resume goal" : "Pause goal"}
-                      className="p-1 rounded hover:bg-white text-[#716F65] hover:text-[#203D35] transition-colors focus-accessible"
+                      className="p-1 rounded hover:bg-white text-[#4F6482] hover:text-[#173B67] transition-colors focus-accessible"
                     >
                       {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                     </button>
@@ -237,15 +237,15 @@ export default function GoalsWorkspace({
       {/* Create Goal Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#E6E2D9] flex flex-col gap-5">
-            <div className="flex items-center justify-between border-b border-[#F2F0E9] pb-3">
-              <h4 className="font-heading font-bold text-base text-[#30362F]">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#173B67]/12 flex flex-col gap-5">
+            <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-3">
+              <h4 className="font-heading font-bold text-base text-[#173B67]">
                 Create a Learning Goal
               </h4>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-[#929087] hover:text-[#30362F] rounded focus-accessible"
+                className="p-1 text-[#7B8EA8] hover:text-[#173B67] rounded focus-accessible"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -261,11 +261,11 @@ export default function GoalsWorkspace({
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               {/* Goal Type */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#30362F]">Goal Type</label>
+                <label className="text-xs font-semibold text-[#173B67]">Goal Type</label>
                 <select
                   value={goalType}
                   onChange={(e) => handleTypeChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible"
+                  className="w-full px-3 py-2 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible"
                 >
                   {Object.entries(GOAL_TYPE_CONFIG).map(([key, cfg]) => (
                     <option key={key} value={key}>
@@ -273,17 +273,17 @@ export default function GoalsWorkspace({
                     </option>
                   ))}
                 </select>
-                <span className="text-[11px] text-[#929087]">{selectedConfig.description}</span>
+                <span className="text-[11px] text-[#7B8EA8]">{selectedConfig.description}</span>
               </div>
 
               {/* Skill Selector if skill-specific */}
               {goalType === GOAL_TYPES.SKILL_ACTIVITIES && (
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-[#30362F]">Skill</label>
+                  <label className="text-xs font-semibold text-[#173B67]">Skill</label>
                   <select
                     value={skill}
                     onChange={(e) => setSkill(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible capitalize"
+                    className="w-full px-3 py-2 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible capitalize"
                   >
                     {SUPPORTED_SKILLS.map((s) => (
                       <option key={s} value={s}>
@@ -296,7 +296,7 @@ export default function GoalsWorkspace({
 
               {/* Target Value */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-[#30362F]">
+                <label className="text-xs font-semibold text-[#173B67]">
                   Target ({selectedConfig.unit})
                 </label>
                 <input
@@ -305,26 +305,26 @@ export default function GoalsWorkspace({
                   max={selectedConfig.max}
                   value={targetValue}
                   onChange={(e) => setTargetValue(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs text-[#30362F] focus-accessible"
+                  className="w-full px-3 py-2 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs text-[#173B67] focus-accessible"
                   required
                 />
-                <span className="text-[10px] text-[#929087]">
+                <span className="text-[10px] text-[#7B8EA8]">
                   Suggested range: {selectedConfig.min} - {selectedConfig.max} {selectedConfig.unit}
                 </span>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F2F0E9]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E6EFFA]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-[#716F65] hover:text-[#30362F] focus-accessible"
+                  className="px-4 py-2 text-xs font-semibold text-[#4F6482] hover:text-[#173B67] focus-accessible"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 bg-[#203D35] hover:bg-[#294C42] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs disabled:opacity-50"
+                  className="px-4 py-2 bg-[#173B67] hover:bg-[#102B4D] text-white rounded-xl text-xs font-semibold transition-colors focus-accessible shadow-xs disabled:opacity-50"
                 >
                   {isSubmitting ? "Creating..." : "Save Goal"}
                 </button>

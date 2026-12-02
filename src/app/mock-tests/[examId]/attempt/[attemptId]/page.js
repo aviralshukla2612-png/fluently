@@ -169,7 +169,7 @@ export default function ExamAttemptRunnerPage({ params }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAF9F5] flex items-center justify-center p-6 text-sm text-[#716F65]">
+      <div className="min-h-screen bg-[#F4F8FE] flex items-center justify-center p-6 text-sm text-[#4F6482]">
         Initializing examination environment and clock...
       </div>
     );
@@ -177,14 +177,14 @@ export default function ExamAttemptRunnerPage({ params }) {
 
   if (errorMessage && !attemptState) {
     return (
-      <div className="min-h-screen bg-[#FAF9F5] flex items-center justify-center p-6">
-        <div className="bg-white border border-[#E6E2D9] rounded-3xl p-8 max-w-[500px] text-center shadow-card">
+      <div className="min-h-screen bg-[#F4F8FE] flex items-center justify-center p-6">
+        <div className="bg-[#F4F8FE]/70 rounded-3xl p-8 max-w-[500px] text-center ">
           <AlertTriangle className="w-10 h-10 text-[#A5413B] mx-auto mb-3" />
-          <h3 className="font-heading font-bold text-xl text-[#30362F]">Exam Session Error</h3>
-          <p className="text-xs text-[#716F65] mt-2">{errorMessage}</p>
+          <h3 className="font-heading font-bold text-xl text-[#173B67]">Exam Session Error</h3>
+          <p className="text-xs text-[#4F6482] mt-2">{errorMessage}</p>
           <Link
             href="/mock-tests"
-            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs font-semibold"
+            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs font-semibold"
           >
             Return to Mock Tests
           </Link>
@@ -198,23 +198,23 @@ export default function ExamAttemptRunnerPage({ params }) {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#30362F] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F4F8FE] text-[#173B67] flex flex-col font-sans">
       {/* Top Sticky Test Header */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#E6E2D9] px-4 sm:px-8 py-3 shadow-xs flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#DCE7F5] px-4 sm:px-8 py-3 shadow-xs flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#327653] animate-pulse" />
-            <h1 className="font-heading font-bold text-sm sm:text-base text-[#203D35]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#15803D] animate-pulse" />
+            <h1 className="font-heading font-bold text-sm sm:text-base text-[#173B67]">
               {exam?.title}
             </h1>
           </div>
-          <span className="hidden sm:inline text-xs text-[#716F65]">
+          <span className="hidden sm:inline text-xs text-[#4F6482]">
             • {attemptState?.isDiagnostic ? "Diagnostic Mode" : "Official Academic Clock"}
           </span>
         </div>
 
         {/* Section Navigation Tabs */}
-        <div className="hidden lg:flex items-center gap-1.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-full p-1">
+        <div className="hidden lg:flex items-center gap-1.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-full p-1">
           {exam?.sections?.map((sec, idx) => {
             const isActive = idx === activeSectionIndex;
             return (
@@ -227,8 +227,8 @@ export default function ExamAttemptRunnerPage({ params }) {
                 }}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors focus-accessible ${
                   isActive
-                    ? "bg-[#203D35] text-white shadow-xs"
-                    : "text-[#716F65] hover:text-[#30362F]"
+                    ? "bg-[#173B67] text-white shadow-xs"
+                    : "text-[#4F6482] hover:text-[#173B67]"
                 }`}
               >
                 {sec.title}
@@ -239,8 +239,8 @@ export default function ExamAttemptRunnerPage({ params }) {
 
         {/* Timer & Autosave Status */}
         <div className="flex items-center gap-3">
-          <div className="hidden md:flex items-center gap-1.5 text-[11px] text-[#716F65]">
-            <Save className={`w-3.5 h-3.5 ${isSaving ? "text-[#327653] animate-spin" : "text-[#929087]"}`} />
+          <div className="hidden md:flex items-center gap-1.5 text-[11px] text-[#4F6482]">
+            <Save className={`w-3.5 h-3.5 ${isSaving ? "text-[#15803D] animate-spin" : "text-[#7B8EA8]"}`} />
             <span>{isSaving ? "Saving..." : lastSavedTime ? `Saved ${lastSavedTime}` : "Autosave active"}</span>
           </div>
 
@@ -255,7 +255,7 @@ export default function ExamAttemptRunnerPage({ params }) {
           <button
             type="button"
             onClick={() => setShowSubmitModal(true)}
-            className="px-4 py-1.5 rounded-full bg-[#203D35] text-white text-xs font-semibold hover:bg-[#294C42] shadow-xs focus-accessible"
+            className="px-4 py-1.5 rounded-full bg-[#173B67] text-white text-xs font-semibold hover:bg-[#102B4D] shadow-xs focus-accessible"
           >
             Submit Exam
           </button>
@@ -267,19 +267,19 @@ export default function ExamAttemptRunnerPage({ params }) {
         {/* Left / Center Work Area (Cols 1-8 or 1-9) */}
         <div className="lg:col-span-8 xl:col-span-9 flex flex-col gap-6">
           {/* Section Indicator Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-[#E6E2D9] rounded-2xl shadow-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#F4F8FE]/70 rounded-2xl ">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#466657]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A75C5]">
                 Active Component ({activeSectionIndex + 1} of {exam?.sections?.length})
               </span>
-              <h2 className="font-heading font-bold text-xl text-[#30362F]">
+              <h2 className="font-heading font-bold text-xl text-[#173B67]">
                 {currentSection?.title}
               </h2>
             </div>
 
-            <div className="text-xs text-[#716F65]">
+            <div className="text-xs text-[#4F6482]">
               Question <strong>{activeQuestionIndex + 1}</strong> of <strong>{currentQuestions.length}</strong>
-              <span className="ml-2 px-2 py-0.5 rounded bg-[#FAF9F5] border border-[#E6E2D9] font-medium text-[#466657]">
+              <span className="ml-2 px-2 py-0.5 rounded bg-[#F4F8FE] border border-[#173B67]/12 font-medium text-[#4A75C5]">
                 {answeredCount}/{currentQuestions.length} answered
               </span>
             </div>
@@ -301,8 +301,8 @@ export default function ExamAttemptRunnerPage({ params }) {
 
           {/* 2. READING PASSAGE (Split View) */}
           {currentSection?.sectionType === "READING" && (
-            <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card max-h-[380px] overflow-y-auto leading-relaxed text-xs sm:text-sm text-[#30362F] font-serif border-l-4 border-l-[#203D35]">
-              <h3 className="font-heading font-bold text-base text-[#203D35] mb-3">
+            <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  max-h-[380px] overflow-y-auto leading-relaxed text-xs sm:text-sm text-[#173B67] font-serif border-l-4 border-l-[#173B67]">
+              <h3 className="font-heading font-bold text-base text-[#173B67] mb-3">
                 {currentSection?.config?.passages?.[Math.floor(activeQuestionIndex / 13)]?.title ||
                   currentSection?.config?.passageTitle ||
                   "Reading Passage"}
@@ -317,13 +317,13 @@ export default function ExamAttemptRunnerPage({ params }) {
 
           {/* QUESTION CARD */}
           {currentQuestion ? (
-            <div className="bg-white border border-[#E6E2D9] rounded-3xl p-6 sm:p-8 shadow-card flex flex-col gap-6">
+            <div className="bg-[#F4F8FE]/70 rounded-3xl p-6 sm:p-8  flex flex-col gap-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#466657] uppercase tracking-wider">
+                  <span className="text-xs font-mono font-bold text-[#4A75C5] uppercase tracking-wider">
                     Question {currentQuestion.questionNumber}
                   </span>
-                  <h3 className="font-heading font-semibold text-base sm:text-lg text-[#30362F] mt-1">
+                  <h3 className="font-heading font-semibold text-base sm:text-lg text-[#173B67] mt-1">
                     {currentQuestion.prompt}
                   </h3>
                 </div>
@@ -348,8 +348,8 @@ export default function ExamAttemptRunnerPage({ params }) {
                         onClick={() => handleResponseChange(currentQuestion.id, opt)}
                         className={`p-4 rounded-xl border text-left text-xs sm:text-sm transition-all focus-accessible flex items-center justify-between ${
                           isSelected
-                            ? "bg-[#E3EDE6] border-[#203D35] text-[#203D35] font-semibold shadow-xs"
-                            : "bg-[#FAF9F5] border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-white"
+                            ? "bg-[#EAF2FC] border-[#173B67] text-[#173B67] font-semibold shadow-xs"
+                            : "bg-[#F4F8FE] border-[#DCE7F5] text-[#4F6482] hover:text-[#173B67] hover:bg-white"
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -358,7 +358,7 @@ export default function ExamAttemptRunnerPage({ params }) {
                           </span>
                           <span>{opt}</span>
                         </div>
-                        {isSelected && <CheckCircle2 className="w-4 h-4 text-[#327653]" />}
+                        {isSelected && <CheckCircle2 className="w-4 h-4 text-[#15803D]" />}
                       </button>
                     );
                   })}
@@ -378,8 +378,8 @@ export default function ExamAttemptRunnerPage({ params }) {
                         onClick={() => handleResponseChange(currentQuestion.id, val)}
                         className={`py-3 px-4 rounded-xl border text-center text-xs sm:text-sm font-semibold transition-all focus-accessible ${
                           isSelected
-                            ? "bg-[#203D35] border-[#203D35] text-white shadow-xs"
-                            : "bg-[#FAF9F5] border-[#E6E2D9] text-[#716F65] hover:text-[#30362F] hover:bg-white"
+                            ? "bg-[#173B67] border-[#173B67] text-white shadow-xs"
+                            : "bg-[#F4F8FE] border-[#DCE7F5] text-[#4F6482] hover:text-[#173B67] hover:bg-white"
                         }`}
                       >
                         {val}
@@ -393,7 +393,7 @@ export default function ExamAttemptRunnerPage({ params }) {
               {(currentQuestion.questionType === "COMPLETION" ||
                 currentQuestion.questionType === "SHORT_ANSWER") && (
                 <div>
-                  <label className="text-xs text-[#716F65] block mb-1.5 font-medium">
+                  <label className="text-xs text-[#4F6482] block mb-1.5 font-medium">
                     Type your answer:
                   </label>
                   <input
@@ -401,7 +401,7 @@ export default function ExamAttemptRunnerPage({ params }) {
                     value={responses[currentQuestion.id] || ""}
                     onChange={(e) => handleResponseChange(currentQuestion.id, e.target.value)}
                     placeholder="Enter answer here..."
-                    className="w-full p-3.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-sm text-[#30362F] placeholder:text-[#929087] focus-accessible font-medium"
+                    className="w-full p-3.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-sm text-[#173B67] placeholder:text-[#7B8EA8] focus-accessible font-medium"
                   />
                 </div>
               )}
@@ -410,9 +410,9 @@ export default function ExamAttemptRunnerPage({ params }) {
               {(currentQuestion.questionType === "WRITING_TASK1" ||
                 currentQuestion.questionType === "WRITING_TASK2") && (
                 <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between text-xs text-[#716F65]">
+                  <div className="flex items-center justify-between text-xs text-[#4F6482]">
                     <span>Essay Response Editor</span>
-                    <span className="font-semibold text-[#203D35]">
+                    <span className="font-semibold text-[#173B67]">
                       Word Count: {countWords(responses[currentQuestion.id] || "")}
                       {currentQuestion.scoringRubric?.minWords &&
                         ` (Minimum recommended: ${currentQuestion.scoringRubric.minWords})`}
@@ -423,7 +423,7 @@ export default function ExamAttemptRunnerPage({ params }) {
                     value={responses[currentQuestion.id] || ""}
                     onChange={(e) => handleResponseChange(currentQuestion.id, e.target.value)}
                     placeholder="Write your essay response here. Paragraphs and sentence structure will be evaluated on Task Achievement, Coherence, Vocabulary, and Grammar."
-                    className="w-full p-4 bg-[#FAF9F5] border border-[#E6E2D9] rounded-2xl text-sm text-[#30362F] leading-relaxed placeholder:text-[#929087] focus-accessible resize-y font-sans"
+                    className="w-full p-4 bg-[#F4F8FE] border border-[#173B67]/12 rounded-2xl text-sm text-[#173B67] leading-relaxed placeholder:text-[#7B8EA8] focus-accessible resize-y font-sans"
                   />
                 </div>
               )}
@@ -441,12 +441,12 @@ export default function ExamAttemptRunnerPage({ params }) {
               )}
 
               {/* Bottom Question Navigation Controls */}
-              <div className="flex items-center justify-between pt-6 border-t border-[#F2F0E9]">
+              <div className="flex items-center justify-between pt-6 border-t border-[#E6EFFA]">
                 <button
                   type="button"
                   disabled={activeQuestionIndex === 0}
                   onClick={() => setActiveQuestionIndex((prev) => Math.max(0, prev - 1))}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E6E2D9] text-xs font-semibold text-[#716F65] hover:text-[#30362F] hover:bg-[#FAF9F5] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#173B67]/12 text-xs font-semibold text-[#4F6482] hover:text-[#173B67] hover:bg-[#F4F8FE] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Previous</span>
@@ -456,7 +456,7 @@ export default function ExamAttemptRunnerPage({ params }) {
                   type="button"
                   disabled={activeQuestionIndex === currentQuestions.length - 1}
                   onClick={() => setActiveQuestionIndex((prev) => Math.min(currentQuestions.length - 1, prev + 1))}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#203D35] text-white text-xs font-semibold hover:bg-[#294C42] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#173B67] text-white text-xs font-semibold hover:bg-[#102B4D] disabled:opacity-40 disabled:cursor-not-allowed focus-accessible shadow-xs"
                 >
                   <span>Next Question</span>
                   <ChevronRight className="w-4 h-4" />
@@ -464,7 +464,7 @@ export default function ExamAttemptRunnerPage({ params }) {
               </div>
             </div>
           ) : (
-            <div className="p-12 text-center bg-white border border-[#E6E2D9] rounded-2xl text-sm text-[#716F65]">
+            <div className="p-12 text-center bg-[#F4F8FE]/70 rounded-2xl text-sm text-[#4F6482]">
               No questions found in this section.
             </div>
           )}
@@ -480,8 +480,8 @@ export default function ExamAttemptRunnerPage({ params }) {
           />
 
           {/* Section Jumper */}
-          <div className="bg-white border border-[#E6E2D9] rounded-2xl p-5 shadow-card flex flex-col gap-3">
-            <h4 className="font-heading font-semibold text-sm text-[#30362F]">
+          <div className="bg-[#F4F8FE]/70 rounded-2xl p-5  flex flex-col gap-3">
+            <h4 className="font-heading font-semibold text-sm text-[#173B67]">
               Section Progression
             </h4>
             <div className="flex flex-col gap-1.5">
@@ -495,12 +495,12 @@ export default function ExamAttemptRunnerPage({ params }) {
                   }}
                   className={`w-full p-2.5 rounded-xl text-xs font-medium text-left flex items-center justify-between transition-colors focus-accessible ${
                     idx === activeSectionIndex
-                      ? "bg-[#E3EDE6] text-[#203D35] font-bold"
-                      : "text-[#716F65] hover:bg-[#FAF9F5]"
+                      ? "bg-[#EAF2FC] text-[#173B67] font-bold"
+                      : "text-[#4F6482] hover:bg-[#F4F8FE]"
                   }`}
                 >
                   <span>{sec.title}</span>
-                  <span className="text-[11px] text-[#929087] font-mono">{sec.durationMinutes}m</span>
+                  <span className="text-[11px] text-[#7B8EA8] font-mono">{sec.durationMinutes}m</span>
                 </button>
               ))}
             </div>
@@ -511,17 +511,17 @@ export default function ExamAttemptRunnerPage({ params }) {
       {/* Submit Confirmation Dialog */}
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E6E2D9] rounded-3xl p-6 sm:p-8 max-w-[500px] w-full shadow-2xl flex flex-col gap-4">
-            <h3 className="font-heading font-bold text-xl text-[#30362F]">
+          <div className="bg-[#F4F8FE]/70 rounded-3xl p-6 sm:p-8 max-w-[500px] w-full shadow-2xl flex flex-col gap-4">
+            <h3 className="font-heading font-bold text-xl text-[#173B67]">
               Finalize Examination Submission?
             </h3>
-            <p className="text-xs text-[#716F65] leading-relaxed">
+            <p className="text-xs text-[#4F6482] leading-relaxed">
               You are about to submit your examination for final evaluation. Your objective answers will be scored, and writing/speaking sections will be evaluated against IELTS criteria. Once submitted, answers cannot be edited.
             </p>
 
-            <div className="p-3.5 bg-[#FAF9F5] border border-[#E6E2D9] rounded-xl text-xs flex justify-between">
-              <span className="text-[#716F65]">Total Answers Logged:</span>
-              <strong className="text-[#203D35] font-bold">
+            <div className="p-3.5 bg-[#F4F8FE] border border-[#173B67]/12 rounded-xl text-xs flex justify-between">
+              <span className="text-[#4F6482]">Total Answers Logged:</span>
+              <strong className="text-[#173B67] font-bold">
                 {Object.values(responses).filter((v) => v && String(v).trim().length > 0).length}
               </strong>
             </div>
@@ -530,7 +530,7 @@ export default function ExamAttemptRunnerPage({ params }) {
               <button
                 type="button"
                 onClick={() => setShowSubmitModal(false)}
-                className="px-4 py-2 rounded-full text-xs font-semibold text-[#716F65] hover:text-[#30362F]"
+                className="px-4 py-2 rounded-full text-xs font-semibold text-[#4F6482] hover:text-[#173B67]"
               >
                 Return to Exam
               </button>
@@ -538,7 +538,7 @@ export default function ExamAttemptRunnerPage({ params }) {
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={isSubmittingFinal}
-                className="px-6 py-2.5 rounded-full bg-[#203D35] text-white text-xs font-semibold hover:bg-[#294C42] disabled:opacity-50 shadow-sm"
+                className="px-6 py-2.5 rounded-full bg-[#173B67] text-white text-xs font-semibold hover:bg-[#102B4D] disabled:opacity-50 shadow-sm"
               >
                 {isSubmittingFinal ? "Evaluating Responses..." : "Confirm & Submit"}
               </button>

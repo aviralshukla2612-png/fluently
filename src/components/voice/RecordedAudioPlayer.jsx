@@ -51,9 +51,9 @@ export default function RecordedAudioPlayer({
 
   if (!recordedAudio?.audioUrl) {
     return (
-      <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 shadow-card flex items-center justify-between text-xs text-[#929087]">
+      <div className="bg-[#F4F8FE]/70 rounded-2xl p-6  flex items-center justify-between text-xs text-[#7B8EA8]">
         <div className="flex items-center gap-2.5">
-          <Headphones className="w-4 h-4 text-[#CEDDD2]" aria-hidden="true" />
+          <Headphones className="w-4 h-4 text-[#B7D5F3]" aria-hidden="true" />
           <span>No voice recording yet. Record an attempt above to playback.</span>
         </div>
       </div>
@@ -61,7 +61,7 @@ export default function RecordedAudioPlayer({
   }
 
   return (
-    <div className="bg-white border border-[#E6E2D9] rounded-2xl p-6 sm:p-7 shadow-card flex flex-col gap-4">
+    <div className="bg-[#F4F8FE]/70 rounded-2xl p-6 sm:p-7  flex flex-col gap-4">
       {/* Hidden standard audio element */}
       <audio
         ref={audioRef}
@@ -73,12 +73,12 @@ export default function RecordedAudioPlayer({
         onPause={() => setIsPlaying(false)}
       />
 
-      <div className="flex items-center justify-between border-b border-[#F2F0E9] pb-3 text-xs">
-        <div className="flex items-center gap-2 text-[#30362F] font-semibold">
-          <Volume2 className="w-4 h-4 text-[#327653]" aria-hidden="true" />
+      <div className="flex items-center justify-between border-b border-[#E6EFFA] pb-3 text-xs">
+        <div className="flex items-center gap-2 text-[#173B67] font-semibold">
+          <Volume2 className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
           <span>Your Recorded Attempt</span>
         </div>
-        <span className="text-[11px] text-[#716F65] bg-[#FAF9F5] border border-[#E6E2D9] px-2 py-0.5 rounded-md">
+        <span className="text-[11px] text-[#4F6482] bg-[#F4F8FE] border border-[#173B67]/12 px-2 py-0.5 rounded-md">
           {recordedAudio.mimeType || "audio/webm"}
         </span>
       </div>
@@ -88,7 +88,7 @@ export default function RecordedAudioPlayer({
         <button
           type="button"
           onClick={togglePlay}
-          className="w-12 h-12 rounded-full bg-[#203D35] hover:bg-[#294C42] text-white flex items-center justify-center shrink-0 transition-all shadow-sm focus-accessible"
+          className="w-12 h-12 rounded-full bg-[#173B67] hover:bg-[#102B4D] text-white flex items-center justify-center shrink-0 transition-all shadow-sm focus-accessible"
           aria-label={isPlaying ? "Pause recorded audio" : "Play recorded audio"}
         >
           {isPlaying ? (
@@ -100,15 +100,15 @@ export default function RecordedAudioPlayer({
 
         {/* Progress track */}
         <div className="flex-1 flex flex-col gap-1">
-          <div className="w-full bg-[#FAF9F5] border border-[#E6E2D9] h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-[#F4F8FE] border border-[#173B67]/12 h-2 rounded-full overflow-hidden">
             <div
               style={{
                 width: `${duration > 0 ? (currentTime / duration) * 100 : 0}%`,
               }}
-              className="bg-[#203D35] h-full transition-all"
+              className="bg-[#173B67] h-full transition-all"
             />
           </div>
-          <div className="flex justify-between text-[11px] font-mono text-[#929087]">
+          <div className="flex justify-between text-[11px] font-mono text-[#7B8EA8]">
             <span>{formatTime(currentTime)}</span>
             <span>{formatTime(duration || recordedAudio.duration || 0)}</span>
           </div>
@@ -116,14 +116,14 @@ export default function RecordedAudioPlayer({
       </div>
 
       {/* Footer with Retry Action */}
-      <div className="pt-2 border-t border-[#F2F0E9] flex items-center justify-between">
-        <span className="text-xs text-[#716F65]">
+      <div className="pt-2 border-t border-[#E6EFFA] flex items-center justify-between">
+        <span className="text-xs text-[#4F6482]">
           Listen and compare your pronunciation with the reference.
         </span>
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF9F5] border border-[#E6E2D9] text-xs font-semibold text-[#203D35] hover:bg-[#E3EDE6] transition-colors focus-accessible"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F8FE] border border-[#173B67]/12 text-xs font-semibold text-[#173B67] hover:bg-[#EAF2FC] transition-colors focus-accessible"
         >
           <RotateCcw className="w-3 h-3" aria-hidden="true" />
           <span>Record Again</span>

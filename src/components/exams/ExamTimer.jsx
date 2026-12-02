@@ -51,14 +51,14 @@ export default function ExamTimer({ initialRemainingSeconds = 0, onExpire }) {
           ? "bg-[#F8E8E5] text-[#A5413B] animate-pulse border border-[#A5413B]/30"
           : isWarning
           ? "bg-[#FBF1D8] text-[#8C6D1F] border border-[#8C6D1F]/30"
-          : "bg-[#FAF9F5] text-[#203D35] border border-[#E6E2D9]"
+          : "bg-[#F4F8FE] text-[#173B67] border border-[#173B67]/12"
       }`}
       aria-label={`Time remaining: ${formattedTime}`}
     >
       {isWarning ? (
         <AlertTriangle className="w-3.5 h-3.5 text-[#A5413B]" aria-hidden="true" />
       ) : (
-        <Clock className="w-3.5 h-3.5 text-[#466657]" aria-hidden="true" />
+        <Clock className="w-3.5 h-3.5 text-[#4A75C5]" aria-hidden="true" />
       )}
       <span>{formattedTime}</span>
     </div>
